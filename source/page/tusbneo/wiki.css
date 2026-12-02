@@ -24,7 +24,7 @@ html[data-wk-theme=light] .wk{
   --code:#1a1d29;--code-bg:#eef0f5;--mark:#92400e;--shadow:0 1px 3px rgba(0,0,0,.08);
   color-scheme:light;
 }
-main.wk{word-break:normal;overflow-wrap:break-word;width:min(1320px,96vw);font-size:15px;line-height:1.75;padding:2vh 0 4vh;color:var(--text);
+main.wk{word-break:normal;overflow-wrap:break-word;width:min(2400px,calc(100vw - clamp(16px,2.4vw,48px)));font-size:15px;line-height:1.75;padding:2vh 0 4vh;color:var(--text);
   font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP","Meiryo",system-ui,sans-serif;text-shadow:none}
 .wk *{box-sizing:border-box}
 .wk a{color:var(--accent);text-decoration:none}.wk a:hover{text-decoration:underline}

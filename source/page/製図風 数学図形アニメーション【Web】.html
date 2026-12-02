@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>製図風 数学図形アニメーション</title>
+<style>
+:root{--bg:#f4f4f1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#f4f4f1}}
+:root[data-theme="dark"]{--bg:#f4f4f1}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+<style>.nx-home{position:fixed;left:12px;top:10px;z-index:2;font:13px "Yu Gothic UI",sans-serif;color:#8aa;text-decoration:none;opacity:.6;padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.25)}.nx-home:hover,.nx-home:focus-visible{opacity:1}#nx-play{position:fixed;left:50%;bottom:4vh;transform:translateX(-50%);z-index:2;padding:8px 18px;border-radius:999px;border:1px solid rgba(140,170,190,.5);background:rgba(10,20,30,.7);color:#cde;font:13px "Yu Gothic UI",sans-serif;cursor:pointer}</style>
+<a class="nx-home" href="/nexus.html">← ホームへ戻る</a>
+<button id="nx-play" hidden>▶ アニメーションを再生</button>
+<canvas id="c" aria-label="方眼紙の上に歯車、文字盤、天文機器のような図形が製図されていくアニメーション"></canvas>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+let W,H,D,u,grid;
+let rm=matchMedia('(prefers-reduced-motion:reduce)').matches,t0=0;
+function fit(){
+  D=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*D;H=cv.height=innerHeight*D;u=Math.min(W,H);
+  grid=document.createElement('canvas');grid.width=W;grid.height=H;
+  const q=grid.getContext('2d');q.fillStyle='#f4f4f1';q.fillRect(0,0,W,H);
+  const s=8*D;
+  for(let i=0,x=0;x<W;x+=s,i++){q.strokeStyle=i%5?'rgba(120,130,140,.13)':'rgba(120,130,140,.28)';q.lineWidth=D*.6;q.beginPath();q.moveTo(x,0);q.lineTo(x,H);q.stroke()}
+  for(let i=0,y=0;y<H;y+=s,i++){q.strokeStyle=i%5?'rgba(120,130,140,.13)':'rgba(120,130,140,.28)';q.lineWidth=D*.6;q.beginPath();q.moveTo(0,y);q.lineTo(W,y);q.stroke()}
+}
+addEventListener('resize',fit);fit();
+
+const PI=Math.PI,TAU=PI*2,INK='#1c1c1e',RED='#d2382e';
+const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>{x=cl(x);return x*x*(3-2*x)};
+let K=0;
+const seg=(t,s,d)=>ez((t-s)/d);
+const it=(s,d)=>[seg(K,s,d),seg(K,24+(18-s)*.45,2.4)]; // [描画進行, 消去進行]
+function stk(c,w,a){g.strokeStyle=c;g.lineWidth=w*D;g.globalAlpha=a;g.stroke()}
+function arc(x,y,r,s,e,[p,q],w=1,a=.8,c=INK){
+  if(p<=q||r<=0)return;g.beginPath();g.arc(x,y,r,s+(e-s)*q,s+(e-s)*p);stk(c,w,a)}
+function ln(x1,y1,x2,y2,[p,q],w=1,a=.8,c=INK){
+  if(p<=q)return;g.beginPath();
+  g.moveTo(x1+(x2-x1)*q,y1+(y2-y1)*q);g.lineTo(x1+(x2-x1)*p,y1+(y2-y1)*p);stk(c,w,a)}
+function poly(pts,[p,q],w=1,a=.8,c=INK){
+  const n=pts.length-1,i0=Math.floor(q*n),i1=Math.ceil(p*n);if(i1<=i0)return;
+  g.beginPath();g.moveTo(...pts[i0]);for(let i=i0+1;i<=i1;i++)g.lineTo(...pts[Math.min(i,n)]);stk(c,w,a)}
+function gearPts(x,y,r,n,rot){
+  const d=TAU/n,b=r*.86,o=[];
+  for(let i=0;i<n;i++)for(const[rr,f]of[[b,0],[r,.12],[r,.38],[b,.5]]){const a=rot+(i+f)*d;o.push([x+Math.cos(a)*rr,y+Math.sin(a)*rr])}
+  o.push(o[0]);return o}
+function ticks(x,y,r,n,lg,sl,ll,rot,[p,q],w=.8,a=.7){
+  const i0=Math.floor(n*q),i1=Math.floor(n*p);if(i1<=i0)return;
+  g.beginPath();
+  for(let i=i0;i<i1;i++){const an=rot+i/n*TAU,l=i%lg?sl:ll,c=Math.cos(an),s=Math.sin(an);
+    g.moveTo(x+c*r,y+s*r);g.lineTo(x+c*(r+l),y+s*(r+l))}
+  stk(INK,w,a)}
+function txt(s,x,y,[p,q],sz=.02,a=.7,c=INK){
+  const al=Math.min(p,1-q)*a;if(al<=.02)return;
+  g.globalAlpha=al;g.fillStyle=c;g.font=`${sz*u}px ui-monospace,Menlo,Consolas,monospace`;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y)}
+function dot(x,y,r,[p,q],c=RED){if(p<.9||q>.1)return;g.beginPath();g.arc(x,y,r,0,TAU);g.globalAlpha=1-q;g.fillStyle=c;g.fill()}
+function dim(x1,y1,x2,y2,pq,a=.7){
+  ln(x1,y1,x2,y2,pq,.8,a);
+  const[p,q]=pq;if(p<.95||q>.3)return;
+  const an=Math.atan2(y2-y1,x2-x1),s=.012*u,f=1-q/.3;
+  for(const[X,Y,d]of[[x1,y1,1],[x2,y2,-1]]){
+    g.beginPath();g.moveTo(X,Y);g.lineTo(X+d*Math.cos(an-.3)*s,Y+d*Math.sin(an-.3)*s);
+    g.moveTo(X,Y);g.lineTo(X+d*Math.cos(an+.3)*s,Y+d*Math.sin(an+.3)*s);
+    g.moveTo(X-Math.sin(an)*s*.8,Y+Math.cos(an)*s*.8);g.lineTo(X+Math.sin(an)*s*.8,Y-Math.cos(an)*s*.8);stk(INK,.8,a*f)}
+  txt((Math.hypot(x2-x1,y2-y1)/u*100).toFixed(1),(x1+x2)/2-Math.sin(an)*.016*u,(y1+y2)/2+Math.cos(an)*.016*u,[1,q],.017,.7)}
+
+function draw(t){
+  const T=37;K=rm?20:t%T;const k=K,sw=rm?6:t;
+  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.drawImage(grid,0,0);
+  g.lineCap='round';g.lineJoin='round';
+
+  // ---- 主円盤（天文時計風）----
+  const mx=W*.5,my=H*.5,Rm=u*.36;
+  ln(0,my,W,my,it(0,4),.8,.35);ln(mx,0,mx,H,it(.4,4),.8,.35);
+  ln(mx-Rm*1.5,my-Rm*1.5,mx+Rm*1.5,my+Rm*1.5,it(1,4),.7,.25);
+  ln(mx+Rm*1.5,my-Rm*1.5,mx-Rm*1.5,my+Rm*1.5,it(1.3,4),.7,.25);
+  arc(mx,my,Rm,-PI/2,1.5*PI,it(0,3),1.4,.9);
+  arc(mx,my,Rm*.94,-PI/2,1.5*PI,it(.5,3),.7,.6);
+  ticks(mx,my,Rm*.94,144,12,Rm*.025,Rm*.055,sw*.02,it(1,3.5));
+  arc(mx,my,Rm*.72,-PI/2,1.5*PI,it(2,2.5),1,.8);
+  for(let i=0;i<12;i++){const a=i/12*TAU-PI/2;txt(String(i||12),mx+Math.cos(a)*Rm*.82,my+Math.sin(a)*Rm*.82,it(3+i*.1,1),.02,.75)}
+  // 偏心円
+  arc(mx,my-Rm*.15,Rm*.55,0,TAU,it(3,2.5),.9,.7);
+  arc(mx+Rm*.12,my+Rm*.1,Rm*.4,0,TAU,it(3.6,2.5),.8,.6);
+  g.setLineDash([6*D,5*D]);g.lineDashOffset=-sw*8*D;
+  arc(mx,my,Rm*.62,0,TAU,it(4,2.5),.8,.6);g.setLineDash([]);
+  // 回転する腕（定規）と角度弧
+  const an=sw*.12-PI/3,ax=Math.cos(an),ay=Math.sin(an),pa=it(5,2.5);
+  ln(mx,my,mx+ax*Rm*1.15,my+ay*Rm*1.15,pa,1.2,.9);
+  ln(mx-ay*Rm*.03,my+ax*Rm*.03,mx+ax*Rm*1.15-ay*Rm*.03,my+ay*Rm*1.15+ax*Rm*.03,pa,.7,.5);
+  ticks(mx+ax*Rm*.2,my+ay*Rm*.2,0,1,1,0,0,0,[0,0]);
+  if(pa[0]>0){g.beginPath();for(let i=0;i<=60*pa[0]-60*pa[1];i++){const f=(i+60*pa[1])/60,l=Rm*(.2+.95*f),sl=i%5?.012:.024;
+    g.moveTo(mx+ax*l,my+ay*l);g.lineTo(mx+ax*l-ay*sl*u,my+ay*l+ax*sl*u)}stk(INK,.8,.7)}
+  arc(mx,my,Rm*.3,0,an<0?an+TAU:an,it(6,2),1,.8);
+  txt('\u03b8 = '+(((an%TAU+TAU)%TAU)*180/PI).toFixed(1)+'\u00b0',mx+Math.cos(an/2)*Rm*.42,my+Math.sin(an/2)*Rm*.42+Rm*.06,it(6.5,1),.017,.8);
+  dot(mx+ax*Rm,my+ay*Rm,.008*u,it(6,1));
+  arc(mx+ax*Rm*1.2,my+ay*Rm*1.2,Rm*.05,0,TAU,pa,1,.9);
+  // 中央の噛み合う歯車
+  const g1=it(6,3);
+  poly(gearPts(mx,my,Rm*.22,24,sw*.3),g1,1.1,.9);arc(mx,my,Rm*.13,0,TAU,g1,.8,.7);
+  const gx=mx+Math.cos(PI*.75)*Rm*.315,gy=my+Math.sin(PI*.75)*Rm*.315;
+  poly(gearPts(gx,gy,Rm*.11,12,-sw*.6+PI/12),it(7,3),1.1,.9);arc(gx,gy,Rm*.04,0,TAU,it(7,3),.8,.7,RED);
+
+  // ---- 左上：歯車と目盛環 ----
+  const ax1=W*.2,ay1=H*.19,r1=u*.11;
+  poly(gearPts(ax1,ay1,r1,18,sw*.25),it(8,3),1.1,.9);arc(ax1,ay1,r1*.6,0,TAU,it(8.5,2.5),.8,.7);
+  ticks(ax1,ay1,r1*1.25,60,5,r1*.05,r1*.1,-sw*.05,it(9,3));
+  g.setLineDash([5*D,4*D]);g.lineDashOffset=sw*6*D;arc(ax1,ay1,r1*1.45,0,TAU,it(9.5,2.5),.8,.6);g.setLineDash([]);
+  ln(ax1-r1*1.7,ay1,ax1+r1*1.7,ay1,it(8.5,2),.7,.4);ln(ax1,ay1-r1*1.7,ax1,ay1+r1*1.7,it(8.7,2),.7,.4);
+  dot(ax1,ay1,.007*u,it(10,1));
+
+  // ---- 右上：照準円 ----
+  const tx=W*.8,ty=H*.17,r2=u*.075;
+  arc(tx,ty,r2,0,TAU,it(11,2.5),1.2,.9);arc(tx,ty,r2*.55,0,TAU,it(11.4,2.5),1,.8);arc(tx,ty,r2*.2,0,TAU,it(11.8,2),1.2,.9,RED);
+  ln(tx-r2*1.5,ty,tx+r2*1.5,ty,it(11.5,2),.8,.7);ln(tx,ty-r2*1.5,tx,ty+r2*1.5,it(11.5,2),.8,.7);
+  g.setLineDash([4*D,4*D]);g.lineDashOffset=-sw*10*D;arc(tx,ty,r2*1.3,0,TAU,it(12,2),.8,.6);g.setLineDash([]);
+  txt('N 47.2',tx,ty+r2*1.85,it(13,1),.016,.7);
+
+  // ---- 右下：大歯車 ----
+  const bx=W*.79,by=H*.82,r3=u*.16;
+  poly(gearPts(bx,by,r3,30,-sw*.18),it(10,3.5),1.2,.9);
+  arc(bx,by,r3*.7,0,TAU,it(10.6,2.5),.9,.7);arc(bx,by,r3*.25,0,TAU,it(11,2.5),1,.8);
+  for(let i=0;i<6;i++){const a=i*PI/3-sw*.18;ln(bx+Math.cos(a)*r3*.25,by+Math.sin(a)*r3*.25,bx+Math.cos(a)*r3*.7,by+Math.sin(a)*r3*.7,it(11.5,2),.8,.6)}
+  ticks(bx,by,r3*1.1,90,5,r3*.03,r3*.07,sw*.03,it(12,3));
+  dot(bx,by,.008*u,it(13,1));
+
+  // ---- 左下：偏心円と接線 ----
+  const lx=W*.22,ly=H*.81,r4=u*.13;
+  arc(lx,ly,r4,0,TAU,it(12,2.5),1.1,.85);arc(lx+r4*.3,ly-r4*.1,r4*.6,0,TAU,it(12.5,2.5),.9,.7);arc(lx-r4*.2,ly+r4*.2,r4*.35,0,TAU,it(13,2.5),.9,.7);
+  const b=-sw*.15+.6;
+  ln(lx-Math.cos(b)*r4*1.5+Math.sin(b)*r4,ly-Math.sin(b)*r4*1.5-Math.cos(b)*r4,lx+Math.cos(b)*r4*1.5+Math.sin(b)*r4,ly+Math.sin(b)*r4*1.5-Math.cos(b)*r4,it(13.5,2),.9,.8);
+  dot(lx+Math.sin(b)*r4,ly-Math.cos(b)*r4,.007*u,it(14,1));
+  arc(lx,ly,r4*.5,0,b<0?b+TAU:b,it(14,2),.8,.7);
+
+  // ---- 寸法線・連結線 ----
+  dim(ax1+r1*1.7,H*.08,tx-r2*1.5,H*.08,it(14,2));
+  dim(W*.08,ay1+r1*1.7,W*.08,ly-r4*1.2,it(15,2));
+  dim(bx+r3*1.2,by-r3*1.1,bx+r3*1.2,ty+r2*1.5,it(15.5,2));
+  ln(ax1,ay1,mx,my,it(14,3),.7,.35);ln(tx,ty,mx,my,it(14.5,3),.7,.35);
+  ln(bx,by,mx,my,it(15,3),.7,.35);ln(lx,ly,mx,my,it(15.5,3),.7,.35);
+}
+function loop(now){draw((now-t0)/1000);if(!rm)requestAnimationFrame(loop)}
+// 動きを減らす設定の時は静止画にし、ボタンで最初から再生できるようにする
+const nxPlay=document.getElementById('nx-play');if(rm)nxPlay.hidden=false;
+nxPlay.addEventListener('click',()=>{rm=false;nxPlay.hidden=true;t0=performance.now();requestAnimationFrame(loop)});
+requestAnimationFrame(loop);
+addEventListener('resize',()=>{if(rm)draw(0)});
+</script>
+</body>
+</html>

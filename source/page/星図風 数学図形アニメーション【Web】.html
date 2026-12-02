@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>星図風 数学図形アニメーション</title>
+<style>
+:root{--bg:#040816;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#040816}}
+:root[data-theme="dark"]{--bg:#040816}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+<style>.nx-home{position:fixed;left:12px;top:10px;z-index:2;font:13px "Yu Gothic UI",sans-serif;color:#8aa;text-decoration:none;opacity:.6;padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.25)}.nx-home:hover,.nx-home:focus-visible{opacity:1}#nx-play{position:fixed;left:50%;bottom:4vh;transform:translateX(-50%);z-index:2;padding:8px 18px;border-radius:999px;border:1px solid rgba(140,170,190,.5);background:rgba(10,20,30,.7);color:#cde;font:13px "Yu Gothic UI",sans-serif;cursor:pointer}</style>
+<a class="nx-home" href="/nexus.html">← ホームへ戻る</a>
+<button id="nx-play" hidden>▶ アニメーションを再生</button>
+<canvas id="c" aria-label="星座、黄道、天球座標、月の満ち欠けが描かれる星図風のアニメーション"></canvas>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+let W,H,D,u,bg,inner=[],outer=[];
+let rm=matchMedia('(prefers-reduced-motion:reduce)').matches,t0=0;
+const PI=Math.PI,TAU=PI*2,INK='#d9cfa8',GOLD='#ffd36b',ICE='#9ad4ff';
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function fit(){
+  D=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*D;H=cv.height=innerHeight*D;u=Math.min(W,H);
+  bg=document.createElement('canvas');bg.width=W;bg.height=H;const q=bg.getContext('2d');
+  const gr=q.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.hypot(W,H)*.55);
+  gr.addColorStop(0,'#0d1a3d');gr.addColorStop(1,'#02040b');q.fillStyle=gr;q.fillRect(0,0,W,H);
+  const r=rng(7),Rm=u*.38;inner=[];outer=[];
+  for(let i=0;i<260;i++){const a=r()*TAU,d=Math.sqrt(r())*.84;inner.push({x:Math.cos(a)*d*Rm,y:Math.sin(a)*d*Rm,s:(.5+r()*r()*1.4)*D,st:2+r()*13,ot:27+r()*8,ph:r()*TAU})}
+  for(let i=0;i<190;i++){const x=r()*W,y=r()*H;if(Math.hypot(x-W/2,y-H/2)<Rm*1.1)continue;outer.push({x,y,s:(.4+r()*r()*1.2)*D,st:1+r()*14,ot:27+r()*8,ph:r()*TAU})}
+}
+addEventListener('resize',fit);fit();
+
+const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>{x=cl(x);return x*x*(3-2*x)};
+let K=0;const seg=(t,s,d)=>ez((t-s)/d);
+const it=(s,d)=>[seg(K,s,d),seg(K,26+(19-s)*.5,2.4)];
+function stk(c,w,a){g.strokeStyle=c;g.lineWidth=w*D;g.globalAlpha=a;g.stroke()}
+function arc(x,y,r,s,e,[p,q],w=1,a=.8,c=INK){if(p<=q||r<=0)return;g.beginPath();g.arc(x,y,r,s+(e-s)*q,s+(e-s)*p);stk(c,w,a)}
+function ell(x,y,rx,ry,rot,[p,q],w=1,a=.7,c=INK){if(p<=q)return;g.beginPath();g.ellipse(x,y,rx,ry,rot,TAU*q,TAU*p);stk(c,w,a)}
+function ln(x1,y1,x2,y2,[p,q],w=1,a=.8,c=INK){if(p<=q)return;g.beginPath();g.moveTo(x1+(x2-x1)*q,y1+(y2-y1)*q);g.lineTo(x1+(x2-x1)*p,y1+(y2-y1)*p);stk(c,w,a)}
+function poly(pts,[p,q],w=1,a=.8,c=INK){const n=pts.length-1,i0=Math.floor(q*n),i1=Math.ceil(p*n);if(i1<=i0)return;g.beginPath();g.moveTo(...pts[i0]);for(let i=i0+1;i<=i1;i++)g.lineTo(...pts[Math.min(i,n)]);stk(c,w,a)}
+function ticks(x,y,r,n,lg,sl,ll,rot,[p,q],w=.8,a=.7){
+  const i0=Math.floor(n*q),i1=Math.floor(n*p);if(i1<=i0)return;g.beginPath();
+  for(let i=i0;i<i1;i++){const an=rot+i/n*TAU,l=i%lg?sl:ll,c=Math.cos(an),s=Math.sin(an);g.moveTo(x+c*r,y+s*r);g.lineTo(x+c*(r+l),y+s*(r+l))}
+  stk(INK,w,a)}
+function txt(s,x,y,[p,q],sz=.018,a=.75,c=INK,rot=0){
+  const al=Math.min(p,1-q)*a;if(al<=.02)return;
+  g.save();g.translate(x,y);g.rotate(rot);g.globalAlpha=al;g.fillStyle=c;g.font=`${sz*u}px ui-monospace,Menlo,Consolas,monospace`;g.textAlign='center';g.textBaseline='middle';g.fillText(s,0,0);g.restore()}
+function star(x,y,s,a,c='#fff'){
+  if(a<=.01)return;g.globalAlpha=a;g.fillStyle=c;g.beginPath();g.arc(x,y,s,0,TAU);g.fill();
+  if(s>2.2*D){g.beginPath();g.moveTo(x-s*3.2,y);g.lineTo(x+s*3.2,y);g.moveTo(x,y-s*3.2);g.lineTo(x,y+s*3.2);stk(c,.7,a*.6)}}
+function glow(x,y,r,a,c='255,211,107'){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(${c},.9)`);gr.addColorStop(1,`rgba(${c},0)`);g.globalAlpha=a;g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
+
+// 星座データ（円盤の半径を1とした座標）
+const CONS=[
+ {n:'URSA MAJOR',c:[-.4,-.36],p:[[0,1,2,3,4,5,6,3]],s:[[-.62,-.42],[-.5,-.47],[-.4,-.52],[-.3,-.5],[-.28,-.36],[-.16,-.33],[-.13,-.46]]},
+ {n:'CASSIOPEIA',c:[.42,-.42],p:[[0,1,2,3,4]],s:[[.22,-.62],[.3,-.5],[.4,-.6],[.5,-.5],[.6,-.58]]},
+ {n:'ORION',c:[.36,.62],p:[[7,0,2,5],[7,1,4,6],[2,3,4],[0,1]],s:[[.25,.22],[.5,.24],[.33,.4],[.38,.41],[.43,.42],[.24,.6],[.52,.58],[.37,.15]]},
+ {n:'CYGNUS',c:[-.42,.72],p:[[0,1,2,3],[4,1,5]],s:[[-.45,.15],[-.42,.3],[-.4,.45],[-.42,.62],[-.58,.32],[-.26,.28]]},
+ {n:'LYRA',c:[.04,.66],p:[[0,1,2,3,4,1]],s:[[0,.62],[.06,.7],[.12,.68],[.1,.79],[.04,.8]]}
+];
+function moon(x,y,r,j,a){
+  g.save();g.translate(x,y);if(j>4)g.scale(-1,1);
+  const ph=(j>4?8-j:j)/8*TAU,c=Math.cos(ph);
+  g.beginPath();g.arc(0,0,r,-PI/2,PI/2,false);g.ellipse(0,0,Math.max(Math.abs(r*c),.01),r,0,PI/2,-PI/2,c>0);g.closePath();
+  g.fillStyle=GOLD;g.globalAlpha=a;g.fill();g.restore()}
+
+function draw(t){
+  const T=39;K=rm?20:t%T;const k=K,sw=rm?6:t;
+  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.drawImage(bg,0,0);
+  g.lineCap='round';g.lineJoin='round';
+  const mx=W*.5,my=H*.5,Rm=u*.38,ro=sw*.02,cr=Math.cos(ro),sr=Math.sin(ro);
+  const up=(x,y)=>[mx+(x*cr-y*sr)*Rm,my+(x*sr+y*cr)*Rm]; // 回転後の画面座標
+
+  // 背景の星
+  for(const s of outer){const a=Math.min(seg(k,s.st,1.2),1-seg(k,s.ot,1.2));star(s.x,s.y,s.s,a*(.55+.4*Math.sin(sw*1.3+s.ph)))}
+
+  // 外枠：目盛・黄道十二宮の帯
+  arc(mx,my,Rm*1.0,-PI/2,1.5*PI,it(0,3),1.5,.9,GOLD);
+  arc(mx,my,Rm*1.06,-PI/2,1.5*PI,it(.4,3),.8,.55);
+  ticks(mx,my,Rm*1.06,144,12,Rm*.02,Rm*.05,-sw*.01,it(1,3.5));
+  arc(mx,my,Rm*.88,-PI/2,1.5*PI,it(1.5,3),.9,.7);arc(mx,my,Rm*.94,-PI/2,1.5*PI,it(1.8,3),.9,.7);
+  const zr=-sw*.01,GL='\u2648\u2649\u264A\u264B\u264C\u264D\u264E\u264F\u2650\u2651\u2652\u2653';
+  for(let i=0;i<12;i++){
+    const a=zr+i*PI/6,b=a+PI/12,pq=it(3+i*.15,1.2);
+    ln(mx+Math.cos(a)*Rm*.88,my+Math.sin(a)*Rm*.88,mx+Math.cos(a)*Rm*.94,my+Math.sin(a)*Rm*.94,pq,.8,.7);
+    txt(GL[i]+'\uFE0E',mx+Math.cos(b)*Rm*.91,my+Math.sin(b)*Rm*.91,pq,.021,.95,GOLD,b+PI/2)}
+  for(let i=0;i<24;i++){const a=i/24*TAU-PI/2;txt(String(i),mx+Math.cos(a)*Rm*.8,my+Math.sin(a)*Rm*.8,it(4+i*.08,1),.014,.65)}
+
+  // 回転する天球
+  g.save();g.translate(mx,my);g.rotate(ro);
+  for(let i=0;i<24;i++){const a=i/24*TAU;ln(Math.cos(a)*Rm*.1,Math.sin(a)*Rm*.1,Math.cos(a)*Rm*.76,Math.sin(a)*Rm*.76,it(3+i*.1,2),.7,.2)}
+  arc(0,0,Rm*.3,0,TAU,it(3,3),.8,.35);arc(0,0,Rm*.74,0,TAU,it(3.4,3),.8,.35);
+  g.setLineDash([5*D,5*D]);g.lineDashOffset=-sw*6*D;arc(0,0,Rm*.52,0,TAU,it(4,3),.9,.6,ICE);g.setLineDash([]);
+  const ex=0,ey=-Rm*.18,er=Rm*.56;
+  arc(ex,ey,er,0,TAU,it(5,3.5),1.6,.95,GOLD);
+  ticks(ex,ey,er,72,6,Rm*.02,Rm*.045,0,it(5.5,3),.8,.8);
+  for(const s of[-1,1]){arc(s*Rm*.519,Rm*.03,Rm*.03,0,TAU,it(7,1.5),1.2,.95,GOLD)}
+  // 星座
+  CONS.forEach((C,i)=>{
+    const pq=it(6+i*1.2,2);
+    for(const path of C.p)poly(path.map(j=>[C.s[j][0]*Rm,C.s[j][1]*Rm]),pq,1,.85,ICE);
+    C.s.forEach(([x,y],j)=>{const a=Math.min(seg(k,7+i*1.2+j*.1,.8),1-seg(k,26+(19-6-i*1.2)*.5,2));star(x*Rm,y*Rm,(1.5+(j%3)*.5)*D,a*(.8+.2*Math.sin(sw*2+j)),j%2?'#fff':'#bfe6ff')})});
+  // 天球上の星
+  for(const s of inner){const a=Math.min(seg(k,s.st,1.2),1-seg(k,s.ot,1.2));star(s.x,s.y,s.s,a*(.55+.4*Math.sin(sw*1.5+s.ph)))}
+  g.restore();
+
+  // 星座名・分点（文字は常に正立）
+  CONS.forEach((C,i)=>{const[x,y]=up(C.c[0],C.c[1]);txt(C.n,x,y+.028*u,it(8+i*1.2,1.5),.013,.7,ICE)});
+  for(const s of[-1,1]){const[x,y]=up(s*.519,.03);txt(s<0?'\u2648\uFE0E':'\u264E\uFE0E',x,y-.035*u,it(7.5,1),.016,.95,GOLD)}
+  // 北極星
+  const pc=it(2,1.5);
+  if(pc[0]>0){const a=Math.min(pc[0],1-pc[1]);glow(mx,my,Rm*(.09+.02*Math.sin(sw*2)),a*.7,'154,212,255');star(mx,my,2.6*D,a,'#fff');txt('POLARIS',mx,my+.032*u,it(3,1.2),.012,.7,ICE)}
+
+  // 月の満ち欠け
+  const my2=H*.055,mr=u*.024,cur=Math.floor((sw*.5)%8);
+  for(let j=0;j<8;j++){
+    const x=mx+(j-3.5)*.105*u,pq=it(9+j*.3,1.5);
+    arc(x,my2,mr,0,TAU,pq,1,.9);
+    if(pq[0]>.95)moon(x,my2,mr,j,.8*(1-pq[1]));
+    if(j===cur&&pq[0]>.95&&pq[1]<.1)arc(x,my2,mr*1.5,0,TAU,[1,0],.8,.9,GOLD)}
+
+  // 左下：惑星の軌道
+  const ox=W*.2,oy=H*.88,ou=u*.11,tilt=-.35,po=it(12,2.5);
+  [[.45,.9],[.72,1.4],[1,2]].forEach(([f,sp],i)=>{
+    ell(ox,oy,ou*f,ou*f*.42,tilt,it(12+i*.5,3),.9,.75);
+    const a=sw*.35/f*sp*.6+i*2,px=ou*f*Math.cos(a),py=ou*f*.42*Math.sin(a),c=Math.cos(tilt),s=Math.sin(tilt);
+    if(po[0]>.9&&po[1]<.1)star(ox+px*c-py*s,oy+px*s+py*c,(2.2+i*.5)*D,1-po[1],i===1?ICE:GOLD)});
+  if(po[0]>.5)glow(ox,oy,ou*.25,Math.min(po[0],1-po[1]));
+  ln(ox-ou*1.2,oy,ox+ou*1.2,oy,it(13,2),.6,.35);
+
+  // 右下：羅針盤
+  const bx=W*.8,by=H*.88,cr2=u*.1,pcomp=it(13,3);
+  arc(bx,by,cr2,0,TAU,pcomp,1.1,.85);arc(bx,by,cr2*.78,0,TAU,it(13.4,3),.8,.6);
+  const sp=[];for(let i=0;i<32;i++){const a=i/32*TAU-PI/2,m=i/2,rr=i%2?cr2*.2:(m%4===0?cr2*1.12:m%2===0?cr2*.86:cr2*.6);sp.push([bx+Math.cos(a)*rr,by+Math.sin(a)*rr])}sp.push(sp[0]);
+  poly(sp,it(14,3),1,.9,GOLD);
+  const nd=-PI/2+Math.sin(sw*.6)*.35;ln(bx,by,bx+Math.cos(nd)*cr2*.95,by+Math.sin(nd)*cr2*.95,it(15,1.5),1.3,.95,ICE);
+  txt('N',bx,by-cr2*1.32,it(15,1),.02,.95,GOLD);txt('S',bx,by+cr2*1.32,it(15.3,1),.016,.7);txt('E',bx+cr2*1.32,by,it(15.3,1),.016,.7);txt('W',bx-cr2*1.32,by,it(15.3,1),.016,.7);
+
+  // 流れ星と題字
+  if(k>17&&k<34){const ph=(sw%4.5)/1.3;if(ph<1){const x=W*(.95-ph*.55),y=H*(.12+ph*.2),f=Math.sin(ph*PI);ln(x+u*.13,y-u*.07,x,y,[1,0],1.4,f*.9,'#fff');glow(x,y,u*.02,f,'255,255,255')}}
+  txt('CARTA  COELESTIS',mx,H*.955,it(16,2),.016,.7,GOLD);
+}
+function loop(now){draw((now-t0)/1000);if(!rm)requestAnimationFrame(loop)}
+// 動きを減らす設定の時は静止画にし、ボタンで最初から再生できるようにする
+const nxPlay=document.getElementById('nx-play');if(rm)nxPlay.hidden=false;
+nxPlay.addEventListener('click',()=>{rm=false;nxPlay.hidden=true;t0=performance.now();requestAnimationFrame(loop)});
+requestAnimationFrame(loop);
+addEventListener('resize',()=>{if(rm)draw(0)});
+</script>
+</body>
+</html>

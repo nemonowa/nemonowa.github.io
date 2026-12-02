@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>生命の花｜シード・オブ・ライフ アニメーション</title>
+<style>
+:root{--bg:#000;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;height:100%;background:var(--bg);overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+<style>.nx-home{position:fixed;left:12px;top:10px;z-index:2;font:13px "Yu Gothic UI",sans-serif;color:#8aa;text-decoration:none;opacity:.6;padding:4px 8px;border-radius:6px;background:rgba(0,0,0,.25)}.nx-home:hover,.nx-home:focus-visible{opacity:1}#nx-play{position:fixed;left:50%;bottom:4vh;transform:translateX(-50%);z-index:2;padding:8px 18px;border-radius:999px;border:1px solid rgba(140,170,190,.5);background:rgba(10,20,30,.7);color:#cde;font:13px "Yu Gothic UI",sans-serif;cursor:pointer}</style>
+<a class="nx-home" href="/nexus.html">← ホームへ戻る</a>
+<button id="nx-play" hidden>▶ アニメーションを再生</button>
+<canvas id="c" aria-label="シード・オブ・ライフからフラワー・オブ・ライフ、メタトロンキューブへ展開する神聖幾何学アニメーション"></canvas>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+let W,H,D,R,cx,cy,grad;
+let rm=matchMedia('(prefers-reduced-motion:reduce)').matches,t0=0;
+function fit(){
+  D=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*D;H=cv.height=innerHeight*D;
+  R=Math.min(W*.4,H*.36);cx=W/2;cy=H*.5;
+  grad=g.createLinearGradient(0,cy-R,0,cy+R);
+  grad.addColorStop(0,'#2a86a0');grad.addColorStop(1,'#48d4a4');
+}
+addEventListener('resize',fit);fit();
+
+const PI=Math.PI,TAU=PI*2;
+const cl=x=>Math.max(0,Math.min(1,x)),ez=x=>{x=cl(x);return x*x*(3-2*x)};
+const seg=(t,s,d)=>ez((t-s)/d);
+let A=1,ro=0;
+const P=(x,y)=>[cx+x*R,cy+y*R];
+const Q=(x,y)=>{const c=Math.cos(ro),s=Math.sin(ro);return[x*c-y*s,x*s+y*c]};
+function stroke(w,a){g.lineWidth=w*D;g.strokeStyle=grad;g.globalAlpha=cl(a*A);g.stroke()}
+function arc(x,y,r,s,e,p,w=1,a=.8,q=0){
+  if(p<=q)return;const[X,Y]=P(x,y);
+  g.beginPath();g.arc(X,Y,r*R,s+(e-s)*q,s+(e-s)*p);stroke(w,a)}
+function line(x1,y1,x2,y2,p,w=1,a=.8,q=0){
+  if(p<=q)return;const[a1,b1]=P(x1,y1),[a2,b2]=P(x2,y2);
+  g.beginPath();g.moveTo(a1+(a2-a1)*q,b1+(b2-b1)*q);g.lineTo(a1+(a2-a1)*p,b1+(b2-b1)*p);stroke(w,a)}
+function dot(x,y,r,a=1){const[X,Y]=P(x,y);g.beginPath();g.arc(X,Y,r*R,0,TAU);g.fillStyle=grad;g.globalAlpha=cl(a*A);g.fill()}
+function glow(x,y,r,a){
+  const[X,Y]=P(x,y),gr=g.createRadialGradient(X,Y,0,X,Y,r*R);
+  gr.addColorStop(0,'rgba(150,255,225,.95)');gr.addColorStop(1,'rgba(72,212,164,0)');
+  g.globalAlpha=cl(a*A);g.fillStyle=gr;g.beginPath();g.arc(X,Y,r*R,0,TAU);g.fill()}
+
+// 幾何データ
+const r=.3,S3=Math.sqrt(3),ang=i=>-PI/2+i*PI/3;
+const circles=[{x:0,y:0,s:.5,d:1.3,a:.95,o:33}];
+for(let i=0;i<6;i++)circles.push({x:r*Math.cos(ang(i)),y:r*Math.sin(ang(i)),s:1.8+i*.55,d:1.3,a:.95,o:30.5+(5-i)*.3});
+for(let i=0;i<6;i++){
+  circles.push({x:2*r*Math.cos(ang(i)),y:2*r*Math.sin(ang(i)),s:5.6+i*.4,d:1.2,a:.7,o:28.5+(5-i)*.28});
+  circles.push({x:S3*r*Math.cos(ang(i)+PI/6),y:S3*r*Math.sin(ang(i)+PI/6),s:6+i*.4,d:1.2,a:.7,o:28.5+(5-i)*.28+.14})}
+// メタトロンキューブの13点（中心・内側6・外側6）
+const pts=[[0,0]];
+for(let i=0;i<6;i++)pts.push([r*Math.cos(ang(i)),r*Math.sin(ang(i))]);
+for(let i=0;i<6;i++)pts.push([2*r*Math.cos(ang(i)),2*r*Math.sin(ang(i))]);
+const pairs=[];
+for(let i=0;i<13;i++)for(let j=i+1;j<13;j++)pairs.push([i,j]);
+
+function draw(t){
+  g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';
+  g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,W,H);
+  const T=41,k=rm?20:t%T;A=1;
+  const sw=rm?6:t;ro=sw*.03;
+  const wave=seg(k,17,3)*(1-seg(k,26,3));
+  const L=1-seg(k,31,2); // 光点のフェード
+
+  // 外周リング・目盛・破線
+  const oR=seg(k,34.5,3);
+  arc(0,0,1,-PI/2,1.5*PI,seg(k,0,2.6),1.4,.95,oR);
+  arc(0,0,1.045,-PI/2,1.5*PI,seg(k,.4,2.6),.8,.6,seg(k,35,3));
+  const pt=seg(k,.8,2.6),N=144,oT=seg(k,33.5,3);
+  for(let i=Math.floor(N*oT);i<N*pt;i++){
+    const a=i/N*TAU-PI/2-sw*.02,l=i%12?.018:.045;
+    line(Math.cos(a)*1.06,Math.sin(a)*1.06,Math.cos(a)*(1.06+l),Math.sin(a)*(1.06+l),1,.8,.7)}
+  if(k>1.5){
+    g.setLineDash([.03*R,.02*R,.006*R,.02*R]);g.lineDashOffset=(sw*10)%1000;
+    arc(0,0,1.16,0,TAU,1,1,.5*(1-seg(k,33,3)));g.setLineDash([])}
+  arc(0,0,.9,-PI/2,1.5*PI,seg(k,8,3),1.1,.85,seg(k,31.5,3));
+
+  // シード → フラワー・オブ・ライフ
+  for(const c of circles){
+    const p=seg(k,c.s,c.d),q=seg(k,c.o,1.2);if(p<=q)continue;
+    const[x,y]=Q(c.x,c.y);
+    const a=c.a*(1-wave*.25+wave*.25*(Math.sin(Math.hypot(c.x,c.y)*9-sw*1.6)+1));
+    arc(x,y,r,-PI/2,1.5*PI,p,1.2,Math.min(1,a),q)}
+
+  // フルーツ・オブ・ライフの小円とメタトロンの線
+  const pf=seg(k,10,2.5),qf=seg(k,27,2.5);
+  if(pf>qf)for(let i=0;i<13;i++){const[x,y]=Q(pts[i][0],pts[i][1]);arc(x,y,r/2,0,TAU,pf,1,.9,qf);if(pf>.9&&qf<.1)dot(x,y,.008,.9)}
+  const pl=seg(k,12,5),n=Math.floor(pairs.length*pl),n0=Math.floor(pairs.length*seg(k,24.5,4));
+  if(n>n0){
+    g.beginPath();
+    for(let q=n0;q<n;q++){
+      const[a,b]=pairs[q],[x1,y1]=Q(...pts[a]),[x2,y2]=Q(...pts[b]),[X1,Y1]=P(x1,y1),[X2,Y2]=P(x2,y2);
+      g.moveTo(X1,Y1);g.lineTo(X2,Y2)}
+    stroke(.7,.38)}
+  // 六芒星
+  const ph=seg(k,16,2.5),qh=seg(k,23.5,2.5);
+  for(let i=0;i<6;i++){
+    const[a1,b1]=Q(...pts[7+i]),[a2,b2]=Q(...pts[7+(i+2)%6]),[a3,b3]=Q(...pts[7+(i+1)%6]);
+    line(a1,b1,a2,b2,ph,1.3,.95,qh);line(a1,b1,a3,b3,ph,1,.8,qh)}
+
+  // 動き：光点と中心の脈動
+  if(k>7&&L>0){
+    const a=sw*.5-PI/2,x=Math.cos(a)*.9,y=Math.sin(a)*.9;
+    line(0,0,x,y,1,.8,.14*L);glow(x,y,.06,.9*L);dot(x,y,.011,L);
+    const b=-sw*.8,qx=r*Math.cos(b),qy=r*Math.sin(b);
+    glow(qx,qy,.045,.8*L);dot(qx,qy,.009,L);
+    glow(0,0,.05+.02*Math.sin(sw*2),.55*L)}
+  if(k>.6)dot(0,0,.012,1-seg(k,36.5,1.5));
+}
+function loop(now){draw((now-t0)/1000);if(!rm)requestAnimationFrame(loop)}
+// 動きを減らす設定の時は静止画にし、ボタンで最初から再生できるようにする
+const nxPlay=document.getElementById('nx-play');if(rm)nxPlay.hidden=false;
+nxPlay.addEventListener('click',()=>{rm=false;nxPlay.hidden=true;t0=performance.now();requestAnimationFrame(loop)});
+requestAnimationFrame(loop);
+addEventListener('resize',()=>{if(rm)draw(0)});
+</script>
+</body>
+</html>

@@ -1,0 +1,2891 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>パーティクル・プロッター</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=JetBrains+Mono:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: a studio. Large 3D viewer on the left with its own output dock, tabbed inspector on the right.
+   Palette: deepslate and diorite neutrals with a lapis accent; plot order runs lapis, amethyst, copper. */
+:root {
+  --ground: #dfe4e2;
+  --panel: #eef1ef;
+  --field: #fafbfa;
+  --ink: #161c1a;
+  --ink-soft: #4b5753;
+  --line: #c2cbc7;
+  --line-strong: #98a5a0;
+  --accent: #2552c9;
+  --accent-ink: #ffffff;
+  --accent-tint: #dbe4fb;
+  --danger: #b42318;
+  --danger-tint: #fbe4e1;
+  --ok: #1f7a48;
+  --warn: #8a6d00;
+  --plot-bg: #f7f9f8;
+  --plot-grid: #cfd7d3;
+  --seq-a: #2552c9;
+  --seq-b: #8a3fc0;
+  --seq-c: #d9691c;
+  --shadow: 0 1px 0 rgba(22,28,26,.06), 0 8px 24px rgba(22,28,26,.08);
+  --font-display: "DotGothic16", "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #121516;
+    --panel: #1b1f21;
+    --field: #23282a;
+    --ink: #e8edeb;
+    --ink-soft: #a3aeaa;
+    --line: #323a3c;
+    --line-strong: #4d5859;
+    --accent: #7ea0ff;
+    --accent-ink: #0b1430;
+    --accent-tint: #1f2c52;
+    --danger: #ff8a7e;
+    --danger-tint: #3a1f1c;
+    --ok: #6fd49a;
+    --warn: #e6c84a;
+    --plot-bg: #161a1b;
+    --plot-grid: #2d3536;
+    --seq-a: #7ea0ff;
+    --seq-b: #c590f5;
+    --seq-c: #ffb066;
+    --shadow: 0 1px 0 rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #121516;
+  --panel: #1b1f21;
+  --field: #23282a;
+  --ink: #e8edeb;
+  --ink-soft: #a3aeaa;
+  --line: #323a3c;
+  --line-strong: #4d5859;
+  --accent: #7ea0ff;
+  --accent-ink: #0b1430;
+  --accent-tint: #1f2c52;
+  --danger: #ff8a7e;
+  --danger-tint: #3a1f1c;
+  --ok: #6fd49a;
+  --warn: #e6c84a;
+  --plot-bg: #161a1b;
+  --plot-grid: #2d3536;
+  --seq-a: #7ea0ff;
+  --seq-b: #c590f5;
+  --seq-c: #ffb066;
+  --shadow: 0 1px 0 rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--accent); color: var(--accent-ink); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mono { font-family: var(--font-mono); font-size: 13px; }
+
+/* ---------- frame ---------- */
+.app {
+  min-height: 100%;
+  padding-block: 12px;
+  padding-inline: clamp(16px, 2vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.logo { display: grid; grid-template-columns: repeat(3, 6px); gap: 2px; flex: none; }
+.logo i { width: 6px; height: 6px; background: var(--line-strong); }
+.logo i.on { background: var(--accent); }
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.35rem;
+  letter-spacing: .02em;
+  text-wrap: balance;
+}
+.top .seg { margin-left: auto; }
+.tagline { margin: 0; color: var(--ink-soft); font-size: 13px; flex: 1 1 260px; min-width: 0; }
+.home-link { color: var(--ink-soft); font-size: 12px; text-decoration: none; padding: 4px 8px; border-radius: 6px; border: 1px solid transparent; }
+.home-link:hover, .home-link:focus-visible { color: var(--ink); border-color: currentColor; }
+
+.studio { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+@media (min-width: 1000px) and (min-height: 620px) {
+  .app { height: 100%; min-height: 0; }
+  .studio { flex: 1; min-height: 0; grid-template-columns: minmax(0, 1fr) 440px; gap: 16px; }
+  .viewer, .inspector { min-height: 0; }
+  .tabpanels { overflow-y: auto; }
+  .plot-wrap { flex: 1; min-height: 0; }
+}
+
+/* ---------- controls ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 36px; padding: 0 14px;
+  background: var(--field);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.btn:hover { border-color: var(--ink-soft); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+label.btn { cursor: pointer; }
+.btn.small { min-height: 30px; padding: 0 10px; font-size: 13px; }
+.btn.warn { border-color: var(--danger); color: var(--danger); }
+.btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+.chip {
+  min-height: 34px; padding: 0 12px;
+  background: var(--field);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.chip[aria-pressed="true"] { background: var(--accent-tint); border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 4px; overflow: hidden; flex: none; }
+.seg button { min-height: 34px; padding: 0 12px; border: 0; border-right: 1px solid var(--line); background: var(--field); font-size: 13px; white-space: nowrap; }
+.seg button:last-child { border-right: 0; }
+.seg button[aria-checked="true"] { background: var(--accent-tint); color: var(--accent); font-weight: 700; }
+.seg button:focus-visible { outline-offset: -2px; }
+
+input[type="text"], input[type="number"], select, textarea {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 10px;
+  background: var(--field);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  font: inherit;
+}
+input[type="number"] { font-family: var(--font-mono); font-size: 13px; }
+input[aria-invalid="true"] { border-color: var(--danger); background: var(--danger-tint); }
+textarea { resize: vertical; font-family: var(--font-mono); font-size: 12px; line-height: 1.5; white-space: pre; overflow: auto; }
+select[size] { padding: 2px; }
+select[size] option { padding: 4px 8px; }
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.check { display: flex; align-items: center; gap: 8px; cursor: pointer; min-height: 32px; }
+
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 20px; background: transparent; cursor: pointer; margin: 0;
+  --pct: 50%;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 3px; border: 1px solid var(--line-strong);
+  background: linear-gradient(to right, var(--accent) var(--pct), var(--field) var(--pct));
+}
+input[type="range"]::-moz-range-track { height: 6px; border-radius: 3px; border: 1px solid var(--line-strong); background: var(--field); }
+input[type="range"]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--accent); }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 16px; height: 16px; margin-top: -6px; border-radius: 2px;
+  background: var(--field); border: 2px solid var(--accent);
+}
+input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 2px; background: var(--field); border: 2px solid var(--accent); }
+
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field > label, .group-title { font-size: 12px; font-weight: 700; color: var(--ink-soft); letter-spacing: .04em; }
+.axis-tag {
+  display: inline-block; min-width: 20px; padding: 0 4px; margin-right: 4px; text-align: center;
+  background: var(--accent-tint); color: var(--accent); font-family: var(--font-mono); font-weight: 700; border-radius: 2px;
+}
+.err { margin: 0; color: var(--danger); font-size: 12px; line-height: 1.45; }
+.hint { margin: 0; color: var(--ink-soft); font-size: 12px; line-height: 1.6; }
+.row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+
+/* ---------- viewer ---------- */
+.viewer { display: flex; flex-direction: column; overflow: hidden; }
+.viewer-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.size-ctl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); }
+.size-ctl input { width: 88px; }
+.plot-wrap { position: relative; height: clamp(320px, 72vw, 540px); background: var(--plot-bg); }
+#graph { position: absolute; inset: 0; }
+.axis-key, .nav-key {
+  position: absolute; z-index: 2; margin: 0; padding: 2px 8px;
+  font-size: 11px; color: var(--ink-soft);
+  background: color-mix(in srgb, var(--plot-bg) 82%, transparent);
+  border-radius: 3px; pointer-events: none;
+}
+.axis-key { left: 10px; top: 10px; font-family: var(--font-mono); }
+.nav-key { left: 10px; bottom: 10px; }
+.plot-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; color: var(--danger); }
+.toast {
+  position: absolute; z-index: 3; left: 50%; bottom: 12px; transform: translateX(-50%);
+  max-width: calc(100% - 24px);
+  padding: 8px 14px; border-radius: 4px;
+  background: var(--ink); color: var(--panel); font-size: 13px; font-weight: 500;
+  box-shadow: var(--shadow);
+}
+.toast.bad { background: var(--danger); color: var(--accent-ink); }
+.viewer-foot {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+}
+.stats { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; min-width: 0; }
+.stats div { display: flex; align-items: baseline; gap: 6px; }
+.stats dt { color: var(--ink-soft); font-size: 12px; }
+.stats dd { margin: 0; font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+.status-line { flex-basis: 100%; margin: 0; font-size: 12px; color: var(--danger); }
+.dock { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- inspector ---------- */
+.inspector { display: flex; flex-direction: column; overflow: hidden; }
+.tabs { display: flex; border-bottom: 1px solid var(--line); flex: none; }
+.tab {
+  position: relative; flex: 1 1 0; min-width: 0; min-height: 46px; padding: 8px 2px;
+  background: transparent; border: 0; border-bottom: 3px solid transparent;
+  color: var(--ink-soft); font-weight: 700; font-size: 13px; white-space: nowrap;
+}
+.tab[hidden] { display: none; }
+.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tab:focus-visible { outline-offset: -3px; }
+.tab[data-err="1"]::after { content: ""; position: absolute; top: 10px; right: 14%; width: 7px; height: 7px; background: var(--danger); border-radius: 50%; }
+.tabpanels { flex: 1; min-height: 0; }
+.tabpanel { padding: 16px; display: flex; flex-direction: column; gap: 18px; }
+.tabpanel[hidden] { display: none; }
+.section { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.section-title { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 15px; letter-spacing: .03em; }
+
+.preset-group { display: flex; flex-direction: column; gap: 8px; }
+.preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 8px; }
+.preset-card {
+  display: flex; flex-direction: column; gap: 6px; min-width: 0;
+  padding: 8px; text-align: left;
+  background: var(--field); border: 1px solid var(--line); border-radius: 4px;
+}
+.preset-card:hover { border-color: var(--line-strong); }
+.preset-card[aria-pressed="true"] { background: var(--accent-tint); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.thumb { display: block; width: 100%; aspect-ratio: 5 / 3; }
+.preset-name { font-size: 12px; font-weight: 500; line-height: 1.35; text-wrap: balance; overflow-wrap: anywhere; }
+
+.cur-shape { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: var(--field); border: 1px solid var(--line); border-radius: 4px; }
+.cur-shape strong { font-weight: 700; }
+.param-row { display: grid; grid-template-columns: minmax(70px, 96px) minmax(0, 1fr) 72px; align-items: center; gap: 10px; }
+.param-row label { font-size: 13px; }
+.param-row input[type="number"] { min-height: 30px; padding: 2px 6px; }
+
+.particle-list { min-height: 0; }
+.sel-inline { width: auto; min-height: 34px; padding: 2px 8px; font-size: 13px; }
+.nat-row { display: flex; flex-direction: column; gap: 2px; }
+
+.shape-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.shape-item { display: flex; align-items: stretch; background: var(--field); border: 1px solid var(--line); border-radius: 4px; min-width: 0; }
+.shape-item[data-sel="1"] { background: var(--accent-tint); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.shape-item[data-off="1"] .shape-pick { opacity: .55; }
+.shape-pick { flex: 1; min-width: 0; padding: 8px 10px; text-align: left; background: transparent; border: 0; border-radius: 4px; display: flex; flex-direction: column; gap: 0; }
+.shape-pick .nm { font-weight: 700; overflow-wrap: anywhere; line-height: 1.35; }
+.shape-pick .sub { font-size: 12px; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.shape-pick .bad { color: var(--danger); font-weight: 700; }
+.shape-pick .anc { color: var(--warn); font-weight: 700; }
+.shape-eye { flex: none; width: 44px; background: transparent; border: 0; border-left: 1px solid var(--line); font-size: 12px; color: var(--ink-soft); }
+.shape-eye[aria-pressed="true"] { color: var(--accent); font-weight: 700; }
+.editing { padding: 6px 10px; background: var(--accent-tint); color: var(--accent); border-radius: 4px; font-size: 12px; font-weight: 700; overflow-wrap: anywhere; }
+.act-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.cmd-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--ink-soft); }
+
+.mine-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.mine-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; background: var(--field); border: 1px solid var(--line); border-radius: 4px; }
+.mine-item .nm { font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.mine-item .sub { display: block; font-size: 12px; color: var(--ink-soft); font-weight: 400; }
+.mine-actions { display: flex; gap: 6px; }
+.empty { padding: 14px; border: 1px dashed var(--line-strong); border-radius: 4px; color: var(--ink-soft); font-size: 13px; }
+details { border: 1px solid var(--line); border-radius: 4px; background: var(--field); }
+summary { padding: 8px 12px; cursor: pointer; font-weight: 700; font-size: 13px; }
+details > div { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-soft); line-height: 1.7; }
+details code { font-family: var(--font-mono); background: var(--panel); padding: 0 4px; border-radius: 2px; color: var(--ink); }
+
+@media (max-width: 520px) {
+  h1 { font-size: 1.15rem; }
+  .tagline { flex-basis: 100%; order: 5; }
+  .param-row { grid-template-columns: minmax(64px, 84px) minmax(0, 1fr) 64px; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i></span>
+      <h1>パーティクル・プロッター</h1>
+    </div>
+    <p class="tagline">数式・線・円・多角形を重ねて、Minecraft の <span class="mono">/particle</span> コマンドを作ります。</p>
+    <div class="seg" role="radiogroup" aria-label="Language / 言語" id="segLang">
+      <button type="button" role="radio" data-v="ja" aria-checked="true" lang="ja">日本語</button>
+      <button type="button" role="radio" data-v="en" aria-checked="false" lang="en">English</button>
+    </div>
+    <button type="button" class="btn small" id="btnResetAll">すべて初期化</button>
+    <a class="home-link" href="/nexus.html" data-noi18n>← NEXUS</a>
+  </header>
+
+  <main class="studio">
+    <section class="viewer panel" aria-labelledby="viewerTitle">
+      <h2 id="viewerTitle" class="sr-only">3Dプレビュー</h2>
+      <div class="viewer-bar">
+        <div class="seg" role="radiogroup" aria-label="表示方法" id="segMode">
+          <button type="button" role="radio" data-v="markers" aria-checked="true">点</button>
+          <button type="button" role="radio" data-v="lines" aria-checked="false">線</button>
+          <button type="button" role="radio" data-v="lines+markers" aria-checked="false">点+線</button>
+        </div>
+        <button type="button" class="chip" id="chipColor" aria-pressed="true">順番で色分け</button>
+        <button type="button" class="chip" id="chipEqual" aria-pressed="true">実寸比</button>
+        <button type="button" class="chip" id="chipRotate" aria-pressed="false">自動回転</button>
+        <label class="size-ctl" for="selGrid">格子
+          <select id="selGrid" class="sel-inline">
+            <option value="auto">自動</option>
+            <option value="off">なし</option>
+            <option value="block">1 ブロック</option>
+            <option value="half">0.5 ブロック</option>
+          </select>
+        </label>
+        <label class="size-ctl" for="viewSize">点の大きさ <input type="range" id="viewSize" min="1" max="8" step="0.5" value="3"></label>
+        <button type="button" class="chip" id="btnResetView">視点を戻す</button>
+      </div>
+      <div class="plot-wrap">
+        <div id="graph" role="img" aria-label="数式から生成したパーティクルの3Dプレビュー"></div>
+        <p class="axis-key" id="axisKey" data-noi18n>X 左 / Y 上 / Z 前</p>
+        <p class="nav-key">ドラッグで回転、ホイールで拡大、右ドラッグで移動</p>
+        <div class="plot-fallback" id="plotFallback" hidden></div>
+        <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+      </div>
+      <div class="viewer-foot">
+        <dl class="stats">
+          <div><dt>点数</dt><dd id="stCount">-</dd></div>
+          <div><dt>大きさ</dt><dd id="stSize">-</dd></div>
+          <div><dt>出力</dt><dd id="stCmd">-</dd></div>
+        </dl>
+        <div class="dock">
+          <button type="button" class="btn primary" id="btnCopy">コマンドをコピー</button>
+          <button type="button" class="btn" id="btnSave">ファイルに保存</button>
+        </div>
+        <p class="status-line" id="statusLine" hidden></p>
+      </div>
+    </section>
+
+    <aside class="inspector panel" aria-label="設定">
+      <div class="tabs" role="tablist" aria-label="設定の種類">
+        <button type="button" class="tab" role="tab" id="tab-scene" aria-selected="true" aria-controls="panel-scene" data-tab="scene">図形</button>
+        <button type="button" class="tab" role="tab" id="tab-shape" aria-selected="false" aria-controls="panel-shape" data-tab="shape" tabindex="-1">形状</button>
+        <button type="button" class="tab" role="tab" id="tab-formula" aria-selected="false" aria-controls="panel-formula" data-tab="formula" tabindex="-1">数式</button>
+        <button type="button" class="tab" role="tab" id="tab-output" aria-selected="false" aria-controls="panel-output" data-tab="output" tabindex="-1">出力</button>
+        <button type="button" class="tab" role="tab" id="tab-mine" aria-selected="false" aria-controls="panel-mine" data-tab="mine" tabindex="-1">マイ形状</button>
+      </div>
+      <div class="tabpanels">
+
+        <div class="tabpanel" role="tabpanel" id="panel-scene" aria-labelledby="tab-scene">
+          <div class="section">
+            <div class="section-head">
+              <h2 class="section-title">図形の一覧</h2>
+              <span class="hint" id="sceneCount"></span>
+            </div>
+            <ul class="shape-list" id="shapeList" aria-label="図形の一覧"></ul>
+            <div class="act-row" id="addRow">
+              <button type="button" class="btn small" data-add="formula">＋ 数式</button>
+              <button type="button" class="btn small" data-add="line">＋ 線</button>
+              <button type="button" class="btn small" data-add="circle">＋ 円</button>
+              <button type="button" class="btn small" data-add="polygon">＋ 多角形</button>
+            </div>
+            <p class="hint">いくつでも図形を重ねて、1 つの関数にまとめて出力できます。選んだ図形の形は「形状」「数式」タブで編集します。</p>
+          </div>
+          <div class="section">
+            <h2 class="section-title">選んだ図形</h2>
+            <div class="row-2">
+              <div class="field"><label for="in_name">名前(出力のコメントになります)</label><input type="text" id="in_name" maxlength="40" autocomplete="off"></div>
+              <div class="field"><label for="in_kind">種類</label>
+                <select id="in_kind">
+                  <option value="formula">数式・プリセット</option>
+                  <option value="line">線(ベジェ対応)</option>
+                  <option value="circle">円・楕円</option>
+                  <option value="polygon">多角形・星形</option>
+                </select>
+              </div>
+            </div>
+            <label class="check" for="in_on"><input type="checkbox" id="in_on"> プレビューと出力に含める</label>
+            <div class="field">
+              <label for="in_anchorTo">アンカー(この図形の点に、別の図形を並べる)</label>
+              <select id="in_anchorTo"></select>
+            </div>
+            <div class="field" id="anchorArgField" hidden>
+              <label for="in_anchorArg">アンカーが動かす場所</label>
+              <select id="in_anchorArg">
+                <option value="center">全体(中心)</option>
+                <option value="from">線の始点</option>
+                <option value="to">線の終点</option>
+              </select>
+            </div>
+            <p class="err" id="err_anchor" hidden></p>
+            <p class="hint" id="anchorNote">アンカーにした図形自身は出力されません。たとえば円をアンカーにして別の図形を指定すると、円の各点にその図形が 1 つずつ並びます。</p>
+            <div class="act-row">
+              <button type="button" class="btn small" id="btnUp" aria-label="1つ上へ">↑ 上へ</button>
+              <button type="button" class="btn small" id="btnDown" aria-label="1つ下へ">↓ 下へ</button>
+              <button type="button" class="btn small" id="btnDup">複製</button>
+              <button type="button" class="btn small" id="btnCopyOne">この図形だけコピー</button>
+              <button type="button" class="btn small" id="btnDel">削除</button>
+            </div>
+          </div>
+          <div class="section">
+            <h2 class="section-title">読み込み</h2>
+            <div class="field">
+              <label for="importKey">インポートキー</label>
+              <input type="text" id="importKey" class="mono" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="出力ファイルの先頭にある # [ImportKey]: の後ろ">
+              <p class="err" id="importErr" hidden></p>
+            </div>
+            <div class="row-2">
+              <button type="button" class="btn primary" id="btnImportKey">キーから追加</button>
+              <label class="btn" for="importFile">ファイルから追加<input type="file" id="importFile" accept=".mcfunction,.txt,text/plain" class="sr-only"></label>
+            </div>
+            <label class="check" for="importOut"><input type="checkbox" id="importOut"> 出力の設定(パーティクル・桁数など)も読み込む</label>
+            <p class="hint">このツールの出力ファイルと、ChenCMD の Shapes Generator が書き出した ImportKey のどちらも読み込めます。図形は今の一覧の後ろに追加されます。</p>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-shape" aria-labelledby="tab-shape" hidden>
+          <div class="editing" data-editing></div>
+          <div class="section" id="secPreset">
+            <h2 class="section-title">プリセット</h2>
+            <div id="presetHost" class="section"></div>
+          </div>
+          <div class="section" id="secNative" hidden>
+            <h2 class="section-title" id="natTitle" data-noi18n></h2>
+            <div class="field">
+              <label for="in_plane">図形を置く面</label>
+              <select id="in_plane">
+                <option value="xz">水平(X と Z)</option>
+                <option value="xy">正面の壁(X と Y)</option>
+                <option value="yz">横の壁(Z と Y)</option>
+              </select>
+            </div>
+            <div id="natHost" class="section"></div>
+          </div>
+          <div class="section" id="secParams">
+            <div class="section-head">
+              <h2 class="section-title">パラメーター</h2>
+              <button type="button" class="btn small" id="btnParamReset">初期値に戻す</button>
+            </div>
+            <div class="cur-shape"><span id="curShape"></span><button type="button" class="btn small" id="btnRevert" hidden>プリセットの数式に戻す</button></div>
+            <div id="paramHost" class="section"></div>
+            <p class="hint" id="paramNote" hidden></p>
+          </div>
+          <div class="section">
+            <h2 class="section-title">配置</h2>
+            <div class="field">
+              <label for="in_scale">全体の倍率</label>
+              <input type="number" id="in_scale" step="any" aria-describedby="err_scale">
+              <p class="err" id="err_scale" hidden></p>
+            </div>
+            <div class="row-3">
+              <div class="field"><label for="in_ox">ずらし X</label><input type="number" id="in_ox" step="any" aria-describedby="err_ox"><p class="err" id="err_ox" hidden></p></div>
+              <div class="field"><label for="in_oy">ずらし Y</label><input type="number" id="in_oy" step="any" aria-describedby="err_oy"><p class="err" id="err_oy" hidden></p></div>
+              <div class="field"><label for="in_oz">ずらし Z</label><input type="number" id="in_oz" step="any" aria-describedby="err_oz"><p class="err" id="err_oz" hidden></p></div>
+            </div>
+            <div class="row-3">
+              <div class="field"><label for="in_rx">回転 X(度)</label><input type="number" id="in_rx" step="any" aria-describedby="err_rx"><p class="err" id="err_rx" hidden></p></div>
+              <div class="field"><label for="in_ry">回転 Y(度)</label><input type="number" id="in_ry" step="any" aria-describedby="err_ry"><p class="err" id="err_ry" hidden></p></div>
+              <div class="field"><label for="in_rz">回転 Z(度)</label><input type="number" id="in_rz" step="any" aria-describedby="err_rz"><p class="err" id="err_rz" hidden></p></div>
+            </div>
+            <p class="hint">形に倍率をかけ、X→Y→Z の順に回転してから、ずらしを足します。単位はブロックです。アンカーに並べられた図形では、ずらしの代わりにアンカーの点が基準になります。</p>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-formula" aria-labelledby="tab-formula" hidden>
+          <div class="editing" data-editing></div>
+          <div class="section">
+            <h2 class="section-title">時間と点の数</h2>
+            <div class="row-3">
+              <div class="field"><label for="in_timeMin">時間(最小)</label><input type="number" id="in_timeMin" step="any" aria-describedby="err_timeMin"><p class="err" id="err_timeMin" hidden></p></div>
+              <div class="field"><label for="in_timeMax">時間(最大)</label><input type="number" id="in_timeMax" step="any" aria-describedby="err_timeMax"><p class="err" id="err_timeMax" hidden></p></div>
+              <div class="field"><label for="in_count">点の数</label><input type="number" id="in_count" step="1" min="1" max="1000" aria-describedby="err_count"><p class="err" id="err_count" hidden></p></div>
+            </div>
+            <p class="hint">T は最小から最大まで、点の数だけ等間隔に進みます。点の数は 1〜1000 です。</p>
+          </div>
+          <div class="section">
+            <h2 class="section-title">座標の数式</h2>
+            <div class="field"><label for="in_x"><span class="axis-tag">X</span><span id="lab_x" data-noi18n>左右</span></label><input type="text" id="in_x" class="mono" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="err_x"><p class="err" id="err_x" hidden></p></div>
+            <div class="field"><label for="in_y"><span class="axis-tag">Y</span><span id="lab_y" data-noi18n>上下</span></label><input type="text" id="in_y" class="mono" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="err_y"><p class="err" id="err_y" hidden></p></div>
+            <div class="field"><label for="in_z"><span class="axis-tag">Z</span><span id="lab_z" data-noi18n>前後</span></label><input type="text" id="in_z" class="mono" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="err_z"><p class="err" id="err_z" hidden></p></div>
+            <p class="hint">入力するとすぐプレビューに反映されます。手で書き換えた数式は「マイ形状」に保存できます。</p>
+          </div>
+          <details>
+            <summary>数式の書き方</summary>
+            <div>
+              <span>変数: <code>T</code> 時間、<code>P</code> 点の総数</span>
+              <span>定数: <code>pi</code> <code>e</code></span>
+              <span>関数: <code>sin</code> <code>cos</code> <code>tan</code> <code>sqrt</code> <code>abs</code> <code>exp</code> <code>log</code> <code>floor</code> <code>ceil</code> <code>round</code> <code>min</code> <code>max</code></span>
+              <span>演算: <code>+ - * /</code>、べき乗 <code>^</code>、余り <code>%</code></span>
+              <span>条件: <code>(T&lt;5)?2*T:10</code> のように <code>条件?A:B</code></span>
+              <span>掛け算の <code>*</code> は省略できます。<code>2T</code>、<code>sin(T)cos(T)</code></span>
+            </div>
+          </details>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-output" aria-labelledby="tab-output" hidden>
+          <div class="section">
+            <h2 class="section-title">パーティクルの種類</h2>
+            <div class="field">
+              <label for="pSearch" class="sr-only">パーティクルを検索</label>
+              <input type="text" id="pSearch" placeholder="名前で検索(例: 炎、heart)" autocomplete="off" spellcheck="false">
+            </div>
+            <select id="pType" size="6" class="particle-list" aria-label="パーティクルの種類"></select>
+          </div>
+          <div class="section">
+            <h2 class="section-title">表示</h2>
+            <div class="row-2">
+              <div class="field"><label for="in_speed">速度</label><input type="number" id="in_speed" step="any" min="0" aria-describedby="err_speed"><p class="err" id="err_speed" hidden></p></div>
+              <div class="field"><label for="in_amount">1か所あたりの数</label><input type="number" id="in_amount" step="1" min="0" aria-describedby="err_amount"><p class="err" id="err_amount" hidden></p></div>
+            </div>
+            <div class="field"><label for="in_selector">表示する相手(セレクター)</label><input type="text" id="in_selector" class="mono" spellcheck="false" autocomplete="off" autocapitalize="off"></div>
+            <label class="check" for="in_force"><input type="checkbox" id="in_force"> 強制表示(遠くからでも見える)</label>
+            <label class="check" for="in_slash"><input type="checkbox" id="in_slash"> 各行の先頭に / を付ける</label>
+          </div>
+          <div class="section">
+            <h2 class="section-title">コマンドの形式</h2>
+            <div class="seg" role="radiogroup" aria-label="コマンドの形式" id="segCmd">
+              <button type="button" role="radio" data-v="std" aria-checked="true">particle コマンド</button>
+              <button type="button" role="radio" data-v="custom" aria-checked="false">自由な書式</button>
+            </div>
+            <div class="field" id="tplField" hidden>
+              <label for="in_tpl">1 点ごとに出すコマンド</label>
+              <input type="text" id="in_tpl" class="mono" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="err_tpl">
+              <p class="err" id="err_tpl" hidden></p>
+              <label class="check" for="in_tplLegacy"><input type="checkbox" id="in_tplLegacy"> 互換: <span class="mono">${y}</span> を奥行き(Z)として扱う</label>
+              <p class="hint">使える変数: <span class="mono">${x} ${y} ${z}</span> は数値だけ、<span class="mono">${px} ${py} ${pz}</span> は下の「座標の基準」の記号(^ や ~)付き。ほかに <span class="mono">${i} ${name} ${particle} ${speed} ${amount} ${mode} ${selector}</span>。Shapes Generator の <span class="mono">${x}</span> <span class="mono">${y}</span> をそのまま使うときは互換にチェックを入れてください。</p>
+            </div>
+            <p class="hint" id="stdNote">「particle コマンド」では上のパーティクルの設定を使います。</p>
+          </div>
+          <div class="section">
+            <h2 class="section-title">書き出しの調整</h2>
+            <div class="row-2">
+              <div class="field"><label for="in_digits">座標の小数点以下の桁数</label><input type="number" id="in_digits" step="1" min="0" max="9" aria-describedby="err_digits"><p class="err" id="err_digits" hidden></p></div>
+              <div class="field"><label for="in_dedup">重複とみなす距離</label><input type="number" id="in_dedup" step="any" min="0" aria-describedby="err_dedup"><p class="err" id="err_dedup" hidden></p></div>
+            </div>
+            <p class="hint">距離を 0 より大きくすると、先にある点からこの距離より近い点を除きます(図形どうしが重なる部分の無駄を減らせます)。0 で無効です。</p>
+            <label class="check" for="in_cmtName"><input type="checkbox" id="in_cmtName"> 図形ごとに <span class="mono"># 名前</span> のコメントを付ける</label>
+            <label class="check" for="in_cmtKey"><input type="checkbox" id="in_cmtKey"> 先頭に <span class="mono"># [ImportKey]</span> を付ける(あとで読み込み直せます)</label>
+          </div>
+          <div class="section">
+            <h2 class="section-title">座標の基準</h2>
+            <div class="seg" role="radiogroup" aria-label="座標の基準" id="segCoord">
+              <button type="button" role="radio" data-v="^" aria-checked="true">視線 ^</button>
+              <button type="button" role="radio" data-v="~" aria-checked="false">位置 ~</button>
+              <button type="button" role="radio" data-v="abs" aria-checked="false">絶対</button>
+            </div>
+            <p class="hint">視線は実行者の向きに合わせて形が回ります。位置はワールドの向きのまま、実行位置からの相対です。絶対はワールド座標そのものです。</p>
+          </div>
+          <div class="section">
+            <div class="section-head"><h2 class="section-title">コマンド全文</h2><span class="cmd-meta" id="cmdMeta"></span></div>
+            <label for="cmdText" class="sr-only">生成されたコマンド</label>
+            <textarea id="cmdText" rows="8" readonly spellcheck="false"></textarea>
+            <p class="hint">保存した .txt の拡張子を .mcfunction に変えると、データパックの関数として使えます。</p>
+          </div>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-mine" aria-labelledby="tab-mine" hidden>
+          <div class="section">
+            <h2 class="section-title">いまの形状を保存</h2>
+            <div class="field">
+              <label for="mineName" class="sr-only">形状の名前</label>
+              <input type="text" id="mineName" placeholder="名前(例: 渦巻きの塔)" maxlength="40" autocomplete="off">
+            </div>
+            <button type="button" class="btn primary" id="btnMineSave">この形状を保存</button>
+            <p class="hint" id="mineNote" data-noi18n>数式、時間、点の数、倍率とずらしを保存します。パーティクルの種類など出力の設定は含みません。</p>
+          </div>
+          <div class="section">
+            <h2 class="section-title">保存した形状</h2>
+            <ul class="mine-list" id="mineList"></ul>
+            <div class="empty" id="mineEmpty">まだ保存した形状はありません。数式を調整して名前を付けて保存すると、ここから呼び出せます。</div>
+          </div>
+          <div class="section">
+            <h2 class="section-title">書き出しと読み込み</h2>
+            <div class="row-2">
+              <button type="button" class="btn" id="btnMineExport">JSONに書き出し</button>
+              <label class="btn" for="mineImport">JSONを読み込み<input type="file" id="mineImport" accept=".json,application/json" class="sr-only"></label>
+            </div>
+            <p class="hint">ほかの端末や友だちと形状を共有するときに使います。</p>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+  </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.27.0/plotly-gl3d.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+  var HAS_PLOTLY = typeof window.Plotly !== "undefined";
+  var HAS_MATH = typeof window.math !== "undefined";
+  var STORE_KEY = "particle-plotter:v3";
+  var OLD_KEY = "particle-plotter:v2";
+  var HAS_LZ = typeof window.LZString !== "undefined";
+  var MINE_KEY = "particle-plotter:mine:v1";
+
+  /* ================= data ================= */
+  var PRESET_GROUPS = ["基本図形", "曲線", "高度な形状"];
+  var PRESETS = {
+    cone: {
+      label: "円錐", group: "基本図形",
+      timeMin: "0", timeMax: "20", particles: "100",
+      x: "T*sin(T*{turns})", y: "T*cos(T*{turns})", z: "T",
+      params: { turns: { label: "巻き数", min: 0.3, max: 4, step: 0.1, def: 1 } }
+    },
+    cylinder: {
+      label: "円柱", group: "基本図形",
+      timeMin: "0", timeMax: "20", particles: "100",
+      x: "{radius}*sin(T)", y: "{radius}*cos(T)", z: "T*{height}",
+      params: {
+        radius: { label: "半径", min: 0.2, max: 3, step: 0.1, def: 1 },
+        height: { label: "高さ倍率", min: 0.2, max: 3, step: 0.1, def: 1 }
+      }
+    },
+    sphere: {
+      label: "球", group: "基本図形",
+      timeMin: "0", timeMax: "20", particles: "400",
+      x: "{radius}*sin(T/10*pi)", y: "{radius}*sin((T%10)*pi)cos(T/10*pi)", z: "{radius}*cos((T%10)*pi)cos(T/10*pi)",
+      params: { radius: { label: "半径", min: 0.3, max: 3, step: 0.1, def: 1 } }
+    },
+    cube: {
+      label: "立方体", group: "基本図形",
+      timeMin: "0.001", timeMax: "11.999", particles: "149",
+      x: "(1)/(1+exp(-10000*(T-1)))-((1)/(1+exp(-10000*(T-2))))+T*((1)/(1+exp(-10000*T))-((1)/(1+exp(-10000*(T-1)))))+(3-T)*((1)/(1+exp(-10000*(T-2)))-((1)/(1+exp(-10000*(T-3)))))+(1)/(1+exp(-10000*(T-6)))-((1)/(1+exp(-10000*(T-8))))+(T-8)*((1)/(1+exp(-10000*(T-8)))-((1)/(1+exp(-10000*(T-9)))))+(1)/(1+exp(-10000*(T-9)))-((1)/(1+exp(-10000*(T-10))))+(11-T)*((1)/(1+exp(-10000*(T-10)))-((1)/(1+exp(-10000*(T-11)))))",
+      y: "(T-4)*((1)/(1+exp(-10000*(T-4)))-((1)/(1+exp(-10000*(T-5)))))+(T-5)*((1)/(1+exp(-10000*(T-5)))-((1)/(1+exp(-10000*(T-6)))))+(T-6)*((1)/(1+exp(-10000*(T-6)))-((1)/(1+exp(-10000*(T-7)))))+(T-7)*((1)/(1+exp(-10000*(T-7)))-((1)/(1+exp(-10000*(T-8)))))+(1)/(1+exp(-10000*(T-8)))-((1)/(1+exp(-10000*(T-12))))",
+      z: "(T-1)*((1)/(1+exp(-10000*(T-1)))-((1)/(1+exp(-10000*(T-2)))))+(1)/(1+exp(-10000*(T-2)))-((1)/(1+exp(-10000*(T-3))))+(4-T)*((1)/(1+exp(-10000*(T-3)))-((1)/(1+exp(-10000*(T-4)))))+(1)/(1+exp(-10000*(T-5)))-((1)/(1+exp(-10000*(T-6))))+(1)/(1+exp(-10000*(T-7)))-((1)/(1+exp(-10000*(T-8))))+(T-9)*((1)/(1+exp(-10000*(T-9)))-((1)/(1+exp(-10000*(T-10)))))+(1)/(1+exp(-10000*(T-10)))-((1)/(1+exp(-10000*(T-11))))+(12-T)*((1)/(1+exp(-10000*(T-11)))-((1)/(1+exp(-10000*(T-12)))))",
+      params: {}
+    },
+    pyramid: {
+      label: "四角錐", group: "基本図形",
+      timeMin: "0.001", timeMax: "7.999", particles: "320",
+      x: "(floor(T)==0)?({base}*(2*(T-floor(T))-1)):((floor(T)==1)?{base}:((floor(T)==2)?({base}*(1-2*(T-floor(T)))):((floor(T)==3)?(-{base}):((floor(T)==4)?({base}*(-1+(T-floor(T)))):((floor(T)==5)?({base}*(T-floor(T))):((floor(T)==6)?({base}*(T-floor(T))):(-{base}*(T-floor(T)))))))))",
+      y: "(floor(T)<4)?0:((floor(T)==4)?({height}*(T-floor(T))):({height}*(1-(T-floor(T)))))",
+      z: "(floor(T)==0)?(-{base}):((floor(T)==1)?({base}*(2*(T-floor(T))-1)):((floor(T)==2)?{base}:((floor(T)==3)?({base}*(1-2*(T-floor(T)))):((floor(T)==4)?({base}*(-1+(T-floor(T)))):((floor(T)==5)?(-{base}*(T-floor(T))):({base}*(T-floor(T))))))))",
+      params: {
+        base: { label: "底辺の半分", min: 0.3, max: 2, step: 0.1, def: 1 },
+        height: { label: "高さ", min: 0.5, max: 3, step: 0.1, def: 1.4 }
+      }
+    },
+    helix: {
+      label: "螺旋", group: "曲線",
+      timeMin: "0", timeMax: "62.83", particles: "500",
+      x: "{radius}*sin(T*{freq})", y: "T/10", z: "{radius}*cos(T*{freq})",
+      params: {
+        radius: { label: "半径", min: 0.2, max: 3, step: 0.1, def: 1 },
+        freq: { label: "巻きの密度", min: 0.2, max: 5, step: 0.1, def: 1 }
+      }
+    },
+    lemniscate: {
+      label: "8の字", group: "曲線",
+      timeMin: "0", timeMax: "6.283185307", particles: "300",
+      x: "{scale}*cos(T)/(1+sin(T)^2)", y: "0", z: "{scale}*sin(T)*cos(T)/(1+sin(T)^2)",
+      params: { scale: { label: "大きさ", min: 0.3, max: 3, step: 0.1, def: 1 } }
+    },
+    heart: {
+      label: "ハート形", group: "曲線",
+      timeMin: "0", timeMax: "6.283185307", particles: "300",
+      x: "{scale}*sin(T)^3", y: "{scale}*(13*cos(T)-5*cos(2*T)-2*cos(3*T)-cos(4*T))/16", z: "0",
+      params: { scale: { label: "大きさ", min: 0.3, max: 3, step: 0.1, def: 1 } }
+    },
+    flower: {
+      label: "花形", group: "曲線",
+      timeMin: "0", timeMax: "6.283185307", particles: "400",
+      x: "(1+{depth}*cos({petals}*T))*cos(T)", y: "0", z: "(1+{depth}*cos({petals}*T))*sin(T)",
+      params: {
+        petals: { label: "花びらの数", min: 2, max: 12, step: 1, def: 5 },
+        depth: { label: "花びらの深さ", min: 0, max: 1.2, step: 0.05, def: 0.5 }
+      }
+    },
+    spiral_galaxy: {
+      label: "渦巻き銀河", group: "曲線",
+      timeMin: "0", timeMax: "62.83", particles: "600",
+      x: "{growth}*T*cos(T)", y: "{thickness}*sin(T*3)", z: "{growth}*T*sin(T)",
+      params: {
+        growth: { label: "広がり方", min: 0.005, max: 0.08, step: 0.005, def: 0.025 },
+        thickness: { label: "厚み", min: 0, max: 0.1, step: 0.005, def: 0.02 }
+      }
+    },
+    golden_ratio: {
+      label: "黄金比の球", group: "高度な形状",
+      timeMin: "-1", timeMax: "1", particles: "400",
+      x: "sin(T*pi*1.61803398875*{twist}*P)*(1-T*T)^0.5", y: "T", z: "cos(T*pi*1.61803398875*{twist}*P)*(1-T*T)^0.5",
+      params: { twist: { label: "ねじれ", min: 0.2, max: 3, step: 0.1, def: 1 } }
+    },
+    torus_knot: {
+      label: "トーラス結び目", group: "高度な形状",
+      timeMin: "0", timeMax: "6.283185307", particles: "600",
+      x: "(1+{tube}*cos({q}*T))*cos({p}*T)", y: "{tube}*sin({q}*T)", z: "(1+{tube}*cos({q}*T))*sin({p}*T)",
+      params: {
+        p: { label: "巻き数 p", min: 1, max: 6, step: 1, def: 2 },
+        q: { label: "巻き数 q", min: 1, max: 8, step: 1, def: 3 },
+        tube: { label: "太さ", min: 0.05, max: 0.9, step: 0.05, def: 0.35 }
+      }
+    },
+    lissajous: {
+      label: "リサージュ曲線", group: "高度な形状",
+      timeMin: "0", timeMax: "6.283185307", particles: "700",
+      x: "sin({nx}*T)", y: "sin({ny}*T+1.047197551)", z: "sin({nz}*T+2.094395102)",
+      params: {
+        nx: { label: "周波数 X", min: 1, max: 9, step: 1, def: 3 },
+        ny: { label: "周波数 Y", min: 1, max: 9, step: 1, def: 4 },
+        nz: { label: "周波数 Z", min: 1, max: 9, step: 1, def: 5 }
+      }
+    },
+    magika: {
+      label: "マジカ・マジカドゥー", group: "高度な形状",
+      timeMin: "0", timeMax: "100", particles: "100",
+      x: "sin(T*pi/3*1.03*{freq})*(1-exp(-exp(T/15*{spread})/10))", y: "cos(T*pi/3*1.03*{freq})*(1-exp(-exp(T/15*{spread})/10))", z: "0",
+      params: {
+        freq: { label: "回転の速さ", min: 0.3, max: 3, step: 0.1, def: 1 },
+        spread: { label: "広がる速さ", min: 0.3, max: 3, step: 0.1, def: 1 }
+      }
+    }
+  };
+
+  var PARTICLES = [
+    ["ambient_entity_effect","周囲のエンティティエフェクト"],["angry_villager","怒った村人"],["ash","灰"],["barrier","バリア"],
+    ["bubble","泡"],["bubble_pop","泡が弾ける"],["bubble_column_up","上昇する泡の柱"],["campfire_cosy_smoke","焚き火の穏やかな煙"],
+    ["campfire_signal_smoke","焚き火の合図の煙"],["cloud","雲"],["composter","コンポスター"],["crimson_spore","真紅の胞子"],
+    ["crit","クリティカル"],["damage_indicator","ダメージ表示"],["dolphin","イルカ"],["current_down","下降する潮流"],
+    ["dripping_lava","滴る溶岩"],["dripping_obsidian_tear","滴る黒曜石の涙"],["dripping_water","滴る水"],["elder_guardian","エルダーガーディアン"],
+    ["enchant","エンチャント"],["enchanted_hit","エンチャント攻撃"],["end_rod","エンドロッド"],["entity_effect","エンティティエフェクト"],
+    ["explosion_emitter","大爆発"],["explosion","爆発"],["falling_lava","落下する溶岩"],["falling_obsidian_tear","落下する黒曜石の涙"],
+    ["falling_water","落下する水"],["firework","花火"],["fishing","釣り"],["flame","炎"],["flash","フラッシュ"],
+    ["happy_villager","幸せな村人"],["heart","ハート"],["instant_effect","即時効果"],["item_slime","スライムボール"],
+    ["item_snowball","雪玉"],["landing_lava","着地する溶岩"],["landing_obsidian_tear","着地する黒曜石の涙"],["large_smoke","大きい煙"],
+    ["lava","溶岩"],["mycelium","菌糸"],["nautilus","ノーチラス"],["note","音符"],["poof","ポフ"],["portal","ポータル"],
+    ["rain","雨"],["smoke","煙"],["sneeze","くしゃみ"],["soul","ソウル"],["soul_fire_flame","ソウルファイアの炎"],["spit","つば"],
+    ["splash","スプラッシュ"],["squid_ink","イカ墨"],["sweep_attack","攻撃の軌跡"],["totem_of_undying","不死のトーテム"],
+    ["underwater","水中"],["warped_spore","歪んだ胞子"],["witch","魔女"],["dragon_breath","ドラゴンブレス"]
+  ];
+
+  /* ================= i18n ================= */
+  var LANG_KEY = "particle-plotter:lang";
+  var LANG = "ja";
+  try { var lsv = window.localStorage.getItem(LANG_KEY); if (lsv === "en" || lsv === "ja") LANG = lsv; } catch (e) { /* default */ }
+  var EN = {
+ "パーティクル・プロッター": "Particle Plotter",
+ "数式・線・円・多角形を重ねて、Minecraft の": "Layer formulas, lines, circles and polygons to build Minecraft",
+ "コマンドを作ります。": "commands.",
+ "すべて初期化": "Reset all",
+ "3Dプレビュー": "3D preview",
+ "点": "Points",
+ "線": "Lines",
+ "点+線": "Points + lines",
+ "順番で色分け": "Color by order",
+ "実寸比": "True scale",
+ "自動回転": "Auto-rotate",
+ "格子": "Grid",
+ "自動": "Auto",
+ "なし": "None",
+ "1 ブロック": "1 block",
+ "0.5 ブロック": "0.5 block",
+ "点の大きさ": "Point size",
+ "視点を戻す": "Reset view",
+ "ドラッグで回転、ホイールで拡大、右ドラッグで移動": "Drag to rotate, scroll to zoom, right-drag to pan",
+ "点数": "Points",
+ "大きさ": "Size",
+ "出力": "Output",
+ "コマンドをコピー": "Copy commands",
+ "ファイルに保存": "Save to file",
+ "図形": "Shapes",
+ "形状": "Shape",
+ "数式": "Formula",
+ "マイ形状": "My shapes",
+ "図形の一覧": "Shape list",
+ "＋ 数式": "+ Formula",
+ "＋ 線": "+ Line",
+ "＋ 円": "+ Circle",
+ "＋ 多角形": "+ Polygon",
+ "いくつでも図形を重ねて、1 つの関数にまとめて出力できます。選んだ図形の形は「形状」「数式」タブで編集します。": "Stack as many shapes as you like and export them as one function. Edit the selected shape in the \"Shape\" and \"Formula\" tabs.",
+ "選んだ図形": "Selected shape",
+ "名前(出力のコメントになります)": "Name (used as a comment in the output)",
+ "種類": "Type",
+ "数式・プリセット": "Formula / preset",
+ "線(ベジェ対応)": "Line (Bézier)",
+ "円・楕円": "Circle / ellipse",
+ "多角形・星形": "Polygon / star",
+ "プレビューと出力に含める": "Include in preview and output",
+ "アンカー(この図形の点に、別の図形を並べる)": "Anchor (place another shape on each point of this one)",
+ "アンカーが動かす場所": "What the anchor moves",
+ "全体(中心)": "Whole shape (center)",
+ "線の始点": "Line start",
+ "線の終点": "Line end",
+ "アンカーにした図形自身は出力されません。たとえば円をアンカーにして別の図形を指定すると、円の各点にその図形が 1 つずつ並びます。": "The anchor shape itself is not exported. For example, make a circle an anchor and pick another shape: one copy of that shape is placed on every point of the circle.",
+ "↑ 上へ": "↑ Up",
+ "↓ 下へ": "↓ Down",
+ "複製": "Duplicate",
+ "この図形だけコピー": "Copy this shape only",
+ "削除": "Delete",
+ "読み込み": "Import",
+ "インポートキー": "Import key",
+ "キーから追加": "Add from key",
+ "ファイルから追加": "Add from file",
+ "出力の設定(パーティクル・桁数など)も読み込む": "Also import output settings (particle, digits, etc.)",
+ "このツールの出力ファイルと、ChenCMD の Shapes Generator が書き出した ImportKey のどちらも読み込めます。図形は今の一覧の後ろに追加されます。": "Reads output files from this tool as well as ImportKeys exported by ChenCMD's Shapes Generator. Shapes are added after the current list.",
+ "プリセット": "Presets",
+ "形": "Shape",
+ "図形を置く面": "Plane for the shape",
+ "水平(X と Z)": "Horizontal (X and Z)",
+ "正面の壁(X と Y)": "Front wall (X and Y)",
+ "横の壁(Z と Y)": "Side wall (Z and Y)",
+ "パラメーター": "Parameters",
+ "初期値に戻す": "Reset values",
+ "プリセットの数式に戻す": "Restore preset formula",
+ "配置": "Placement",
+ "全体の倍率": "Overall scale",
+ "ずらし X": "Offset X",
+ "ずらし Y": "Offset Y",
+ "ずらし Z": "Offset Z",
+ "回転 X(度)": "Rotate X (deg)",
+ "回転 Y(度)": "Rotate Y (deg)",
+ "回転 Z(度)": "Rotate Z (deg)",
+ "形に倍率をかけ、X→Y→Z の順に回転してから、ずらしを足します。単位はブロックです。アンカーに並べられた図形では、ずらしの代わりにアンカーの点が基準になります。": "The shape is scaled, rotated X→Y→Z, then offset. Units are blocks. For shapes placed by an anchor, the anchor point replaces the offset.",
+ "時間と点の数": "Time and point count",
+ "時間(最小)": "Time (min)",
+ "時間(最大)": "Time (max)",
+ "点の数": "Point count",
+ "T は最小から最大まで、点の数だけ等間隔に進みます。点の数は 1〜1000 です。": "T steps evenly from min to max, once per point. Point count is 1–1000.",
+ "座標の数式": "Coordinate formulas",
+ "左右": "Left–right",
+ "上下": "Up–down",
+ "前後": "Forward–back",
+ "東西": "East–west",
+ "南北": "North–south",
+ "入力するとすぐプレビューに反映されます。手で書き換えた数式は「マイ形状」に保存できます。": "Changes show in the preview right away. Hand-edited formulas can be saved to \"My shapes\".",
+ "数式の書き方": "Formula syntax",
+ "変数:": "Variables:",
+ "時間、": "time,",
+ "点の総数": "total number of points",
+ "定数:": "Constants:",
+ "関数:": "Functions:",
+ "演算:": "Operators:",
+ "、べき乗": ", power",
+ "、余り": ", remainder",
+ "条件:": "Conditional:",
+ "のように": "like",
+ "条件?A:B": "cond?A:B",
+ "掛け算の": "The multiplication sign",
+ "は省略できます。": "can be omitted.",
+ "、": ", ",
+ "パーティクルの種類": "Particle type",
+ "パーティクルを検索": "Search particles",
+ "表示": "Display",
+ "速度": "Speed",
+ "1か所あたりの数": "Count per point",
+ "表示する相手(セレクター)": "Who sees it (selector)",
+ "強制表示(遠くからでも見える)": "Force (visible from far away)",
+ "各行の先頭に / を付ける": "Prefix each line with /",
+ "コマンドの形式": "Command format",
+ "particle コマンド": "particle command",
+ "自由な書式": "Custom template",
+ "1 点ごとに出すコマンド": "Command emitted for each point",
+ "互換:": "Compat mode:",
+ "を奥行き(Z)として扱う": "means depth (Z)",
+ "使える変数:": "Variables:",
+ "は数値だけ、": "are plain numbers,",
+ "は下の「座標の基準」の記号(^ や ~)付き。ほかに": "include the ^ / ~ marker from \"Coordinate base\" below. Also",
+ "。Shapes Generator の": ". To use Shapes Generator's",
+ "をそのまま使うときは互換にチェックを入れてください。": "as they are, tick the compatibility option.",
+ "「particle コマンド」では上のパーティクルの設定を使います。": "\"particle command\" uses the particle settings above.",
+ "書き出しの調整": "Export tuning",
+ "座標の小数点以下の桁数": "Decimal places",
+ "重複とみなす距離": "Duplicate distance",
+ "距離を 0 より大きくすると、先にある点からこの距離より近い点を除きます(図形どうしが重なる部分の無駄を減らせます)。0 で無効です。": "With a distance above 0, points closer than this to an earlier point are removed (cuts waste where shapes overlap). 0 disables it.",
+ "図形ごとに": "Add a",
+ "# 名前": "# name",
+ "のコメントを付ける": "comment for each shape",
+ "先頭に": "Add",
+ "を付ける(あとで読み込み直せます)": "at the top (lets you re-import later)",
+ "座標の基準": "Coordinate base",
+ "視線 ^": "Facing ^",
+ "位置 ~": "Position ~",
+ "絶対": "Absolute",
+ "視線は実行者の向きに合わせて形が回ります。位置はワールドの向きのまま、実行位置からの相対です。絶対はワールド座標そのものです。": "Facing rotates the shape with the executor's direction. Position keeps world orientation, relative to the execution point. Absolute uses world coordinates as they are.",
+ "コマンド全文": "Full commands",
+ "生成されたコマンド": "Generated commands",
+ "保存した .txt の拡張子を .mcfunction に変えると、データパックの関数として使えます。": "Rename the saved .txt to .mcfunction to use it as a data pack function.",
+ "いまの形状を保存": "Save current shape",
+ "形状の名前": "Shape name",
+ "この形状を保存": "Save this shape",
+ "保存した形状": "Saved shapes",
+ "まだ保存した形状はありません。数式を調整して名前を付けて保存すると、ここから呼び出せます。": "No saved shapes yet. Tweak a formula, name it and save it to recall it here.",
+ "書き出しと読み込み": "Export and import",
+ "JSONに書き出し": "Export as JSON",
+ "JSONを読み込み": "Import JSON",
+ "ほかの端末や友だちと形状を共有するときに使います。": "Use this to share shapes with other devices or friends.",
+ "表示方法": "Display mode",
+ "数式から生成したパーティクルの3Dプレビュー": "3D preview of the particles generated from your shapes",
+ "設定": "Settings",
+ "設定の種類": "Kinds of settings",
+ "1つ上へ": "Move up one",
+ "1つ下へ": "Move down one",
+ "出力ファイルの先頭にある # [ImportKey]: の後ろ": "The part after # [ImportKey]: at the top of an output file",
+ "名前で検索(例: 炎、heart)": "Search by name (e.g. flame, heart)",
+ "名前(例: 渦巻きの塔)": "Name (e.g. Spiral tower)",
+ "基本図形": "Basic shapes",
+ "高度な形状": "Advanced",
+ "円錐": "Cone",
+ "円柱": "Cylinder",
+ "球": "Sphere",
+ "立方体": "Cube",
+ "四角錐": "Square pyramid",
+ "螺旋": "Helix",
+ "8の字": "Figure eight",
+ "ハート形": "Heart",
+ "花形": "Flower",
+ "渦巻き銀河": "Spiral galaxy",
+ "黄金比の球": "Golden-ratio sphere",
+ "トーラス結び目": "Torus knot",
+ "リサージュ曲線": "Lissajous curve",
+ "マジカ・マジカドゥー": "Magic circle (Magika)",
+ "巻き数": "Turns",
+ "半径": "Radius",
+ "高さ倍率": "Height scale",
+ "底辺の半分": "Half base",
+ "高さ": "Height",
+ "巻きの密度": "Winding density",
+ "花びらの数": "Petals",
+ "花びらの深さ": "Petal depth",
+ "広がり方": "Spread rate",
+ "厚み": "Thickness",
+ "ねじれ": "Twist",
+ "巻き数 p": "Turns p",
+ "巻き数 q": "Turns q",
+ "太さ": "Tube thickness",
+ "周波数 X": "Frequency X",
+ "周波数 Y": "Frequency Y",
+ "周波数 Z": "Frequency Z",
+ "回転の速さ": "Rotation speed",
+ "広がる速さ": "Expansion speed",
+ "左": "left",
+ "上": "up",
+ "前": "forward",
+ "東": "east",
+ "南": "south",
+ "プレイヤー": "Player",
+ "実行位置": "Execution point",
+ "原点": "Origin",
+ "曲がり具合": "Curvature",
+ "点のずらし(%)": "Point shift (%)",
+ "曲がっても点の間隔をそろえる": "Even spacing along the curve",
+ "始点 {0}": "Start {0}",
+ "終点 {0}": "End {0}",
+ "中心 {0}": "Center {0}",
+ "つぶし(%)": "Squash (%)",
+ "傾き(度)": "Tilt (deg)",
+ "開始角(度)": "Start angle (deg)",
+ "楕円でも点の間隔をそろえる": "Even spacing on the ellipse",
+ "1辺の点の数": "Points per edge",
+ "頂点の数": "Corners",
+ "結ぶ間隔": "Corner skip (jump)",
+ "辺の曲がり具合": "Edge curvature",
+ "楕円でも頂点の間隔をそろえる": "Even corner spacing on the ellipse",
+ "単位として解釈されました。変数は大文字の T(時間)と P(点の数)です。": "Interpreted as a unit. The variables are capital T (time) and P (point count).",
+ "「{0}」は使えません。変数は大文字の T(時間)と P(点の数)です。": "\"{0}\" is not available. The variables are capital T (time) and P (point count).",
+ "「{0}」という関数はありません。": "There is no function called \"{0}\".",
+ "式が途中で終わっています。括弧や演算子を確認してください。": "The expression ends unexpectedly. Check parentheses and operators.",
+ "閉じ括弧が足りません。": "A closing parenthesis is missing.",
+ "値が必要な場所に演算子や記号があります。": "An operator or symbol sits where a value is needed.",
+ "演算子の位置が正しくありません。": "An operator is in the wrong place.",
+ "式を解釈できません({0})": "Cannot parse the expression ({0})",
+ "数式を入力してください。": "Enter a formula.",
+ "T={0} のとき、結果が数になりません。": "The result is not a number at T={0}.",
+ "点が多すぎます(最大 {0} 点)。点の数を減らしてください。": "Too many points (max {0}). Reduce the point count.",
+ "0 以外の数値で入力してください。": "Enter a number other than 0.",
+ "数値で入力してください。": "Enter a number.",
+ "最小と同じ値は使えません。": "Cannot be equal to the minimum.",
+ "1〜1000 の整数で入力してください。": "Enter an integer from 1 to 1000.",
+ "−{0} 〜 {0} の数値で入力してください。": "Enter a number from −{0} to {0}.",
+ "0.0001 〜 {0} の数値で入力してください。": "Enter a number from 0.0001 to {0}.",
+ "0〜1000 の数値で入力してください。": "Enter a number from 0 to 1000.",
+ "1〜200 の整数で入力してください。": "Enter an integer from 1 to 200.",
+ "整数で入力してください。": "Enter an integer.",
+ "始点と終点のアンカーの点の数が違います。": "The start and end anchors have different numbers of points.",
+ "計算結果が数になりません。値を見直してください。": "The result is not a number. Check the values.",
+ "0 以上の数値で入力してください。": "Enter a number of 0 or more.",
+ "0 以上の整数で入力してください。": "Enter an integer of 0 or more.",
+ "0〜9 の整数で入力してください。": "Enter an integer from 0 to 9.",
+ "0 以上 1000 以下の数値で入力してください。": "Enter a number from 0 to 1000.",
+ "コマンドを入力してください。": "Enter a command.",
+ "使えない変数があります: {0}": "Unsupported variables: {0}",
+ "入力にエラーがあります。直前の有効な結果を表示しています。": "There are input errors. Showing the last valid result.",
+ "入力にエラーがあります。赤く示された欄を直してください。": "There are input errors. Fix the fields marked in red.",
+ "図形「{0}」にエラーがあります。図形の一覧から選んで直してください。": "Shape \"{0}\" has an error. Select it in the shape list and fix it.",
+ "{0} 点": "{0} pts",
+ "(重複 {0} 除外)": " ({0} duplicates removed)",
+ "{0} × {1} × {2} ブロック": "{0} × {1} × {2} blocks",
+ "{0} 行 / {1}": "{0} lines / {1}",
+ "カスタム数式にはスライダーがありません。数式の欄を直接編集してください。": "Custom formulas have no sliders. Edit the formula fields directly.",
+ "数式を手で書き換えたため、スライダーは使えません。「プリセットの数式に戻す」で再開できます。": "Sliders are off because you edited the formula by hand. Use \"Restore preset formula\" to bring them back.",
+ "このプリセットに調整できる項目はありません。": "This preset has nothing to adjust.",
+ "{0}の値": "{0} value",
+ "マイ形状: {0}": "My shape: {0}",
+ "カスタム数式": "Custom formula",
+ "カスタム数式(元: {0})": "Custom formula (from {0})",
+ "プリセット: {0}": "Preset: {0}",
+ "{0}の形": "{0} shape",
+ "{0}のスライダー": "{0} slider",
+ "座標は選んだ面の 2 軸({0} と {1})です。面や回転、ずらしは下の「配置」で変えられます。": "Coordinates use the two axes of the chosen plane ({0} and {1}). Change the plane, rotation and offset under \"Placement\" below.",
+ "編集中: {0}({1})": "Editing: {0} ({1})",
+ "点なし": "no points",
+ "アンカー → {0}": "Anchor → {0}",
+ "エラー": "Error",
+ "{0} を出力に含める": "Include {0} in the output",
+ "表示@eye": "Show",
+ "非表示": "Hidden",
+ "アンカーにしない": "Not an anchor",
+ "本当に削除": "Really delete",
+ "図形は {0} 個までです。": "Up to {0} shapes are allowed.",
+ "「{0}」を追加しました。「形状」タブで形を調整できます。": "Added \"{0}\". Adjust its shape in the \"Shape\" tab.",
+ "{0} のコピー": "Copy of {0}",
+ "「{0}」を作りました": "Created \"{0}\"",
+ "「{0}」を削除しました": "Deleted \"{0}\"",
+ "アンカーの図形そのものは出力されません。": "The anchor shape itself is not exported.",
+ "コピーできるコマンドがありません。入力のエラーを直してください。": "There are no commands to copy. Fix the input errors.",
+ "コピーできるコマンドがありません。": "There are no commands to copy.",
+ "「{0}」の {1} 行をコピーしました": "Copied {1} lines of \"{0}\"",
+ "見つかりません": "Not found",
+ "コピーできませんでした。出力タブで全文を選択してコピーしてください。": "Could not copy. Select the full text in the Output tab and copy it.",
+ "コピーできませんでした。出力タブの全文から選んでコピーしてください。": "Could not copy. Select from the full text in the Output tab and copy it.",
+ "{0} 行のコマンドをコピーしました": "Copied {0} lines of commands",
+ "この環境ではファイル保存を使えません。コピーして貼り付けてください。": "File saving is not available here. Copy and paste instead.",
+ "保存の確認が開いています。少し待ってからもう一度お試しください。": "A save prompt is already open. Wait a moment and try again.",
+ "保存できませんでした。コピーして貼り付けてください。": "Could not save. Copy and paste instead.",
+ "この環境ではファイル保存を使えません。": "File saving is not available here.",
+ "保存できるコマンドがありません。入力のエラーを直してください。": "There are no commands to save. Fix the input errors.",
+ "保存しました。拡張子を .mcfunction に変えると関数として使えます": "Saved. Rename the extension to .mcfunction to use it as a function.",
+ "{0} 点 / 時間 {1} 〜 {2}": "{0} pts / time {1} to {2}",
+ "読み込む": "Load",
+ "{0} を今の図形に読み込む": "Load {0} into the current shape",
+ "追加": "Add",
+ "{0} を新しい図形として追加": "Add {0} as a new shape",
+ "削除しました": "Deleted",
+ "「{0}」を読み込みました": "Loaded \"{0}\"",
+ "「{0}」を新しい図形として追加しました": "Added \"{0}\" as a new shape",
+ "入力にエラーがあるため保存できません。": "Cannot save because of input errors.",
+ "無題の形状": "Untitled shape",
+ "{0}(改)": "{0} (edited)",
+ "「{0}」を上書きしました": "Overwrote \"{0}\"",
+ "「{0}」を保存しました": "Saved \"{0}\"",
+ "選んでいる図形の形(数式、時間、点の数、倍率、回転、ずらし。線・円・多角形ならその設定)を保存します。パーティクルの種類など出力の設定は含みません。この端末のブラウザに残ります。": "Saves the shape you have selected (formulas, time, point count, scale, rotation, offset; or the line/circle/polygon settings). Output settings such as the particle type are not included. Kept in this device's browser.",
+ "この環境ではブラウザへの保存ができません。ページを閉じると消えるので、JSONに書き出して保管してください。": "Browser storage is unavailable here. Everything is lost when you close the page, so export to JSON to keep it.",
+ "書き出しました": "Exported",
+ "{0} 件の形状を読み込みました": "Loaded {0} shapes",
+ "読み込めませんでした。このツールで書き出した JSON を選んでください。": "Could not import. Choose a JSON file exported by this tool.",
+ "ファイルを読めませんでした。": "Could not read the file.",
+ "圧縮ライブラリを読み込めなかったため、キーは使えません。": "Keys are unavailable because the compression library failed to load.",
+ "キーの形式が正しくありません。": "The key format is not valid.",
+ "キーを展開できませんでした。途中で切れていないか確認してください。": "Could not decode the key. Check that it was not cut off.",
+ "キーの中身を読み取れませんでした。": "Could not read the contents of the key.",
+ "古い形式の ImportKey は読み込めません。Shapes Generator で開き直して書き出し直してください。": "Old-format ImportKeys cannot be read. Reopen it in Shapes Generator and export again.",
+ "このツールの形式ではありません。": "This is not a format this tool understands.",
+ "読み込める図形がありませんでした。": "No importable shapes were found.",
+ "{0} 個の図形を追加しました": "Added {0} shapes",
+ "(上限のため一部は読み込めませんでした)": " (some were skipped because of the limit)",
+ "読み込めませんでした。": "Could not import.",
+ "インポートキーを貼り付けてください。": "Paste an import key.",
+ "このファイルに ImportKey が見つかりません。先頭に「# [ImportKey]: …」の行がある出力ファイルを選んでください。": "No ImportKey was found in this file. Choose an output file that has a \"# [ImportKey]: …\" line at the top.",
+ "もう一度押すと初期化": "Press again to reset",
+ "設定を初期化しました。マイ形状は残っています": "Settings were reset. Your saved shapes are kept.",
+ "数式ライブラリを読み込めませんでした。通信状況を確認して、ページを再読み込みしてください。": "The math library failed to load. Check your connection and reload the page.",
+ "3D表示ライブラリを読み込めませんでした。コマンドの生成は使えます。": "The 3D library failed to load. Command generation still works.",
+ "曲線": "Curves",
+ "線@kind": "Line",
+ "円": "Circle",
+ "多角形": "Polygon",
+ "数式@kind": "Formula"
+};
+  function T(tpl) {
+    var key = String(tpl), s = key.replace(/@\w+$/, "");
+    if (LANG === "en") { var e = EN[key]; if (e === undefined) e = EN[s]; if (e !== undefined) s = e; }
+    for (var i = 1; i < arguments.length; i++) s = s.split("{" + (i - 1) + "}").join(String(arguments[i]));
+    return s;
+  }
+
+  /* ================= state ================= */
+  var MAX_SHAPES = 50;
+  var KIND_LABEL = { formula: "数式", line: "線", circle: "円", polygon: "多角形" };
+  var KINDS = ["formula", "line", "circle", "polygon"];
+  function KL(k) { return T(KIND_LABEL[k] + "@kind"); }
+  var NAT_COUNT = { line: "10", circle: "20", polygon: "20" };
+  var NAT_STR = ["fx", "fy", "tx", "ty", "cx", "cy", "radius", "start", "ellipse", "rotate", "corner", "jump", "bezier", "offset", "count"];
+  var NAT_BOOL = ["eqEllipse", "eqBezier"];
+  var SHAPE_STR = ["timeMin", "timeMax", "count", "x", "y", "z", "scale", "ox", "oy", "oz", "rx", "ry", "rz"];
+  var SHAPE_INPUTS = ["timeMin", "timeMax", "count", "x", "y", "z", "scale", "ox", "oy", "oz", "rx", "ry", "rz"];
+  var idSeq = 0;
+  function uid() {
+    idSeq++;
+    return "s" + Date.now().toString(36) + idSeq.toString(36) + Math.floor(Math.random() * 1296).toString(36);
+  }
+  function natDefaults() {
+    return { fx: "-3", fy: "-3", tx: "3", ty: "3", cx: "0", cy: "0", radius: "3", start: "0", ellipse: "100", rotate: "0",
+      corner: "5", jump: "1", bezier: "0", offset: "0", count: "20", eqEllipse: false, eqBezier: false };
+  }
+  function readNat(src, dst) {
+    if (!src || typeof src !== "object") return;
+    NAT_STR.forEach(function (k) { if (typeof src[k] === "string" || typeof src[k] === "number") dst[k] = String(src[k]); });
+    NAT_BOOL.forEach(function (k) { if (typeof src[k] === "boolean") dst[k] = src[k]; });
+  }
+  function autoNameOf(it) {
+    if (it.kind !== "formula") return KL(it.kind);
+    if (it.presetKey === "custom") return it.customName || T("数式");
+    return PRESETS[it.presetKey] ? T(PRESETS[it.presetKey].label) : T("数式");
+  }
+  function uniqueName(base, it) {
+    var names = {};
+    state.items.forEach(function (o) { if (o !== it) names[o.name] = true; });
+    if (!names[base]) return base;
+    var n = 2;
+    while (names[base + " " + n]) n++;
+    return (base + " " + n).slice(0, 40);
+  }
+  function refreshName(it) { if (it.autoName) it.name = uniqueName(autoNameOf(it), it); }
+  function cleanName(s) { return String(s).replace(/[\r\n]+/g, " ").trim(); }
+
+  function applyTokens(tpl, vals) {
+    return tpl.replace(/\{(\w+)\}/g, function (m, k) { return (k in vals) ? String(vals[k]) : m; });
+  }
+  function writeFormulas(it) {
+    it = it || S;
+    var p = PRESETS[it.presetKey]; if (!p) return;
+    it.x = applyTokens(p.x, it.params);
+    it.y = applyTokens(p.y, it.params);
+    it.z = applyTokens(p.z, it.params);
+  }
+  function setFromPreset(key, it) {
+    it = it || S;
+    var p = PRESETS[key];
+    it.presetKey = key; it.detached = false; it.customName = "";
+    it.params = {};
+    Object.keys(p.params || {}).forEach(function (k) { it.params[k] = p.params[k].def; });
+    it.timeMin = p.timeMin; it.timeMax = p.timeMax; it.count = p.particles;
+    writeFormulas(it);
+  }
+  function newItem(kind) {
+    kind = KINDS.indexOf(kind) >= 0 ? kind : "formula";
+    var it = {
+      id: uid(), name: "", autoName: true, kind: kind, on: true, anchorTo: "", anchorArg: "center",
+      presetKey: "cone", detached: false, customName: "", params: {},
+      timeMin: "0", timeMax: "20", count: "100", x: "", y: "", z: "",
+      scale: "1", ox: "0", oy: "0", oz: "0", rx: "0", ry: "0", rz: "0",
+      plane: "xz", nat: natDefaults()
+    };
+    if (kind !== "formula") it.nat.count = NAT_COUNT[kind];
+    setFromPreset("cone", it);
+    it.name = autoNameOf(it);
+    return it;
+  }
+  function defaultOut() {
+    return { particle: "ambient_entity_effect", speed: "0.001", amount: "10", force: true, selector: "@a", coord: "^", slash: false,
+      cmd: "std", tpl: "setblock ${px} ${py} ${pz} minecraft:glass", legacy: false, digits: "9", dedup: "0", cmtName: true, cmtKey: true };
+  }
+  function defaults() {
+    return {
+      items: [newItem("formula")], sel: 0,
+      out: defaultOut(),
+      view: { mode: "markers", color: true, equal: true, size: 3, grid: "auto" }
+    };
+  }
+  var state = defaults();
+  var S = state.items[0];
+  var mine = [];
+  var storageOk = true;
+
+  function sGet(k) { try { return window.localStorage.getItem(k); } catch (e) { storageOk = false; return null; } }
+  function sSet(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { storageOk = false; return false; } }
+  function sDel(k) { try { window.localStorage.removeItem(k); } catch (e) { storageOk = false; } }
+
+  /* ---- sanitizing (saved data, imported data) ---- */
+  function str(v, d) { return typeof v === "string" ? v : d; }
+  function sanitizeItem(s) {
+    if (!s || typeof s !== "object") return null;
+    var kind = KINDS.indexOf(s.kind) >= 0 ? s.kind : "formula";
+    var it = newItem(kind);
+    if (typeof s.id === "string" && s.id) it.id = s.id.slice(0, 40);
+    if (typeof s.name === "string" && s.name.trim()) { it.name = cleanName(s.name).slice(0, 40); it.autoName = s.autoName === true; }
+    it.on = s.on !== false;
+    it.anchorTo = str(s.anchorTo, "").slice(0, 40);
+    it.anchorArg = (s.anchorArg === "from" || s.anchorArg === "to") ? s.anchorArg : "center";
+    if (s.presetKey === "custom" || PRESETS[s.presetKey]) it.presetKey = s.presetKey;
+    it.detached = !!s.detached;
+    it.customName = str(s.customName, "");
+    var p = PRESETS[it.presetKey];
+    it.params = {};
+    if (p) Object.keys(p.params || {}).forEach(function (k) {
+      var v = s.params && typeof s.params === "object" ? Number(s.params[k]) : NaN;
+      it.params[k] = isFinite(v) ? v : p.params[k].def;
+    });
+    SHAPE_STR.forEach(function (k) { it[k] = str(s[k], it[k]); });
+    if (s.plane === "xy" || s.plane === "yz" || s.plane === "xz") it.plane = s.plane;
+    readNat(s.nat, it.nat);
+    if (p && it.presetKey !== "custom" && !it.detached) writeFormulas(it);
+    if (!it.name) it.name = autoNameOf(it);
+    return it;
+  }
+  /* ids unique, anchors valid, no cycles, names of auto-named shapes distinct */
+  function fixItems(items) {
+    var seen = {};
+    items.forEach(function (it) {
+      if (seen[it.id]) it.id = uid();
+      seen[it.id] = true;
+    });
+    var byId = {};
+    items.forEach(function (it) { byId[it.id] = it; });
+    items.forEach(function (it) {
+      if (!it.anchorTo || it.anchorTo === it.id || !byId[it.anchorTo]) it.anchorTo = "";
+    });
+    items.forEach(function (it) {
+      var cur = it, steps = 0;
+      while (cur && cur.anchorTo && steps <= items.length) { cur = byId[cur.anchorTo]; steps++; if (cur === it) { it.anchorTo = ""; break; } }
+    });
+    var names = {};
+    items.forEach(function (it) {
+      if (it.autoName && names[it.name]) {
+        var n = 2; while (names[it.name.slice(0, 36) + " " + n]) n++;
+        it.name = it.name.slice(0, 36) + " " + n;
+      }
+      names[it.name] = true;
+    });
+  }
+  function readOut(src, o) {
+    if (!src || typeof src !== "object") return;
+    ["particle", "speed", "amount", "selector", "tpl", "digits", "dedup"].forEach(function (k) { o[k] = str(src[k], o[k]); });
+    ["force", "slash", "legacy", "cmtName", "cmtKey"].forEach(function (k) { if (typeof src[k] === "boolean") o[k] = src[k]; });
+    if (src.coord === "^" || src.coord === "~" || src.coord === "abs") o.coord = src.coord;
+    if (src.cmd === "std" || src.cmd === "custom") o.cmd = src.cmd;
+  }
+  function readView(src, v) {
+    if (!src || typeof src !== "object") return;
+    if (["markers", "lines", "lines+markers"].indexOf(src.mode) >= 0) v.mode = src.mode;
+    if (typeof src.color === "boolean") v.color = src.color;
+    if (typeof src.equal === "boolean") v.equal = src.equal;
+    var sz = Number(src.size); if (isFinite(sz) && sz >= 1 && sz <= 8) v.size = sz;
+    if (["auto", "off", "block", "half"].indexOf(src.grid) >= 0) v.grid = src.grid;
+  }
+
+  function loadSaved() {
+    var raw = sGet(STORE_KEY), s = null, legacy = false;
+    if (raw) { try { s = JSON.parse(raw); } catch (e) { s = null; } }
+    if (!s) {
+      raw = sGet(OLD_KEY);
+      if (raw) { try { s = JSON.parse(raw); legacy = true; } catch (e) { s = null; } }
+    }
+    if (!s || typeof s !== "object") return;
+    var items = [];
+    if (!legacy && Array.isArray(s.items)) items = s.items.slice(0, MAX_SHAPES).map(sanitizeItem).filter(Boolean);
+    else if (legacy) { var one = sanitizeItem(s); if (one) items = [one]; }
+    if (items.length) {
+      fixItems(items);
+      state.items = items;
+      var sel = Math.floor(Number(s.sel));
+      state.sel = (sel >= 0 && sel < items.length) ? sel : 0;
+    }
+    readOut(s.out, state.out);
+    readView(s.view, state.view);
+    S = state.items[state.sel];
+  }
+  function loadMine() {
+    var raw = sGet(MINE_KEY);
+    if (!raw) return;
+    try {
+      var arr = JSON.parse(raw);
+      if (Array.isArray(arr)) mine = arr.filter(validShape).slice(0, 100);
+    } catch (e) { mine = []; }
+  }
+  var saveTimer = 0;
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      sSet(STORE_KEY, JSON.stringify({ v: 3, items: state.items, sel: state.sel, out: state.out, view: state.view }));
+    }, 400);
+  }
+  function saveMine() { return sSet(MINE_KEY, JSON.stringify(mine)); }
+
+  /* ================= math ================= */
+  function map(v, a, b, c, d) { return ((v - a) * (d - c)) / (b - a) + c; }
+  function num(v) { var s = String(v).trim(); return s === "" ? NaN : Number(s); }
+  function nf(v, d) {
+    var s = Number(v).toFixed(d);
+    return /^-0(\.0+)?$/.test(s) ? s.slice(1) : s;
+  }
+  function fmtd(v, d) {
+    var s = Number(v).toFixed(d);
+    if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+    return s === "-0" ? "0" : s;
+  }
+  function fmt(v) { return fmtd(v, 9); }
+  function toNum(v) {
+    if (typeof v === "number") return v;
+    if (typeof v === "boolean") return v ? 1 : 0;
+    if (v && typeof v.re === "number" && typeof v.im === "number") return Math.abs(v.im) < 1e-9 ? v.re : NaN;
+    if (v && typeof v.toNumber === "function") { try { return v.toNumber(); } catch (e) { return NaN; } }
+    return NaN;
+  }
+  function friendly(e) {
+    var m = String((e && e.message) || e), r;
+    if (m === "UNIT") return T("単位として解釈されました。変数は大文字の T(時間)と P(点の数)です。");
+    if ((r = /Undefined symbol (\S+)/.exec(m))) return T("「{0}」は使えません。変数は大文字の T(時間)と P(点の数)です。", r[1]);
+    if ((r = /Undefined function (\S+)/.exec(m))) return T("「{0}」という関数はありません。", r[1]);
+    if (/Unexpected end of expression/.test(m)) return T("式が途中で終わっています。括弧や演算子を確認してください。");
+    if (/Parenthesis \) expected/.test(m)) return T("閉じ括弧が足りません。");
+    if (/Value expected/.test(m)) return T("値が必要な場所に演算子や記号があります。");
+    if (/Unexpected operator/.test(m)) return T("演算子の位置が正しくありません。");
+    return T("式を解釈できません({0})", m);
+  }
+  function compileAll(srcs, errs) {
+    var code = {};
+    ["x", "y", "z"].forEach(function (k) {
+      try {
+        if (!String(srcs[k]).trim()) throw new Error(T("数式を入力してください。"));
+        code[k] = window.math.compile(srcs[k]);
+      } catch (e) {
+        errs[k] = e && e.message === T("数式を入力してください。") ? e.message : friendly(e);
+      }
+    });
+    return code;
+  }
+  function evaluateShape(code, tMin, tMax, n, errs) {
+    var out = { t: [], x: [], y: [], z: [] }, scope = { T: 0, P: n }, bad = {}, i, k, keys = ["x", "y", "z"];
+    keys.forEach(function (key) { if (!code[key]) bad[key] = true; });
+    for (i = 1; i <= n; i++) {
+      var t = map(i, 0, n, tMin, tMax);
+      scope.T = t;
+      out.t.push(t);
+      for (var q = 0; q < 3; q++) {
+        k = keys[q];
+        if (bad[k]) { out[k].push(0); continue; }
+        var v;
+        try {
+          var raw = code[k].evaluate(scope);
+          if (window.math.isUnit && window.math.isUnit(raw)) throw new Error("UNIT");
+          v = toNum(raw);
+        }
+        catch (e) { bad[k] = true; errs[k] = friendly(e) + " (T=" + nf(t, 3) + ")"; out[k].push(0); continue; }
+        if (!isFinite(v)) { bad[k] = true; errs[k] = T("T={0} のとき、結果が数になりません。", nf(t, 3)); out[k].push(0); continue; }
+        out[k].push(v);
+      }
+    }
+    return (bad.x || bad.y || bad.z) ? null : out;
+  }
+
+  /* ================= geometry (line / circle / polygon) ================= */
+  var LIM = 10000, NATIVE_MAX = 20000;
+  function toRad(d) { return d * Math.PI / 180; }
+  function mod(n, m) { return ((n % m) + m) % m; }
+  function rot2(p, deg) {
+    var r = toRad(deg), c = Math.cos(r), s = Math.sin(r);
+    return { x: p.x * c - p.y * s, y: p.x * s + p.y * c };
+  }
+  function bezPoint(t, pts) {
+    var a = pts.slice(), n, i;
+    for (n = a.length; n > 1; n--) {
+      for (i = 0; i < n - 1; i++) a[i] = { x: (1 - t) * a[i].x + t * a[i + 1].x, y: (1 - t) * a[i].y + t * a[i + 1].y };
+    }
+    return a[0];
+  }
+  /* 連続な曲線を細かくたどって、折れ線の近似点列を作る(Shapes Generator と同じ二分法) */
+  function autoGap(pointAt) {
+    var L = 0, prev = pointAt(0), i;
+    for (i = 1; i <= 64; i++) { var q = pointAt(i / 64); L += Math.hypot(q.x - prev.x, q.y - prev.y); prev = q; }
+    return Math.max(0.1, L / 4000);
+  }
+  function sampleDensely(pointAt) {
+    var gap = autoGap(pointAt), minDom = 0.001;
+    function sampleAt(t) { var p = pointAt(t); return { t: t, x: p.x, y: p.y }; }
+    function close(a, b) { var dx = b.x - a.x, dy = b.y - a.y; return (dx * dx + dy * dy < gap * gap) || Math.abs(a.t - b.t) < minDom; }
+    var results = [sampleAt(0)], nextT = 1, ahead = [], guard = 0, last, ns, na;
+    for (;;) {
+      if (++guard > 300000) { results.push(sampleAt(1)); return results; }
+      last = results[results.length - 1];
+      if (nextT !== undefined) {
+        ns = sampleAt(nextT);
+        if (close(last, ns)) { results.push(ns); nextT = undefined; }
+        else { nextT = (last.t + ns.t) / 2; ahead.push(ns); }
+      } else if (ahead.length) {
+        na = ahead.pop();
+        if (close(last, na)) results.push(na);
+        else { nextT = (last.t + na.t) / 2; ahead.push(na); }
+      } else return results;
+    }
+  }
+  /* 近似点列を、道のりが等しい間隔になるよう n 個に並べ直す */
+  function spreadSamplesOver(samples, n, openRight) {
+    var pts = [{ t: samples[0].t, x: samples[0].x, y: samples[0].y, d: 0 }], acc = 0, i;
+    for (i = 0; i + 1 < samples.length; i++) {
+      acc += Math.hypot(samples[i + 1].x - samples[i].x, samples[i + 1].y - samples[i].y);
+      pts.push({ t: samples[i + 1].t, x: samples[i + 1].x, y: samples[i + 1].y, d: acc });
+    }
+    var total = pts[pts.length - 1].d;
+    var per = total / (n - (openRight ? 0 : 1) || 1);
+    var lo = 0, out = [];
+    for (i = 0; i < n; i++) {
+      var target = per * i;
+      while (lo < pts.length - 2 && pts[lo + 1].d < target) lo++;
+      var p1 = pts[lo], p2 = pts[lo + 1];
+      var ratio = p2.d === p1.d ? 0 : (target - p1.d) / (p2.d - p1.d);
+      out.push({ x: ratio * (p2.x - p1.x) + p1.x, y: ratio * (p2.y - p1.y) + p1.y });
+    }
+    return out;
+  }
+  function lineBezierControl(f, t, bezier) {
+    var vx = t.x - f.x, vy = t.y - f.y, mag = Math.sqrt(vx * vx + vy * vy);
+    return { x: (f.x + t.x) / 2 + (mag && vy / mag * bezier), y: (f.y + t.y) / 2 + (mag && -vx / mag * bezier) };
+  }
+  function genLine(P, F, T) {
+    var pairs = [], out = [];
+    if (F.man && T.man) {
+      if (F.pts.length !== T.pts.length) return null;
+      F.pts.forEach(function (f, i) { pairs.push([f, T.pts[i]]); });
+    } else if (F.man !== T.man) {
+      F.pts.forEach(function (f) { T.pts.forEach(function (t) { pairs.push([f, t]); }); });
+    } else pairs.push([F.pts[0], T.pts[0]]);
+    pairs.forEach(function (pr) {
+      var f = pr[0], t = pr[1], c = lineBezierControl(f, t, P.bezier), i;
+      if (P.eqBezier) {
+        var samples = sampleDensely(function (u) { return bezPoint(u, [f, c, t]); });
+        spreadSamplesOver(samples, P.count, false).forEach(function (p) { out.push(p); });
+      } else {
+        var div = P.count - 1 || 1;
+        for (i = 0; i < P.count; i++) {
+          var u = i / div + 1 / div * (mod(P.offset, 100) / 100);
+          if (u > 1) continue;
+          out.push(bezPoint(u, [f, c, t]));
+        }
+      }
+    });
+    return out;
+  }
+  function ellipsePointAt(P, c) {
+    return function (t) {
+      var th = toRad(360 / P.count * (P.count * t) + P.start);
+      var p = rot2({ x: Math.sin(th) * P.radius, y: -Math.cos(th) * P.radius }, P.rotate);
+      var q = rot2({ x: p.x, y: p.y * (P.ellipse / 100) }, -P.rotate);
+      return { x: q.x + c.x, y: q.y + c.y };
+    };
+  }
+  function genCircle(P, centers) {
+    var out = [];
+    centers.forEach(function (c) {
+      var at = ellipsePointAt(P, c), i;
+      if (P.eqEllipse) {
+        var samples = sampleDensely(function (t) { return at(t / 2); }).concat(sampleDensely(function (t) { return at(t / 2 + 0.5); }));
+        spreadSamplesOver(samples, P.count, true).forEach(function (p) { out.push(p); });
+      } else {
+        for (i = 0; i < P.count; i++) out.push(at(i / P.count));
+      }
+    });
+    return out;
+  }
+  function genPolygon(P, centers) {
+    var out = [];
+    centers.forEach(function (c) {
+      var at = ellipsePointAt(P, c), corners = [], i;
+      if (P.eqEllipse) {
+        var samples = sampleDensely(function (t) { return at(t / 2); }).concat(sampleDensely(function (t) { return at(t / 2 + 0.5); }));
+        corners = spreadSamplesOver(samples, P.corner, true);
+      } else {
+        for (i = 0; i < P.corner; i++) corners.push(at(i / P.corner));
+      }
+      corners.forEach(function (from, ci) {
+        var to = corners[mod(ci + P.jump, corners.length)];
+        var ctrl = lineBezierControl(from, to, P.bezier), j;
+        if (P.eqBezier) {
+          var sm = sampleDensely(function (u) { return bezPoint(u, [from, ctrl, to]); });
+          spreadSamplesOver(sm, P.count, true).forEach(function (p) { out.push(p); });
+        } else {
+          for (j = 0; j < P.count; j++) out.push(bezPoint(j / P.count, [from, ctrl, to]));
+        }
+      });
+    });
+    return out;
+  }
+
+  /* ---- placing: plane -> 3D, rotation ---- */
+  function planeMap(plane, u, v) { return plane === "xy" ? [u, v, 0] : (plane === "yz" ? [0, v, u] : [u, 0, v]); }
+  function planeUnmap(plane, x, y, z) { return plane === "xy" ? { x: x, y: y } : (plane === "yz" ? { x: z, y: y } : { x: x, y: z }); }
+  function mul3(a, b) {
+    var r = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], i, j, k;
+    for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) for (k = 0; k < 3; k++) r[i][j] += a[i][k] * b[k][j];
+    return r;
+  }
+  function rotMatrix(rx, ry, rz) {
+    if (!rx && !ry && !rz) return null;
+    var a = toRad(rx), b = toRad(ry), c = toRad(rz);
+    var X = [[1, 0, 0], [0, Math.cos(a), -Math.sin(a)], [0, Math.sin(a), Math.cos(a)]];
+    var Y = [[Math.cos(b), 0, Math.sin(b)], [0, 1, 0], [-Math.sin(b), 0, Math.cos(b)]];
+    var Z = [[Math.cos(c), -Math.sin(c), 0], [Math.sin(c), Math.cos(c), 0], [0, 0, 1]];
+    return mul3(Z, mul3(Y, X));
+  }
+  function applyM(m, x, y, z) {
+    return [m[0][0] * x + m[0][1] * y + m[0][2] * z, m[1][0] * x + m[1][1] * y + m[1][2] * z, m[2][0] * x + m[2][1] * y + m[2][2] * z];
+  }
+  function applyMT(m, x, y, z) {
+    return [m[0][0] * x + m[1][0] * y + m[2][0] * z, m[0][1] * x + m[1][1] * y + m[2][1] * z, m[0][2] * x + m[1][2] * y + m[2][2] * z];
+  }
+  function anchorBases(pp) {
+    var out = [], i;
+    for (i = 0; i < pp.n; i++) out.push([pp.x[i], pp.y[i], pp.z[i]]);
+    return out;
+  }
+
+  /* ================= build one shape ================= */
+  function tooMany() { return T("点が多すぎます(最大 {0} 点)。点の数を減らしてください。", NATIVE_MAX); }
+  function hasKeys(o) { for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) return true; return false; }
+  function parseCommon(it, errs) {
+    var c = { sc: num(it.scale), ox: num(it.ox), oy: num(it.oy), oz: num(it.oz), rx: num(it.rx), ry: num(it.ry), rz: num(it.rz) }, ok = true;
+    if (!isFinite(c.sc) || c.sc === 0) { errs.scale = T("0 以外の数値で入力してください。"); ok = false; }
+    ["ox", "oy", "oz", "rx", "ry", "rz"].forEach(function (k) { if (!isFinite(c[k])) { errs[k] = T("数値で入力してください。"); ok = false; } });
+    if (ok) c.m = rotMatrix(c.rx, c.ry, c.rz);
+    return ok ? c : null;
+  }
+  function buildFormula(it, c, ov, errs) {
+    var tMin = num(it.timeMin), tMax = num(it.timeMax), n = num(it.count);
+    if (!isFinite(tMin)) errs.timeMin = T("数値で入力してください。");
+    if (!isFinite(tMax)) errs.timeMax = T("数値で入力してください。");
+    if (isFinite(tMin) && isFinite(tMax) && tMin === tMax) errs.timeMax = T("最小と同じ値は使えません。");
+    if (!(Math.floor(n) === n && n >= 1 && n <= 1000)) errs.count = T("1〜1000 の整数で入力してください。");
+    var code = compileAll(it, errs);
+    if (errs.timeMin || errs.timeMax || errs.count) return null;
+    var ev = evaluateShape(code, tMin, tMax, n, errs);
+    if (!ev || errs.x || errs.y || errs.z || !c) return null;
+    var bases = (ov.center && ov.center.n) ? anchorBases(ov.center) : [[c.ox, c.oy, c.oz]];
+    if (bases.length * n > NATIVE_MAX) { errs.anchor = tooMany(); return null; }
+    var r = { n: 0, t: [], x: [], y: [], z: [] };
+    bases.forEach(function (b) {
+      for (var i = 0; i < n; i++) {
+        var x = ev.x[i] * c.sc, y = ev.y[i] * c.sc, z = ev.z[i] * c.sc;
+        if (c.m) { var q = applyM(c.m, x, y, z); x = q[0]; y = q[1]; z = q[2]; }
+        r.x.push(x + b[0]); r.y.push(y + b[1]); r.z.push(z + b[2]); r.t.push(ev.t[i]);
+      }
+    });
+    r.n = r.x.length;
+    return r;
+  }
+  function parseNat(it, errs) {
+    var n = it.nat, k = it.kind, P = {}, ok = true;
+    function field(key, test, msg) {
+      var v = num(n[key]);
+      if (!isFinite(v) || (test && !test(v))) { errs["n_" + key] = msg; ok = false; }
+      P[key] = v;
+    }
+    var MSG_NUM = T("数値で入力してください。");
+    var MSG_LIM = T("−{0} 〜 {0} の数値で入力してください。", LIM);
+    function coord(key) { field(key, function (v) { return Math.abs(v) <= LIM; }, MSG_LIM); }
+    function integer(key, lo, hi, msg) { field(key, function (v) { return Math.floor(v) === v && v >= lo && v <= hi; }, msg); }
+    integer("count", 1, 1000, T("1〜1000 の整数で入力してください。"));
+    if (k === "line") {
+      coord("fx"); coord("fy"); coord("tx"); coord("ty");
+      field("bezier", function (v) { return Math.abs(v) <= LIM; }, MSG_LIM);
+      field("offset", null, MSG_NUM);
+    } else {
+      coord("cx"); coord("cy");
+      field("radius", function (v) { return v >= 0.0001 && v <= LIM; }, T("0.0001 〜 {0} の数値で入力してください。", LIM));
+      field("start", null, MSG_NUM);
+      field("ellipse", function (v) { return v >= 0 && v <= 1000; }, T("0〜1000 の数値で入力してください。"));
+      field("rotate", null, MSG_NUM);
+      if (k === "polygon") {
+        integer("corner", 1, 200, T("1〜200 の整数で入力してください。"));
+        integer("jump", -1000, 1000, T("整数で入力してください。"));
+        field("bezier", function (v) { return Math.abs(v) <= LIM; }, MSG_LIM);
+      }
+    }
+    P.eqEllipse = !!n.eqEllipse; P.eqBezier = !!n.eqBezier;
+    return ok ? P : null;
+  }
+  function buildNative(it, c, ov, errs) {
+    var P = parseNat(it, errs);
+    if (!P || !c) return null;
+    var plane = it.plane, m = c.m, sc = c.sc;
+    function unAll(pp) {
+      var out = [], i;
+      for (i = 0; i < pp.n; i++) {
+        var x = pp.x[i] - c.ox, y = pp.y[i] - c.oy, z = pp.z[i] - c.oz;
+        if (m) { var q = applyMT(m, x, y, z); x = q[0]; y = q[1]; z = q[2]; }
+        out.push(planeUnmap(plane, x / sc, y / sc, z / sc));
+      }
+      return out;
+    }
+    var bases = null, p2;
+    if (it.kind === "line" && ov.center && ov.center.n) bases = anchorBases(ov.center);
+    var mult = bases ? bases.length : 1;
+    if (it.kind === "line") {
+      var F = (ov.from && ov.from.n) ? { man: true, pts: unAll(ov.from) } : { man: false, pts: [{ x: P.fx, y: P.fy }] };
+      var Tt = (ov.to && ov.to.n) ? { man: true, pts: unAll(ov.to) } : { man: false, pts: [{ x: P.tx, y: P.ty }] };
+      var pairs = (F.man && Tt.man) ? (F.pts.length === Tt.pts.length ? F.pts.length : 0) : F.pts.length * Tt.pts.length;
+      if (pairs * P.count * mult > NATIVE_MAX) { errs.n_count = tooMany(); return null; }
+      p2 = genLine(P, F, Tt);
+      if (!p2) { errs.anchor = T("始点と終点のアンカーの点の数が違います。"); return null; }
+    } else {
+      var centers = (ov.center && ov.center.n) ? unAll(ov.center) : [{ x: P.cx, y: P.cy }];
+      var total = centers.length * P.count * (it.kind === "polygon" ? P.corner : 1);
+      if (total > NATIVE_MAX) { errs.n_count = tooMany(); return null; }
+      p2 = it.kind === "circle" ? genCircle(P, centers) : genPolygon(P, centers);
+    }
+    var bs = bases || [[c.ox, c.oy, c.oz]];
+    var r = { n: 0, t: null, x: [], y: [], z: [] };
+    var bad = false;
+    bs.forEach(function (b) {
+      p2.forEach(function (p) {
+        var a = planeMap(plane, p.x, p.y), x = a[0] * sc, y = a[1] * sc, z = a[2] * sc;
+        if (m) { var q = applyM(m, x, y, z); x = q[0]; y = q[1]; z = q[2]; }
+        x += b[0]; y += b[1]; z += b[2];
+        if (!isFinite(x) || !isFinite(y) || !isFinite(z)) bad = true;
+        r.x.push(x); r.y.push(y); r.z.push(z);
+      });
+    });
+    if (bad) { errs.n_count = T("計算結果が数になりません。値を見直してください。"); return null; }
+    r.n = r.x.length;
+    return r;
+  }
+  function buildItem(it, ov, errs) {
+    var c = parseCommon(it, errs);
+    var r = it.kind === "formula" ? buildFormula(it, c, ov, errs) : buildNative(it, c, ov, errs);
+    return hasKeys(errs) ? null : r;
+  }
+  var NO_OV = { center: null, from: null, to: null };
+
+  /* ================= scene ================= */
+  var rtMap = {};          // id -> { sig, res, last }
+  var lastScene = null;
+  function ptsSig(p) {
+    if (!p || !p.n) return "0";
+    var sx = 0, sy = 0, sz = 0, i;
+    for (i = 0; i < p.n; i++) { sx += p.x[i] * (i % 7 + 1); sy += p.y[i] * (i % 5 + 1); sz += p.z[i] * (i % 3 + 1); }
+    return p.n + ":" + sx + ":" + sy + ":" + sz + ":" + p.x[0] + ":" + p.x[p.n - 1];
+  }
+  function itemSig(it, ov) {
+    var o = {};
+    ["kind", "presetKey", "detached", "params", "plane", "nat"].concat(SHAPE_STR).forEach(function (k) { o[k] = it[k]; });
+    return JSON.stringify(o) + "|" + ptsSig(ov.center) + "|" + (it.kind === "line" ? ptsSig(ov.from) + "|" + ptsSig(ov.to) : "");
+  }
+  function evalScene() {
+    var memo = {}, stack = {}, entries = [];
+    function ev(it) {
+      if (memo[it.id]) return memo[it.id];
+      if (stack[it.id]) return { pts: null, errs: {}, stale: false };
+      stack[it.id] = true;
+      var ov = { center: null, from: null, to: null };
+      state.items.forEach(function (a) {
+        if (a.anchorTo === it.id && a.on && a.id !== it.id) {
+          var r = ev(a);
+          if (r.pts && r.pts.n) ov[it.kind === "line" ? a.anchorArg : "center"] = r.pts;
+        }
+      });
+      var rt = rtMap[it.id] || (rtMap[it.id] = { sig: "", res: null, last: null });
+      var sig = itemSig(it, ov), res;
+      if (rt.sig === sig && rt.res) res = rt.res;
+      else {
+        var errs = {}, pts = buildItem(it, ov, errs);
+        if (pts) rt.last = pts;
+        res = { pts: pts, errs: errs };
+        rt.sig = sig; rt.res = res;
+      }
+      var out = { pts: res.pts, errs: res.errs, stale: false };
+      if (!out.pts && rt.last) { out.pts = rt.last; out.stale = true; }
+      stack[it.id] = false;
+      memo[it.id] = out;
+      return out;
+    }
+    state.items.forEach(function (it) {
+      var r = ev(it);
+      entries.push({ it: it, pts: r.pts, errs: r.errs, stale: r.stale, anchor: !!it.anchorTo });
+    });
+    Object.keys(rtMap).forEach(function (id) { if (!state.items.some(function (it) { return it.id === id; })) delete rtMap[id]; });
+    return { entries: entries };
+  }
+  function entryOf(it) {
+    if (!lastScene) return null;
+    for (var i = 0; i < lastScene.entries.length; i++) if (lastScene.entries[i].it === it) return lastScene.entries[i];
+    return null;
+  }
+
+  /* ================= commands ================= */
+  var TPL_VARS = ["x", "y", "z", "px", "py", "pz", "i", "name", "particle", "speed", "amount", "mode", "selector"];
+  function validateOut(errs) {
+    var o = state.out, sp = num(o.speed), am = num(o.amount), dg = num(o.digits), dd = num(o.dedup), ok = true;
+    if (!isFinite(sp) || sp < 0) { errs.speed = T("0 以上の数値で入力してください。"); ok = false; }
+    if (!(Math.floor(am) === am && am >= 0 && am <= 999999999)) { errs.amount = T("0 以上の整数で入力してください。"); ok = false; }
+    if (!(Math.floor(dg) === dg && dg >= 0 && dg <= 9)) { errs.digits = T("0〜9 の整数で入力してください。"); ok = false; }
+    if (!isFinite(dd) || dd < 0 || dd > 1000) { errs.dedup = T("0 以上 1000 以下の数値で入力してください。"); ok = false; }
+    if (o.cmd === "custom") {
+      var tpl = String(o.tpl), bad = [], re = /\$\{(\w*)\}/g, mm;
+      if (!tpl.trim()) { errs.tpl = T("コマンドを入力してください。"); ok = false; }
+      else {
+        while ((mm = re.exec(tpl))) if (TPL_VARS.indexOf(mm[1]) < 0 && bad.indexOf(mm[0]) < 0) bad.push(mm[0]);
+        if (bad.length) { errs.tpl = T("使えない変数があります: {0}", bad.join(" ")); ok = false; }
+      }
+    }
+    return ok ? { speed: sp, amount: am, digits: dg, dedup: dd } : null;
+  }
+  function makeGrid(dist) {
+    var cells = {}, d2 = dist * dist;
+    function key(a, b, c) { return a + "," + b + "," + c; }
+    return {
+      add: function (x, y, z) {
+        var ix = Math.floor(x / dist), iy = Math.floor(y / dist), iz = Math.floor(z / dist), a, b, c, list, i;
+        for (a = ix - 1; a <= ix + 1; a++) for (b = iy - 1; b <= iy + 1; b++) for (c = iz - 1; c <= iz + 1; c++) {
+          list = cells[key(a, b, c)];
+          if (!list) continue;
+          for (i = 0; i < list.length; i++) {
+            var dx = list[i][0] - x, dy = list[i][1] - y, dz = list[i][2] - z;
+            if (dx * dx + dy * dy + dz * dz < d2) return false;
+          }
+        }
+        var k = key(ix, iy, iz);
+        (cells[k] || (cells[k] = [])).push([x, y, z]);
+        return true;
+      }
+    };
+  }
+  function makeKey() {
+    if (!HAS_LZ) return "";
+    try {
+      var payload = { pp: 1, items: state.items, out: state.out };
+      return window.LZString.compressToEncodedURIComponent(JSON.stringify(payload)) + "_pp1";
+    } catch (e) { return ""; }
+  }
+  function buildOutput(entries, outv, withKey) {
+    var o = state.out, lines = [], count = 0, dropped = 0;
+    var pre = o.slash ? "/" : "";
+    var p = o.coord === "^" ? "^" : (o.coord === "~" ? "~" : "");
+    var sel = String(o.selector).trim();
+    var tail = " 0 0 0 " + fmt(outv.speed) + " " + String(outv.amount) + " " + (o.force ? "force" : "normal") + (sel ? " " + sel : "");
+    var grid = outv.dedup > 0 ? makeGrid(outv.dedup) : null;
+    var d = outv.digits, tpl = String(o.tpl);
+    entries.forEach(function (e) {
+      if (e.anchor || !e.pts || !e.it.on) return;
+      var body = [], i;
+      for (i = 0; i < e.pts.n; i++) {
+        var sx = fmtd(e.pts.x[i], d), sy = fmtd(e.pts.y[i], d), sz = fmtd(e.pts.z[i], d);
+        if (grid && !grid.add(Number(sx), Number(sy), Number(sz))) { dropped++; continue; }
+        if (o.cmd === "custom") {
+          var vars = { x: sx, y: sy, z: sz, px: p + sx, py: p + sy, pz: p + sz, i: String(i + 1), name: cleanName(e.it.name),
+            particle: o.particle, speed: fmt(outv.speed), amount: String(outv.amount), mode: o.force ? "force" : "normal", selector: sel };
+          if (o.legacy) { vars.y = sz; vars.z = sy; vars.py = p + sz; vars.pz = p + sy; }
+          body.push(pre + tpl.replace(/\$\{(\w+)\}/g, function (m, k) { return Object.prototype.hasOwnProperty.call(vars, k) ? vars[k] : m; }));
+        } else {
+          body.push(pre + "particle minecraft:" + o.particle + " " + p + sx + " " + p + sy + " " + p + sz + tail);
+        }
+      }
+      if (o.cmtName) lines.push("# " + cleanName(e.it.name));
+      for (i = 0; i < body.length; i++) lines.push(body[i]);
+      count += body.length;
+    });
+    if (!count) return { text: "", count: 0, dropped: dropped };
+    if (withKey && o.cmtKey) { var key = makeKey(); if (key) lines.unshift("# [ImportKey]: " + key); }
+    return { text: lines.join("\n"), count: count, dropped: dropped };
+  }
+
+  /* ================= errors UI ================= */
+  var lastCommands = "", lastCount = 0, lastDropped = 0;
+  var TABS = ["scene", "shape", "formula", "output", "mine"];
+  var FIELD_TAB = {
+    scale: "shape", ox: "shape", oy: "shape", oz: "shape", rx: "shape", ry: "shape", rz: "shape",
+    timeMin: "formula", timeMax: "formula", count: "formula", x: "formula", y: "formula", z: "formula",
+    speed: "output", amount: "output", digits: "output", dedup: "output", tpl: "output", anchor: "scene"
+  };
+  function tabOfKey(k) { return FIELD_TAB[k] || (k.indexOf("n_") === 0 ? "shape" : "output"); }
+  function showErrors(errs) {
+    var list = document.querySelectorAll("p.err[id^='err_']");
+    Array.prototype.forEach.call(list, function (msg) {
+      var key = msg.id.slice(4), inp = $("in_" + key);
+      if (errs[key]) { msg.textContent = errs[key]; msg.hidden = false; if (inp) inp.setAttribute("aria-invalid", "true"); }
+      else { msg.hidden = true; msg.textContent = ""; if (inp) inp.removeAttribute("aria-invalid"); }
+    });
+    var tabs = {};
+    Object.keys(errs).forEach(function (k) { tabs[tabOfKey(k)] = true; });
+    TABS.forEach(function (t) {
+      var b = $("tab-" + t);
+      if (tabs[t]) b.setAttribute("data-err", "1"); else b.removeAttribute("data-err");
+    });
+    var line = $("statusLine"), se = entryOf(S), other = null;
+    if (lastScene) lastScene.entries.forEach(function (e) { if (!other && e.it !== S && hasKeys(e.errs)) other = e; });
+    if (hasKeys(errs)) {
+      line.hidden = false;
+      line.textContent = (se && se.pts) ? T("入力にエラーがあります。直前の有効な結果を表示しています。") : T("入力にエラーがあります。赤く示された欄を直してください。");
+    } else if (other) {
+      line.hidden = false;
+      line.textContent = T("図形「{0}」にエラーがあります。図形の一覧から選んで直してください。", other.it.name);
+    } else { line.hidden = true; line.textContent = ""; }
+  }
+
+  /* ================= update loop ================= */
+  var updTimer = 0, updRaf = 0, dirty = false;
+  function scheduleUpdate(immediate) {
+    clearTimeout(updTimer);
+    dirty = true;
+    if (immediate) {
+      if (updRaf) return;
+      updRaf = requestAnimationFrame(function () { updRaf = 0; update(); });
+    } else {
+      updTimer = setTimeout(update, 160);
+    }
+    scheduleSave();
+  }
+  function update() {
+    if (!HAS_MATH) return;
+    lastScene = evalScene();
+    var se = entryOf(S), errs = {};
+    if (se) Object.keys(se.errs).forEach(function (k) { errs[k] = se.errs[k]; });
+    var outv = validateOut(errs);
+    showErrors(errs);
+    var any = lastScene.entries.some(function (e) { return e.pts && e.pts.n; });
+    if (any) drawPlot();
+    if (outv) {
+      var res = buildOutput(lastScene.entries, outv, true);
+      lastCommands = res.text; lastCount = res.count; lastDropped = res.dropped;
+    }
+    $("cmdText").value = lastCommands;
+    updateStats();
+    renderShapeList(false);
+  }
+  function exported() {
+    return lastScene ? lastScene.entries.filter(function (e) { return !e.anchor && e.it.on && e.pts && e.pts.n; }) : [];
+  }
+  function updateStats() {
+    var ents = exported(), lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    ents.forEach(function (e) {
+      ["x", "y", "z"].forEach(function (k, q) {
+        e.pts[k].forEach(function (v) { if (v < lo[q]) lo[q] = v; if (v > hi[q]) hi[q] = v; });
+      });
+    });
+    if (!ents.length) { $("stCount").textContent = "-"; $("stSize").textContent = "-"; $("stCmd").textContent = "-"; $("cmdMeta").textContent = ""; return; }
+    $("stCount").textContent = T("{0} 点", lastCount) + (lastDropped ? T("(重複 {0} 除外)", lastDropped) : "");
+    $("stSize").textContent = T("{0} × {1} × {2} ブロック", nf(hi[0] - lo[0], 1), nf(hi[1] - lo[1], 1), nf(hi[2] - lo[2], 1));
+    var bytes = lastCommands.length;
+    var size = bytes < 1024 ? bytes + " B" : (bytes / 1024).toFixed(1) + " KB";
+    $("stCmd").textContent = T("{0} 行 / {1}", lastCount, size);
+    $("cmdMeta").textContent = T("{0} 行 / {1}", lastCount, size);
+  }
+
+  /* ================= 3D plot ================= */
+  var graph = $("graph");
+  var CAM = { eye: { x: 1.5, y: -1.7, z: 0.9 }, up: { x: 0, y: 0, z: 1 }, center: { x: 0, y: 0, z: 0 } };
+  var plotReady = false;
+  var cssCache = {};
+  function cssv(n, fb) {
+    if (!(n in cssCache)) cssCache[n] = getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    return cssCache[n] || fb;
+  }
+  function axisNames() {
+    return state.out.coord === "^" ? { x: T("左"), y: T("上"), z: T("前"), origin: T("プレイヤー") } : { x: T("東"), y: T("上"), z: T("南"), origin: state.out.coord === "~" ? T("実行位置") : T("原点") };
+  }
+  function updateAxisLabels() {
+    var a = axisNames(), rel = state.out.coord === "^";
+    $("lab_x").textContent = rel ? T("左右") : T("東西");
+    $("lab_y").textContent = T("上下");
+    $("lab_z").textContent = rel ? T("前後") : T("南北");
+    $("axisKey").textContent = "X " + a.x + " / Y " + a.y + " / Z " + a.z;
+  }
+  function escHtml(s) { return String(s).replace(/[<>&]/g, function (c) { return c === "<" ? "‹" : (c === ">" ? "›" : "＆"); }); }
+  function drawPlot() {
+    if (!HAS_PLOTLY || !lastScene) return;
+    var v = state.view, a = axisNames();
+    var soft = cssv("--ink-soft", "#4b5753"), ink = cssv("--ink", "#161c1a");
+    var grid = cssv("--plot-grid", "#cfd7d3"), bg = cssv("--plot-bg", "#f7f9f8");
+    var cA = cssv("--seq-a", "#2552c9"), cB = cssv("--seq-b", "#8a3fc0"), cC = cssv("--seq-c", "#d9691c");
+    var palette = [cA, cB, cC, cssv("--ok", "#1f7a48"), soft, cssv("--danger", "#b42318")];
+    var scale = [[0, cA], [0.5, cB], [1, cC]];
+    var visible = lastScene.entries.filter(function (e) { return e.it.on && e.pts && e.pts.n; });
+    var multi = visible.length > 1;
+    var traces = [], span = 0, ANCHOR = "#d9a400";
+    var lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    visible.forEach(function (e, ei) {
+      var s = e.pts, idx = [], txt = [], i;
+      var nm = escHtml(e.it.name);
+      for (i = 0; i < s.n; i++) {
+        idx.push(i);
+        txt.push("<b>" + nm + "</b>  #" + (i + 1) + (s.t && isFinite(s.t[i]) ? "  T=" + nf(s.t[i], 3) : "") + "<br>X " + nf(s.x[i], 2) + "  Y " + nf(s.y[i], 2) + "  Z " + nf(s.z[i], 2));
+      }
+      ["x", "y", "z"].forEach(function (k, q) { s[k].forEach(function (val) { if (val < lo[q]) lo[q] = val; if (val > hi[q]) hi[q] = val; }); });
+      var tr = {
+        type: "scatter3d", name: e.it.name, showlegend: false,
+        x: s.x, y: s.z, z: s.y, text: txt, hovertemplate: "%{text}<extra></extra>",
+        opacity: (multi && e.it !== S) ? 0.6 : 1
+      };
+      if (e.anchor) {
+        tr.mode = "markers";
+        tr.marker = { symbol: "diamond", size: Math.max(3, v.size + 1), color: ANCHOR };
+      } else {
+        tr.mode = v.mode;
+        var one = palette[ei % palette.length];
+        tr.marker = v.color ? { size: v.size, color: idx, colorscale: scale, showscale: false } : { size: v.size, color: one };
+        tr.line = v.color ? { width: 2, color: idx, colorscale: scale } : { width: 2, color: one };
+      }
+      traces.push(tr);
+    });
+    var origin = {
+      type: "scatter3d", mode: "markers+text", x: [0], y: [0], z: [0], showlegend: false, hoverinfo: "skip",
+      marker: { symbol: "diamond", size: 6, color: ink }, text: [a.origin], textposition: "top center", textfont: { color: soft, size: 10 }
+    };
+    traces.push(origin);
+    span = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], 0);
+    function ax(title, rev) {
+      var o = { title: { text: title, font: { color: soft, size: 11 } }, autorange: rev ? "reversed" : true,
+        backgroundcolor: bg, showbackground: true, gridcolor: grid, zerolinecolor: soft, linecolor: grid, tickfont: { color: soft, size: 9 } };
+      if (v.grid === "off") o.showgrid = false;
+      else if (v.grid === "block" && span / 1 <= 150) o.dtick = 1;
+      else if (v.grid === "half" && span / 0.5 <= 150) o.dtick = 0.5;
+      return o;
+    }
+    var layout = {
+      font: { family: "Zen Kaku Gothic New, sans-serif", size: 10 },
+      paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+      margin: { l: 0, r: 0, t: 0, b: 0 }, uirevision: "keep",
+      hoverlabel: { font: { family: "JetBrains Mono, monospace", size: 11 } },
+      scene: {
+        xaxis: ax("X(" + a.x + ")", true), yaxis: ax("Z(" + a.z + ")", false), zaxis: ax("Y(" + a.y + ")", false),
+        aspectmode: v.equal ? "data" : "auto", camera: CAM
+      }
+    };
+    var cfg = { responsive: true, displayModeBar: false };
+    if (plotReady) window.Plotly.react(graph, traces, layout, cfg);
+    else { window.Plotly.newPlot(graph, traces, layout, cfg); plotReady = true; }
+  }
+
+  /* auto rotate */
+  var rot = { on: false, angle: Math.atan2(CAM.eye.y, CAM.eye.x), radius: Math.hypot(CAM.eye.x, CAM.eye.y) };
+  function rotTick() {
+    if (!rot.on || !HAS_PLOTLY) return;
+    rot.angle += 0.008;
+    Promise.resolve(window.Plotly.relayout(graph, { "scene.camera.eye": { x: rot.radius * Math.cos(rot.angle), y: rot.radius * Math.sin(rot.angle), z: CAM.eye.z } }))
+      .then(function () { if (rot.on) requestAnimationFrame(rotTick); }, function () { rot.on = false; syncChips(); });
+  }
+  function setRotate(on) {
+    rot.on = on; syncChips();
+    if (on) requestAnimationFrame(rotTick);
+  }
+  graph.addEventListener("pointerdown", function () { if (rot.on) setRotate(false); });
+
+  /* ================= preset cards + thumbnails ================= */
+  var thumbs = {};
+  function projectPoints(r) {
+    var yaw = 0.62, tilt = 0.38, out = [];
+    for (var i = 0; i < r.x.length; i++) {
+      var h1 = -r.x[i], h2 = r.z[i];
+      var u = h1 * Math.cos(yaw) + h2 * Math.sin(yaw);
+      var d = -h1 * Math.sin(yaw) + h2 * Math.cos(yaw);
+      out.push([u, r.y[i] * Math.cos(tilt) + d * Math.sin(tilt)]);
+    }
+    return out;
+  }
+  function computeThumb(key) {
+    var p = PRESETS[key], vals = {};
+    Object.keys(p.params || {}).forEach(function (k) { vals[k] = p.params[k].def; });
+    var errs = {};
+    var code = compileAll({ x: applyTokens(p.x, vals), y: applyTokens(p.y, vals), z: applyTokens(p.z, vals) }, errs);
+    if (Object.keys(errs).length) return null;
+    var ev = evaluateShape(code, Number(p.timeMin), Number(p.timeMax), Number(p.particles), errs);
+    return ev ? projectPoints(ev) : null;
+  }
+  function drawThumb(key) {
+    var th = thumbs[key]; if (!th || !th.pts) return;
+    var c = th.canvas, ctx = c.getContext && c.getContext("2d"); if (!ctx) return;
+    var W = c.width, H = c.height, pad = 12, i;
+    ctx.clearRect(0, 0, W, H);
+    var lox = Infinity, hix = -Infinity, loy = Infinity, hiy = -Infinity;
+    th.pts.forEach(function (q) { if (q[0] < lox) lox = q[0]; if (q[0] > hix) hix = q[0]; if (q[1] < loy) loy = q[1]; if (q[1] > hiy) hiy = q[1]; });
+    var rx = Math.max(hix - lox, 1e-6), ry = Math.max(hiy - loy, 1e-6);
+    var k = Math.min((W - 2 * pad) / rx, (H - 2 * pad) / ry);
+    var ox = (W - rx * k) / 2, oy = (H - ry * k) / 2;
+    ctx.fillStyle = S.kind === "formula" && S.presetKey === key && !S.detached ? cssv("--accent", "#2552c9") : cssv("--ink-soft", "#4b5753");
+    for (i = 0; i < th.pts.length; i++) {
+      ctx.fillRect(Math.round(ox + (th.pts[i][0] - lox) * k) - 1, Math.round(H - oy - (th.pts[i][1] - loy) * k) - 1, 3, 3);
+    }
+  }
+  function drawAllThumbs() { Object.keys(thumbs).forEach(drawThumb); }
+  function buildPresetCards() {
+    var host = $("presetHost");
+    host.textContent = "";
+    PRESET_GROUPS.forEach(function (g) {
+      var keys = Object.keys(PRESETS).filter(function (k) { return PRESETS[k].group === g; });
+      if (!keys.length) return;
+      var sec = document.createElement("div"); sec.className = "preset-group";
+      var title = document.createElement("div"); title.className = "group-title"; title.textContent = T(g); title.setAttribute("data-g", g); sec.appendChild(title);
+      var grid = document.createElement("div"); grid.className = "preset-grid";
+      keys.forEach(function (k) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "preset-card"; b.dataset.key = k; b.setAttribute("aria-pressed", "false");
+        var cv = document.createElement("canvas"); cv.className = "thumb"; cv.width = 220; cv.height = 132; cv.setAttribute("aria-hidden", "true");
+        var nm = document.createElement("span"); nm.className = "preset-name"; nm.textContent = T(PRESETS[k].label);
+        b.appendChild(cv); b.appendChild(nm);
+        b.addEventListener("click", function () { applyPreset(k); });
+        grid.appendChild(b);
+        thumbs[k] = { canvas: cv, pts: null };
+      });
+      sec.appendChild(grid); host.appendChild(sec);
+    });
+    var keys2 = Object.keys(PRESETS), n = 0;
+    (function next() {
+      if (n >= keys2.length) return;
+      var k = keys2[n++];
+      try { thumbs[k].pts = computeThumb(k); } catch (e) { thumbs[k].pts = null; }
+      drawThumb(k);
+      setTimeout(next, 0);
+    })();
+  }
+  function renderPresetSelection() {
+    document.querySelectorAll(".preset-card").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(S.kind === "formula" && b.dataset.key === S.presetKey && !S.detached));
+    });
+    drawAllThumbs();
+  }
+
+  /* ================= parameters (presets) ================= */
+  function setPct(r) { var lo = Number(r.min), hi = Number(r.max); r.style.setProperty("--pct", (Math.min(1, Math.max(0, (Number(r.value) - lo) / (hi - lo))) * 100) + "%"); }
+  function renderParams() {
+    var host = $("paramHost"), note = $("paramNote");
+    host.textContent = "";
+    var p = PRESETS[S.presetKey];
+    var usable = p && !S.detached;
+    $("btnParamReset").hidden = !(usable && Object.keys(p.params || {}).length);
+    if (!usable) {
+      note.hidden = false;
+      note.textContent = S.presetKey === "custom" ? T("カスタム数式にはスライダーがありません。数式の欄を直接編集してください。") : T("数式を手で書き換えたため、スライダーは使えません。「プリセットの数式に戻す」で再開できます。");
+      return;
+    }
+    var keys = Object.keys(p.params || {});
+    if (!keys.length) { note.hidden = false; note.textContent = T("このプリセットに調整できる項目はありません。"); return; }
+    note.hidden = true;
+    var item = S;
+    keys.forEach(function (k) {
+      var d = p.params[k], row = document.createElement("div"); row.className = "param-row";
+      var lab = document.createElement("label"); lab.setAttribute("for", "prm_" + k); lab.textContent = T(d.label);
+      var rng = document.createElement("input"); rng.type = "range"; rng.id = "prm_" + k; rng.min = d.min; rng.max = d.max; rng.step = d.step; rng.value = item.params[k];
+      var box = document.createElement("input"); box.type = "number"; box.min = d.min; box.max = d.max; box.step = d.step; box.value = item.params[k]; box.setAttribute("aria-label", T("{0}の値", T(d.label)));
+      setPct(rng);
+      function commit(val) {
+        var v = Number(val);
+        if (!isFinite(v)) return;
+        v = Math.min(d.max, Math.max(d.min, v));
+        item.params[k] = v; writeFormulas(item);
+        if (item === S) { $("in_x").value = item.x; $("in_y").value = item.y; $("in_z").value = item.z; }
+        scheduleUpdate(true);
+      }
+      rng.addEventListener("input", function () { box.value = rng.value; setPct(rng); commit(rng.value); });
+      box.addEventListener("input", function () { if (box.value === "") return; rng.value = box.value; setPct(rng); commit(box.value); });
+      row.appendChild(lab); row.appendChild(rng); row.appendChild(box); host.appendChild(row);
+    });
+  }
+  function renderCurShape() {
+    var p = PRESETS[S.presetKey], el = $("curShape"), btn = $("btnRevert");
+    el.textContent = "";
+    var b = document.createElement("strong");
+    if (S.presetKey === "custom") { b.textContent = S.customName ? T("マイ形状: {0}", S.customName) : T("カスタム数式"); btn.hidden = true; }
+    else if (S.detached) { b.textContent = T("カスタム数式(元: {0})", T(p.label)); btn.hidden = false; }
+    else { b.textContent = T("プリセット: {0}", T(p.label)); btn.hidden = true; }
+    el.appendChild(b);
+  }
+  function applyPreset(key) {
+    setFromPreset(key, S);
+    refreshName(S);
+    syncUI();
+    scheduleUpdate(true);
+  }
+
+  /* ================= parameters (line / circle / polygon) ================= */
+  function planeAxes(plane) { return plane === "xy" ? ["X", "Y"] : (plane === "yz" ? ["Z", "Y"] : ["X", "Z"]); }
+  function natSpec(kind, plane) {
+    var ax = planeAxes(plane), U = ax[0], V = ax[1];
+    var coordMin = -20, coordMax = 20;
+    var rows = {
+      line: [
+        { k: "count", label: T("点の数"), min: 1, max: 200, step: 1 },
+        { k: "fx", label: T("始点 {0}", U), min: coordMin, max: coordMax, step: 0.1 },
+        { k: "fy", label: T("始点 {0}", V), min: coordMin, max: coordMax, step: 0.1 },
+        { k: "tx", label: T("終点 {0}", U), min: coordMin, max: coordMax, step: 0.1 },
+        { k: "ty", label: T("終点 {0}", V), min: coordMin, max: coordMax, step: 0.1 },
+        { k: "bezier", label: T("曲がり具合"), min: -10, max: 10, step: 0.1 },
+        { k: "offset", label: T("点のずらし(%)"), min: 0, max: 100, step: 1 },
+        { k: "eqBezier", label: T("曲がっても点の間隔をそろえる"), bool: true }
+      ],
+      circle: [
+        { k: "count", label: T("点の数"), min: 1, max: 200, step: 1 },
+        { k: "cx", label: T("中心 {0}", U), min: coordMin, max: coordMax, step: 0.1 },
+        { k: "cy", label: T("中心 {0}", V), min: coordMin, max: coordMax, step: 0.1 },
+        { k: "radius", label: T("半径"), min: 0.1, max: 20, step: 0.1 },
+        { k: "ellipse", label: T("つぶし(%)"), min: 0, max: 100, step: 1 },
+        { k: "rotate", label: T("傾き(度)"), min: 0, max: 360, step: 1 },
+        { k: "start", label: T("開始角(度)"), min: 0, max: 360, step: 1 },
+        { k: "eqEllipse", label: T("楕円でも点の間隔をそろえる"), bool: true }
+      ],
+      polygon: [
+        { k: "count", label: T("1辺の点の数"), min: 1, max: 100, step: 1 },
+        { k: "corner", label: T("頂点の数"), min: 1, max: 24, step: 1 },
+        { k: "jump", label: T("結ぶ間隔"), min: -12, max: 12, step: 1 },
+        { k: "cx", label: T("中心 {0}", U), min: coordMin, max: coordMax, step: 0.1 },
+        { k: "cy", label: T("中心 {0}", V), min: coordMin, max: coordMax, step: 0.1 },
+        { k: "radius", label: T("半径"), min: 0.1, max: 20, step: 0.1 },
+        { k: "ellipse", label: T("つぶし(%)"), min: 0, max: 100, step: 1 },
+        { k: "rotate", label: T("傾き(度)"), min: 0, max: 360, step: 1 },
+        { k: "start", label: T("開始角(度)"), min: 0, max: 360, step: 1 },
+        { k: "bezier", label: T("辺の曲がり具合"), min: -10, max: 10, step: 0.1 },
+        { k: "eqEllipse", label: T("楕円でも頂点の間隔をそろえる"), bool: true },
+        { k: "eqBezier", label: T("曲がっても点の間隔をそろえる"), bool: true }
+      ]
+    };
+    return rows[kind] || [];
+  }
+  function renderNative() {
+    var host = $("natHost");
+    host.textContent = "";
+    if (S.kind === "formula") return;
+    var item = S, ax = planeAxes(item.plane);
+    $("natTitle").textContent = T("{0}の形", KL(item.kind));
+    natSpec(item.kind, item.plane).forEach(function (d) {
+      var wrap = document.createElement("div"); wrap.className = "nat-row";
+      if (d.bool) {
+        var lb = document.createElement("label"); lb.className = "check"; lb.setAttribute("for", "in_n_" + d.k);
+        var cb = document.createElement("input"); cb.type = "checkbox"; cb.id = "in_n_" + d.k; cb.checked = !!item.nat[d.k];
+        cb.addEventListener("change", function () { item.nat[d.k] = cb.checked; scheduleUpdate(true); });
+        lb.appendChild(cb); lb.appendChild(document.createTextNode(" " + d.label));
+        wrap.appendChild(lb); host.appendChild(wrap);
+        return;
+      }
+      var row = document.createElement("div"); row.className = "param-row";
+      var lab = document.createElement("label"); lab.setAttribute("for", "in_n_" + d.k); lab.textContent = T(d.label);
+      var rng = document.createElement("input"); rng.type = "range"; rng.min = d.min; rng.max = d.max; rng.step = d.step; rng.value = item.nat[d.k];
+      rng.setAttribute("aria-label", T("{0}のスライダー", d.label));
+      var box = document.createElement("input"); box.type = "number"; box.id = "in_n_" + d.k; box.step = d.step; box.value = item.nat[d.k];
+      box.setAttribute("aria-describedby", "err_n_" + d.k);
+      setPct(rng);
+      rng.addEventListener("input", function () { box.value = rng.value; setPct(rng); item.nat[d.k] = rng.value; scheduleUpdate(true); });
+      box.addEventListener("input", function () { rng.value = box.value; setPct(rng); item.nat[d.k] = box.value; scheduleUpdate(false); });
+      var er = document.createElement("p"); er.className = "err"; er.id = "err_n_" + d.k; er.hidden = true;
+      row.appendChild(lab); row.appendChild(rng); row.appendChild(box);
+      wrap.appendChild(row); wrap.appendChild(er); host.appendChild(wrap);
+    });
+    var hint = document.createElement("p"); hint.className = "hint";
+    hint.textContent = T("座標は選んだ面の 2 軸({0} と {1})です。面や回転、ずらしは下の「配置」で変えられます。", ax[0], ax[1]);
+    host.appendChild(hint);
+  }
+  function syncKindUI() {
+    var isF = S.kind === "formula";
+    $("secPreset").hidden = !isF; $("secParams").hidden = !isF; $("secNative").hidden = isF;
+    $("tab-formula").hidden = !isF;
+    if (!isF && curTab === "formula") selectTab("shape", false);
+    $("in_plane").value = S.plane;
+    var tag = T("編集中: {0}({1})", S.name, KL(S.kind));
+    Array.prototype.forEach.call(document.querySelectorAll("[data-editing]"), function (el) { el.textContent = tag; });
+  }
+
+  /* ================= scene tab ================= */
+  var shapeSig = "", pendingDel = false, delTimer = 0;
+  function wouldCycle(target) {
+    var cur = target, steps = 0;
+    while (cur && steps <= state.items.length) {
+      if (cur === S) return true;
+      cur = state.items.filter(function (o) { return o.id === cur.anchorTo; })[0];
+      steps++;
+    }
+    return false;
+  }
+  function itemById(id) { return state.items.filter(function (o) { return o.id === id; })[0] || null; }
+  function renderShapeList(force) {
+    var ul = $("shapeList");
+    var parts = state.items.map(function (it, i) {
+      var e = entryOf(it);
+      return [it.id, it.name, it.kind, it.on ? 1 : 0, i === state.sel ? 1 : 0, e && e.pts ? e.pts.n : -1, e && hasKeys(e.errs) ? 1 : 0, it.anchorTo].join("|");
+    });
+    var sig = parts.join("\n");
+    $("sceneCount").textContent = state.items.length + " / " + MAX_SHAPES;
+    if (!force && sig === shapeSig) return;
+    shapeSig = sig;
+    var active = document.activeElement, focusKey = null;
+    if (active && ul.contains(active)) focusKey = active.getAttribute("data-pick") !== null ? "p" + active.getAttribute("data-pick") : "e" + active.getAttribute("data-eye");
+    ul.textContent = "";
+    state.items.forEach(function (it, i) {
+      var e = entryOf(it), li = document.createElement("li");
+      li.className = "shape-item"; li.setAttribute("data-sel", i === state.sel ? "1" : "0"); li.setAttribute("data-off", it.on ? "0" : "1");
+      var pick = document.createElement("button"); pick.type = "button"; pick.className = "shape-pick"; pick.setAttribute("data-pick", String(i));
+      pick.setAttribute("aria-pressed", String(i === state.sel));
+      var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = it.name;
+      var sub = document.createElement("span"); sub.className = "sub";
+      var k = document.createElement("span"); k.textContent = KL(it.kind); sub.appendChild(k);
+      var cnt = document.createElement("span"); cnt.textContent = e && e.pts ? T("{0} 点", e.pts.n) : T("点なし"); sub.appendChild(cnt);
+      var tgt = it.anchorTo ? itemById(it.anchorTo) : null;
+      if (tgt) { var an = document.createElement("span"); an.className = "anc"; an.textContent = T("アンカー → {0}", tgt.name); sub.appendChild(an); }
+      if (e && hasKeys(e.errs)) { var bd = document.createElement("span"); bd.className = "bad"; bd.textContent = T("エラー"); sub.appendChild(bd); }
+      pick.appendChild(nm); pick.appendChild(sub);
+      var eye = document.createElement("button"); eye.type = "button"; eye.className = "shape-eye"; eye.setAttribute("data-eye", String(i));
+      eye.setAttribute("aria-pressed", String(!!it.on)); eye.setAttribute("aria-label", T("{0} を出力に含める", it.name));
+      eye.textContent = it.on ? T("表示@eye") : T("非表示");
+      li.appendChild(pick); li.appendChild(eye); ul.appendChild(li);
+    });
+    if (focusKey) {
+      var q = focusKey.charAt(0) === "p" ? "[data-pick='" + focusKey.slice(1) + "']" : "[data-eye='" + focusKey.slice(1) + "']";
+      var el = ul.querySelector(q); if (el) el.focus();
+    }
+  }
+  function renderSceneTab() {
+    $("in_name").value = S.name;
+    $("in_kind").value = S.kind;
+    $("in_on").checked = !!S.on;
+    var sel = $("in_anchorTo"); sel.textContent = "";
+    var none = document.createElement("option"); none.value = ""; none.textContent = T("アンカーにしない"); sel.appendChild(none);
+    state.items.forEach(function (o) {
+      if (o === S || wouldCycle(o)) return;
+      var op = document.createElement("option"); op.value = o.id; op.textContent = o.name + "(" + KL(o.kind) + ")"; sel.appendChild(op);
+    });
+    if (S.anchorTo && !itemById(S.anchorTo)) S.anchorTo = "";
+    sel.value = S.anchorTo;
+    var tgt = S.anchorTo ? itemById(S.anchorTo) : null;
+    var showArg = !!tgt && tgt.kind === "line";
+    $("anchorArgField").hidden = !showArg;
+    $("in_anchorArg").value = S.anchorArg;
+    var i = state.sel;
+    $("btnUp").disabled = i <= 0; $("btnDown").disabled = i >= state.items.length - 1;
+    $("btnDel").disabled = state.items.length <= 1;
+    $("btnDel").textContent = pendingDel ? T("本当に削除") : T("削除");
+    $("btnDel").classList.toggle("warn", pendingDel);
+    var full = state.items.length >= MAX_SHAPES;
+    Array.prototype.forEach.call($("addRow").querySelectorAll("button"), function (b) { b.disabled = full; });
+    $("btnDup").disabled = full;
+  }
+  function selectItem(i) {
+    if (i < 0 || i >= state.items.length) return;
+    state.sel = i; S = state.items[i]; pendingDel = false;
+    syncUI(); scheduleUpdate(true);
+  }
+  function addItem(kind, src) {
+    if (state.items.length >= MAX_SHAPES) { toast(T("図形は {0} 個までです。", MAX_SHAPES), true); return null; }
+    var it = src || newItem(kind);
+    if (!src) { it.autoName = true; }
+    it.name = uniqueName(it.autoName ? autoNameOf(it) : it.name, it);
+    state.items.push(it);
+    state.sel = state.items.length - 1; S = it; pendingDel = false;
+    syncUI(); scheduleUpdate(true);
+    return it;
+  }
+  $("addRow").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-add]"); if (!b) return;
+    var it = addItem(b.getAttribute("data-add"));
+    if (it) toast(T("「{0}」を追加しました。「形状」タブで形を調整できます。", it.name));
+  });
+  $("shapeList").addEventListener("click", function (e) {
+    var pk = e.target.closest("[data-pick]"), ey = e.target.closest("[data-eye]");
+    if (pk) selectItem(Number(pk.getAttribute("data-pick")));
+    else if (ey) {
+      var it = state.items[Number(ey.getAttribute("data-eye"))]; if (!it) return;
+      it.on = !it.on; syncUI(); scheduleUpdate(true);
+    }
+  });
+  $("in_name").addEventListener("input", function (e) {
+    var v = cleanName(e.target.value).slice(0, 40);
+    if (v) { S.name = v; S.autoName = false; }
+    else { S.autoName = true; refreshName(S); }
+    syncKindUI(); renderShapeList(false); scheduleUpdate(true);
+  });
+  $("in_name").addEventListener("change", function () { $("in_name").value = S.name; renderSceneTab(); });
+  $("in_kind").addEventListener("change", function (e) {
+    var k = e.target.value; if (KINDS.indexOf(k) < 0 || k === S.kind) return;
+    S.kind = k;
+    if (k !== "formula") S.nat.count = NAT_COUNT[k];
+    refreshName(S);
+    syncUI(); scheduleUpdate(true);
+  });
+  $("in_on").addEventListener("change", function (e) { S.on = e.target.checked; syncUI(); scheduleUpdate(true); });
+  $("in_anchorTo").addEventListener("change", function (e) {
+    S.anchorTo = e.target.value;
+    var tgt = S.anchorTo ? itemById(S.anchorTo) : null;
+    if (!tgt || tgt.kind !== "line") S.anchorArg = "center";
+    syncUI(); scheduleUpdate(true);
+  });
+  $("in_anchorArg").addEventListener("change", function (e) { S.anchorArg = e.target.value; syncUI(); scheduleUpdate(true); });
+  $("btnUp").addEventListener("click", function () { moveItem(-1); });
+  $("btnDown").addEventListener("click", function () { moveItem(1); });
+  function moveItem(d) {
+    var i = state.sel, j = i + d;
+    if (j < 0 || j >= state.items.length) return;
+    var t = state.items[i]; state.items[i] = state.items[j]; state.items[j] = t;
+    state.sel = j; syncUI(); scheduleUpdate(true);
+  }
+  $("btnDup").addEventListener("click", function () {
+    if (state.items.length >= MAX_SHAPES) { toast(T("図形は {0} 個までです。", MAX_SHAPES), true); return; }
+    var c = sanitizeItem(JSON.parse(JSON.stringify(S)));
+    c.id = uid(); c.anchorTo = ""; c.autoName = false;
+    c.name = uniqueName(T("{0} のコピー", S.name.slice(0, 33)), c);
+    state.items.splice(state.sel + 1, 0, c);
+    state.sel = state.sel + 1; S = c; pendingDel = false;
+    syncUI(); scheduleUpdate(true); toast(T("「{0}」を作りました", c.name));
+  });
+  $("btnDel").addEventListener("click", function () {
+    if (state.items.length <= 1) return;
+    if (!pendingDel) {
+      pendingDel = true; renderSceneTab();
+      clearTimeout(delTimer); delTimer = setTimeout(function () { pendingDel = false; renderSceneTab(); }, 3000);
+      return;
+    }
+    clearTimeout(delTimer); pendingDel = false;
+    var gone = S, i = state.sel;
+    state.items.splice(i, 1);
+    state.items.forEach(function (o) { if (o.anchorTo === gone.id) o.anchorTo = ""; });
+    state.sel = Math.min(i, state.items.length - 1); S = state.items[state.sel];
+    syncUI(); scheduleUpdate(true); toast(T("「{0}」を削除しました", gone.name));
+  });
+  $("btnCopyOne").addEventListener("click", function () {
+    var e = entryOf(S), errs = {}, outv = validateOut(errs);
+    if (S.anchorTo) { toast(T("アンカーの図形そのものは出力されません。"), true); return; }
+    if (!e || !e.pts || !outv) { toast(T("コピーできるコマンドがありません。入力のエラーを直してください。"), true); return; }
+    var res = buildOutput([e], outv, false);
+    if (!res.count) { toast(T("コピーできるコマンドがありません。"), true); return; }
+    copyText(res.text, T("「{0}」の {1} 行をコピーしました", S.name, res.count), false);
+  });
+
+  /* ================= particle list ================= */
+  function renderParticleOptions() {
+    var q = $("pSearch").value.trim().toLowerCase(), sel = $("pType");
+    sel.textContent = "";
+    var list = PARTICLES.filter(function (p) { return !q || p[0].indexOf(q) >= 0 || p[1].toLowerCase().indexOf(q) >= 0; });
+    if (!list.length) {
+      var o = document.createElement("option"); o.disabled = true; o.textContent = T("見つかりません"); sel.appendChild(o);
+      return;
+    }
+    list.forEach(function (p) {
+      var o = document.createElement("option"); o.value = p[0]; o.textContent = LANG === "en" ? p[0] : p[1] + "  (" + p[0] + ")";
+      sel.appendChild(o);
+    });
+    var idx = list.findIndex(function (p) { return p[0] === state.out.particle; });
+    sel.selectedIndex = idx;
+    if (idx >= 0) { var opt = sel.options[idx]; if (opt && opt.scrollIntoView && sel.scrollTop === 0 && idx > 5) sel.scrollTop = Math.max(0, opt.offsetTop - 60); }
+  }
+
+  /* ================= UI sync + bindings ================= */
+  function syncChips() {
+    $("chipColor").setAttribute("aria-pressed", String(state.view.color));
+    $("chipEqual").setAttribute("aria-pressed", String(state.view.equal));
+    $("chipRotate").setAttribute("aria-pressed", String(rot.on));
+  }
+  function syncSeg(id, value) {
+    $(id).querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-checked", String(b.dataset.v === value)); });
+  }
+  function syncUI() {
+    var o = state.out;
+    SHAPE_INPUTS.forEach(function (k) { $("in_" + k).value = S[k]; });
+    $("in_speed").value = o.speed; $("in_amount").value = o.amount; $("in_selector").value = o.selector;
+    $("in_force").checked = o.force; $("in_slash").checked = o.slash;
+    $("in_digits").value = o.digits; $("in_dedup").value = o.dedup; $("in_tpl").value = o.tpl;
+    $("in_tplLegacy").checked = o.legacy; $("in_cmtName").checked = o.cmtName; $("in_cmtKey").checked = o.cmtKey;
+    $("tplField").hidden = o.cmd !== "custom"; $("stdNote").hidden = o.cmd === "custom";
+    $("viewSize").value = state.view.size; $("selGrid").value = state.view.grid;
+    syncSeg("segMode", state.view.mode); syncSeg("segCoord", o.coord); syncSeg("segCmd", o.cmd); syncChips();
+    syncKindUI(); renderPresetSelection(); renderParams(); renderNative(); renderCurShape(); updateAxisLabels(); renderParticleOptions();
+    renderSceneTab(); renderShapeList(true);
+  }
+
+  function bindSeg(id, onPick) {
+    var box = $(id);
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b || !box.contains(b)) return;
+      onPick(b.dataset.v);
+    });
+    box.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var bs = Array.prototype.slice.call(box.querySelectorAll("button"));
+      var i = bs.indexOf(document.activeElement); if (i < 0) return;
+      var j = (i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length;
+      bs[j].focus(); onPick(bs[j].dataset.v); e.preventDefault();
+    });
+  }
+
+  ["timeMin", "timeMax", "count", "scale", "ox", "oy", "oz", "rx", "ry", "rz"].forEach(function (k) {
+    $("in_" + k).addEventListener("input", function (e) { S[k] = e.target.value; scheduleUpdate(false); });
+  });
+  ["x", "y", "z"].forEach(function (k) {
+    $("in_" + k).addEventListener("input", function (e) {
+      S[k] = e.target.value;
+      if (S.presetKey !== "custom" && !S.detached) { S.detached = true; renderParams(); renderCurShape(); renderPresetSelection(); }
+      scheduleUpdate(false);
+    });
+  });
+  $("in_plane").addEventListener("change", function (e) { S.plane = e.target.value; renderNative(); scheduleUpdate(true); });
+  $("btnRevert").addEventListener("click", function () {
+    writeFormulas(S); S.detached = false; syncUI(); scheduleUpdate(true);
+  });
+  $("btnParamReset").addEventListener("click", function () {
+    var p = PRESETS[S.presetKey]; if (!p) return;
+    Object.keys(p.params || {}).forEach(function (k) { S.params[k] = p.params[k].def; });
+    writeFormulas(S); syncUI(); scheduleUpdate(true);
+  });
+  $("in_speed").addEventListener("input", function (e) { state.out.speed = e.target.value; scheduleUpdate(false); });
+  $("in_amount").addEventListener("input", function (e) { state.out.amount = e.target.value; scheduleUpdate(false); });
+  $("in_selector").addEventListener("input", function (e) { state.out.selector = e.target.value; scheduleUpdate(false); });
+  $("in_force").addEventListener("change", function (e) { state.out.force = e.target.checked; scheduleUpdate(true); });
+  $("in_slash").addEventListener("change", function (e) { state.out.slash = e.target.checked; scheduleUpdate(true); });
+  $("in_digits").addEventListener("input", function (e) { state.out.digits = e.target.value; scheduleUpdate(false); });
+  $("in_dedup").addEventListener("input", function (e) { state.out.dedup = e.target.value; scheduleUpdate(false); });
+  $("in_tpl").addEventListener("input", function (e) { state.out.tpl = e.target.value; scheduleUpdate(false); });
+  $("in_tplLegacy").addEventListener("change", function (e) { state.out.legacy = e.target.checked; scheduleUpdate(true); });
+  $("in_cmtName").addEventListener("change", function (e) { state.out.cmtName = e.target.checked; scheduleUpdate(true); });
+  $("in_cmtKey").addEventListener("change", function (e) { state.out.cmtKey = e.target.checked; scheduleUpdate(true); });
+  $("pSearch").addEventListener("input", renderParticleOptions);
+  $("pType").addEventListener("change", function (e) { if (e.target.value) { state.out.particle = e.target.value; scheduleUpdate(true); } });
+  $("cmdText").addEventListener("focus", function (e) { e.target.select(); });
+
+  bindSeg("segMode", function (v) { state.view.mode = v; syncSeg("segMode", v); drawPlot(); scheduleSave(); });
+  bindSeg("segCoord", function (v) { state.out.coord = v; syncSeg("segCoord", v); updateAxisLabels(); scheduleUpdate(true); });
+  bindSeg("segCmd", function (v) { state.out.cmd = v; syncSeg("segCmd", v); $("tplField").hidden = v !== "custom"; $("stdNote").hidden = v === "custom"; scheduleUpdate(true); });
+  $("selGrid").addEventListener("change", function (e) { state.view.grid = e.target.value; drawPlot(); scheduleSave(); });
+  $("chipColor").addEventListener("click", function () { state.view.color = !state.view.color; syncChips(); drawPlot(); scheduleSave(); });
+  $("chipEqual").addEventListener("click", function () { state.view.equal = !state.view.equal; syncChips(); drawPlot(); scheduleSave(); });
+  $("chipRotate").addEventListener("click", function () { setRotate(!rot.on); });
+  $("viewSize").addEventListener("input", function (e) { state.view.size = Number(e.target.value); drawPlot(); scheduleSave(); });
+  $("btnResetView").addEventListener("click", function () {
+    setRotate(false);
+    rot.angle = Math.atan2(CAM.eye.y, CAM.eye.x);
+    if (HAS_PLOTLY && plotReady) window.Plotly.relayout(graph, { "scene.camera": CAM });
+  });
+
+  /* tabs */
+  var curTab = "scene";
+  function visibleTabs() { return TABS.filter(function (t) { return !$("tab-" + t).hidden; }); }
+  function selectTab(name, focus) {
+    curTab = name;
+    TABS.forEach(function (t) {
+      var on = t === name, tab = $("tab-" + t);
+      tab.setAttribute("aria-selected", String(on)); tab.tabIndex = on ? 0 : -1;
+      $("panel-" + t).hidden = !on;
+      if (on && focus) tab.focus();
+    });
+  }
+  document.querySelector(".tabs").addEventListener("click", function (e) {
+    var b = e.target.closest(".tab"); if (b) selectTab(b.dataset.tab, false);
+  });
+  document.querySelector(".tabs").addEventListener("keydown", function (e) {
+    var tabEl = e.target.closest && e.target.closest(".tab");
+    var vt = visibleTabs(), i = tabEl ? vt.indexOf(tabEl.dataset.tab) : -1;
+    if (i < 0) return;
+    if (e.key === "ArrowRight") { selectTab(vt[(i + 1) % vt.length], true); e.preventDefault(); }
+    else if (e.key === "ArrowLeft") { selectTab(vt[(i + vt.length - 1) % vt.length], true); e.preventDefault(); }
+    else if (e.key === "Home") { selectTab(vt[0], true); e.preventDefault(); }
+    else if (e.key === "End") { selectTab(vt[vt.length - 1], true); e.preventDefault(); }
+  });
+  ["panel-shape", "panel-formula", "panel-output", "panel-mine"].forEach(function (id) { $(id).hidden = true; });
+
+  /* ================= toast, copy, save ================= */
+  var toastTimer = 0;
+  function toast(msg, bad) {
+    var t = $("toast");
+    t.textContent = msg; t.className = "toast" + (bad ? " bad" : ""); t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 3200);
+  }
+  function fallbackCopy() {
+    var ta = $("cmdText");
+    try { selectTab("output", false); ta.focus(); ta.select(); return document.execCommand && document.execCommand("copy"); } catch (e) { return false; }
+  }
+  function copyText(text, okMsg, whole) {
+    var done = function () { if (whole) dirty = false; toast(okMsg); };
+    var fail = function () {
+      if (whole && fallbackCopy()) done();
+      else toast(whole ? T("コピーできませんでした。出力タブで全文を選択してコピーしてください。") : T("コピーできませんでした。出力タブの全文から選んでコピーしてください。"), true);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+    else fail();
+  }
+  $("btnCopy").addEventListener("click", function () {
+    if (!lastCommands) { toast(T("コピーできるコマンドがありません。入力のエラーを直してください。"), true); return; }
+    copyText(lastCommands, T("{0} 行のコマンドをコピーしました", lastCount), true);
+  });
+
+  function saveFile(name, text, okMsg, onOk) {
+    var cl = window.claude;
+    if (!cl || typeof cl.use !== "function") { toast(T("この環境ではファイル保存を使えません。コピーして貼り付けてください。"), true); return; }
+    cl.use("downloads").then(function (dl) {
+      if (!dl) { toast(T("この環境ではファイル保存を使えません。コピーして貼り付けてください。"), true); return; }
+      return dl.save({ filename: name, data: text }).then(function () { if (onOk) onOk(); toast(okMsg); }, function (err) {
+        var c = err && err.code;
+        if (c === "declined") return;
+        if (c === "rate_limited") toast(T("保存の確認が開いています。少し待ってからもう一度お試しください。"), true);
+        else toast(T("保存できませんでした。コピーして貼り付けてください。"), true);
+      });
+    }, function () { toast(T("この環境ではファイル保存を使えません。"), true); });
+  }
+  $("btnSave").addEventListener("click", function () {
+    if (!lastCommands) { toast(T("保存できるコマンドがありません。入力のエラーを直してください。"), true); return; }
+    var ents = exported(), only = ents.length === 1 ? ents[0].it : null;
+    var base = !only ? "scene" : (only.kind !== "formula" ? only.kind : only.presetKey);
+    saveFile("particle-" + base + ".txt", lastCommands, T("保存しました。拡張子を .mcfunction に変えると関数として使えます"), function () { dirty = false; });
+  });
+  window.addEventListener("beforeunload", function (e) {
+    if (dirty && !storageOk) { e.preventDefault(); e.returnValue = ""; return ""; }
+  });
+
+  /* ================= my shapes ================= */
+  var MINE_STR = ["x", "y", "z", "timeMin", "timeMax", "count", "scale", "ox", "oy", "oz"];
+  function validShape(s) {
+    return s && typeof s === "object" && typeof s.name === "string" && s.name &&
+      MINE_STR.every(function (k) { return typeof s[k] === "string"; });
+  }
+  function mineFrom(src, name) {
+    var item = { name: name.slice(0, 40), savedAt: Date.now() };
+    MINE_STR.forEach(function (k) { item[k] = src[k]; });
+    ["rx", "ry", "rz"].forEach(function (k) { if (typeof src[k] === "string") item[k] = src[k]; });
+    if (KINDS.indexOf(src.kind) >= 0) item.kind = src.kind;
+    if (src.plane === "xy" || src.plane === "yz" || src.plane === "xz") item.plane = src.plane;
+    if (src.nat && typeof src.nat === "object") item.nat = JSON.parse(JSON.stringify(src.nat));
+    return item;
+  }
+  var pendingDelete = -1, pendingTimer = 0;
+  function applyMineTo(it, s) {
+    it.presetKey = "custom"; it.detached = false; it.customName = s.name; it.params = {};
+    MINE_STR.forEach(function (k) { it[k] = s[k]; });
+    ["rx", "ry", "rz"].forEach(function (k) { it[k] = typeof s[k] === "string" ? s[k] : "0"; });
+    it.kind = KINDS.indexOf(s.kind) >= 0 ? s.kind : "formula";
+    it.plane = (s.plane === "xy" || s.plane === "yz") ? s.plane : "xz";
+    it.nat = natDefaults();
+    if (it.kind !== "formula") it.nat.count = NAT_COUNT[it.kind];
+    readNat(s.nat, it.nat);
+  }
+  function renderMine() {
+    var ul = $("mineList"); ul.textContent = "";
+    $("mineEmpty").hidden = mine.length > 0;
+    $("btnMineExport").disabled = mine.length === 0;
+    mine.forEach(function (s, i) {
+      var li = document.createElement("li"); li.className = "mine-item";
+      var nm = document.createElement("span"); nm.className = "nm"; nm.textContent = s.name;
+      var sub = document.createElement("span"); sub.className = "sub";
+      sub.textContent = (s.kind && s.kind !== "formula" && s.nat && s.nat.count)
+        ? KL(s.kind) + " / " + T("{0} 点", s.nat.count)
+        : T("{0} 点 / 時間 {1} 〜 {2}", s.count, s.timeMin, s.timeMax);
+      nm.appendChild(sub);
+      var act = document.createElement("div"); act.className = "mine-actions";
+      var load = document.createElement("button"); load.type = "button"; load.className = "btn small"; load.textContent = T("読み込む");
+      load.setAttribute("aria-label", T("{0} を今の図形に読み込む", s.name));
+      load.addEventListener("click", function () { loadShape(s); });
+      var add = document.createElement("button"); add.type = "button"; add.className = "btn small"; add.textContent = T("追加");
+      add.setAttribute("aria-label", T("{0} を新しい図形として追加", s.name));
+      add.addEventListener("click", function () { addMine(s); });
+      var del = document.createElement("button"); del.type = "button"; del.className = "btn small" + (pendingDelete === i ? " warn" : "");
+      del.textContent = pendingDelete === i ? T("本当に削除") : T("削除");
+      del.addEventListener("click", function () {
+        if (pendingDelete === i) { mine.splice(i, 1); pendingDelete = -1; saveMine(); renderMine(); toast(T("削除しました")); return; }
+        pendingDelete = i; renderMine();
+        clearTimeout(pendingTimer); pendingTimer = setTimeout(function () { pendingDelete = -1; renderMine(); }, 3000);
+      });
+      act.appendChild(load); act.appendChild(add); act.appendChild(del);
+      li.appendChild(nm); li.appendChild(act); ul.appendChild(li);
+    });
+  }
+  function loadShape(s) {
+    applyMineTo(S, s);
+    refreshName(S);
+    syncUI(); scheduleUpdate(true); toast(T("「{0}」を読み込みました", s.name));
+  }
+  function addMine(s) {
+    if (state.items.length >= MAX_SHAPES) { toast(T("図形は {0} 個までです。", MAX_SHAPES), true); return; }
+    var it = newItem("formula");
+    applyMineTo(it, s);
+    it.autoName = true;
+    addItem(null, it);
+    toast(T("「{0}」を新しい図形として追加しました", s.name));
+  }
+  $("btnMineSave").addEventListener("click", function () {
+    var errs = {};
+    if (!buildItem(S, NO_OV, errs)) { toast(T("入力にエラーがあるため保存できません。"), true); return; }
+    var name = $("mineName").value.trim();
+    if (!name) name = S.name || (S.presetKey === "custom" ? (S.customName || T("無題の形状")) : T("{0}(改)", T(PRESETS[S.presetKey].label)));
+    var item = mineFrom(S, name);
+    var at = mine.findIndex(function (m) { return m.name === item.name; });
+    if (at >= 0) { mine[at] = item; toast(T("「{0}」を上書きしました", item.name)); }
+    else { mine.unshift(item); toast(T("「{0}」を保存しました", item.name)); }
+    mine = mine.slice(0, 100);
+    saveMine();
+    $("mineName").value = "";
+    renderMine(); renderMineNote();
+  });
+  function renderMineNote() {
+    $("mineNote").textContent = storageOk
+      ? T("選んでいる図形の形(数式、時間、点の数、倍率、回転、ずらし。線・円・多角形ならその設定)を保存します。パーティクルの種類など出力の設定は含みません。この端末のブラウザに残ります。")
+      : T("この環境ではブラウザへの保存ができません。ページを閉じると消えるので、JSONに書き出して保管してください。");
+  }
+  $("btnMineExport").addEventListener("click", function () {
+    saveFile("particle-plotter-shapes.json", JSON.stringify({ app: "particle-plotter", version: 1, shapes: mine }, null, 2), T("書き出しました"));
+  });
+  $("mineImport").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var d = JSON.parse(String(rd.result));
+        var arr = Array.isArray(d) ? d : (d && Array.isArray(d.shapes) ? d.shapes : null);
+        if (!arr) throw new Error("bad");
+        var added = 0;
+        arr.filter(validShape).forEach(function (s) {
+          var item = mineFrom(s, s.name);
+          var at = mine.findIndex(function (m) { return m.name === item.name; });
+          if (at >= 0) mine[at] = item; else mine.push(item);
+          added++;
+        });
+        mine = mine.slice(0, 100);
+        if (!added) throw new Error("none");
+        saveMine(); renderMine(); renderMineNote(); toast(T("{0} 件の形状を読み込みました", added));
+      } catch (err) { toast(T("読み込めませんでした。このツールで書き出した JSON を選んでください。"), true); }
+      e.target.value = "";
+    };
+    rd.onerror = function () { toast(T("ファイルを読めませんでした。"), true); };
+    rd.readAsText(f);
+  });
+
+  /* ================= import (ImportKey) ================= */
+  function refPos(p, dflt) {
+    var v = p && typeof p === "object" ? (p.manipulate ? p.old : p.value) : null;
+    if (v && isFinite(Number(v.x)) && isFinite(Number(v.y))) return { x: Number(v.x), y: Number(v.y) };
+    return dflt;
+  }
+  function refNum(p, dflt) {
+    var v = p && typeof p === "object" ? p.value : p;
+    if (p && typeof p === "object" && "value" in p && p.manipulate) v = p.old;
+    v = Number(v);
+    return isFinite(v) ? v : dflt;
+  }
+  /* ChenCMD の Shapes Generator の図形(データ版 3)を、この道具の図形に直す */
+  function refToItems(arr) {
+    var items = [], idMap = {}, pending = [];
+    arr.forEach(function (o) {
+      if (!o || typeof o !== "object" || typeof o.type !== "string") return;
+      var base = o.type.replace(/-anchor$/, "");
+      if (["line", "circle", "polygon"].indexOf(base) < 0) return;
+      var pr = o.params && typeof o.params === "object" ? o.params : {};
+      var it = newItem(base), n = it.nat;
+      it.name = cleanName(typeof o.name === "string" && o.name ? o.name : KL(base)).slice(0, 40); it.autoName = false;
+      it.plane = "xz";
+      n.count = String(refNum(pr.count, Number(NAT_COUNT[base])));
+      if (base === "line") {
+        var f = refPos(pr.from, { x: 0, y: 0 }), t = refPos(pr.to, { x: 1, y: 1 });
+        n.fx = String(f.x); n.fy = String(f.y); n.tx = String(t.x); n.ty = String(t.y);
+        n.offset = String(refNum(pr.offset, 0)); n.bezier = String(refNum(pr.bezier, 0));
+        n.eqBezier = !!pr.isBezierEquallySpaced;
+      } else {
+        var c = refPos(pr.center, { x: 0, y: 0 });
+        n.cx = String(c.x); n.cy = String(c.y);
+        n.radius = String(refNum(pr.radius, 5)); n.start = String(refNum(pr.start, 0));
+        n.ellipse = String(refNum(pr.ellipse, 100)); n.rotate = String(refNum(pr.rotate, 0));
+        n.eqEllipse = !!pr.isEllipseEquallySpaced;
+        if (base === "polygon") {
+          n.corner = String(refNum(pr.corner, 5)); n.jump = String(refNum(pr.jump, 1));
+          n.bezier = String(refNum(pr.bezier, 0)); n.eqBezier = !!pr.isBezierEquallySpaced;
+        }
+      }
+      if (typeof o.uuid === "string") idMap[o.uuid] = it.id;
+      if (/-anchor$/.test(o.type) && pr.target && typeof pr.target === "object") pending.push([it, pr.target]);
+      items.push(it);
+    });
+    pending.forEach(function (pp) {
+      var it = pp[0], tg = pp[1];
+      if (typeof tg.target === "string" && idMap[tg.target]) {
+        it.anchorTo = idMap[tg.target];
+        it.anchorArg = (tg.arg === "from" || tg.arg === "to") ? tg.arg : "center";
+      }
+    });
+    return items;
+  }
+  function parseImportKey(raw) {
+    raw = String(raw).trim();
+    if (!HAS_LZ) throw new Error(T("圧縮ライブラリを読み込めなかったため、キーは使えません。"));
+    var m = /^([A-Za-z0-9+\-$]+)(?:_(\w+))?$/.exec(raw);
+    if (!m) throw new Error(T("キーの形式が正しくありません。"));
+    var json = window.LZString.decompressFromEncodedURIComponent(m[1]);
+    if (!json) throw new Error(T("キーを展開できませんでした。途中で切れていないか確認してください。"));
+    var data;
+    try { data = JSON.parse(json); } catch (e) { throw new Error(T("キーの中身を読み取れませんでした。")); }
+    if (data && !Array.isArray(data) && data.pp === 1 && Array.isArray(data.items)) {
+      return { items: data.items.slice(0, MAX_SHAPES).map(sanitizeItem).filter(Boolean), out: data.out };
+    }
+    if (Array.isArray(data)) {
+      if (m[2] !== "3") throw new Error(T("古い形式の ImportKey は読み込めません。Shapes Generator で開き直して書き出し直してください。"));
+      return { items: refToItems(data), out: null };
+    }
+    throw new Error(T("このツールの形式ではありません。"));
+  }
+  function importItems(res, withOut) {
+    var list = res.items;
+    if (!list.length) throw new Error(T("読み込める図形がありませんでした。"));
+    var room = MAX_SHAPES - state.items.length;
+    if (room <= 0) throw new Error(T("図形は {0} 個までです。", MAX_SHAPES));
+    var cut = list.length > room;
+    list = list.slice(0, room);
+    var idMap = {};
+    list.forEach(function (it) { var nid = uid(); idMap[it.id] = nid; it.id = nid; });
+    list.forEach(function (it) { it.anchorTo = idMap[it.anchorTo] || ""; });
+    var first = state.items.length;
+    list.forEach(function (it) { state.items.push(it); });
+    fixItems(state.items);
+    if (withOut && res.out) readOut(res.out, state.out);
+    state.sel = first; S = state.items[first]; pendingDel = false;
+    syncUI(); scheduleUpdate(true);
+    return { n: list.length, cut: cut };
+  }
+  function runImport(raw, fromFile) {
+    var box = $("importErr");
+    box.hidden = true; box.textContent = "";
+    try {
+      var r = importItems(parseImportKey(raw), $("importOut").checked);
+      toast(T("{0} 個の図形を追加しました", r.n) + (r.cut ? T("(上限のため一部は読み込めませんでした)") : ""));
+      if (!fromFile) $("importKey").value = "";
+    } catch (err) {
+      box.textContent = err.message || T("読み込めませんでした。"); box.hidden = false;
+      toast(T("読み込めませんでした。"), true);
+    }
+  }
+  $("btnImportKey").addEventListener("click", function () {
+    var v = $("importKey").value.trim();
+    var mm = /\[ImportKey\]:\s*(\S+)/.exec(v);
+    if (mm) v = mm[1];
+    if (!v) { var b = $("importErr"); b.textContent = T("インポートキーを貼り付けてください。"); b.hidden = false; return; }
+    runImport(v, false);
+  });
+  $("importFile").addEventListener("change", function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () {
+      var mm = /\[ImportKey\]:\s*([A-Za-z0-9+\-_$]+)/.exec(String(rd.result));
+      if (!mm) {
+        var b = $("importErr"); b.textContent = T("このファイルに ImportKey が見つかりません。先頭に「# [ImportKey]: …」の行がある出力ファイルを選んでください。"); b.hidden = false;
+        toast(T("読み込めませんでした。"), true);
+      } else runImport(mm[1], true);
+      e.target.value = "";
+    };
+    rd.onerror = function () { toast(T("ファイルを読めませんでした。"), true); };
+    rd.readAsText(f);
+  });
+
+  /* ================= reset all ================= */
+  var resetPending = false, resetTimer = 0;
+  $("btnResetAll").addEventListener("click", function () {
+    var b = $("btnResetAll");
+    if (!resetPending) {
+      resetPending = true; b.textContent = T("もう一度押すと初期化"); b.classList.add("warn");
+      resetTimer = setTimeout(function () { resetPending = false; b.textContent = T("すべて初期化"); b.classList.remove("warn"); }, 3000);
+      return;
+    }
+    clearTimeout(resetTimer); resetPending = false; b.textContent = T("すべて初期化"); b.classList.remove("warn");
+    state = defaults(); S = state.items[0]; rtMap = {}; pendingDel = false;
+    sDel(STORE_KEY); sDel(OLD_KEY); setRotate(false); syncUI(); scheduleUpdate(true);
+    toast(T("設定を初期化しました。マイ形状は残っています"));
+  });
+
+  /* ================= theme + resize ================= */
+  function onThemeChange() { cssCache = {}; drawPlot(); drawAllThumbs(); }
+  if (window.MutationObserver) new MutationObserver(onThemeChange).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", onThemeChange);
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () { if (HAS_PLOTLY && plotReady) window.Plotly.Plots.resize(graph); }).observe($("graph").parentNode);
+  }
+
+
+  /* ================= language ================= */
+  var JPRE = /[\u3000-\u30ff\u4e00-\u9fff\uff00-\uffef]/;
+  function translateStatic() {
+    var root = document.querySelector(".app"), first = !root.__i18n, nodes = [], n;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      var p = node.parentNode;
+      if (p && p.closest && p.closest("[data-noi18n]")) return;
+      if (node.__jp === undefined) { if (!first || !JPRE.test(node.nodeValue)) return; node.__jp = node.nodeValue; }
+      var raw = node.__jp, key = raw.trim();
+      var lead = /^\s*/.exec(raw)[0], trail = /\s*$/.exec(raw)[0];
+      node.nodeValue = (LANG === "en" && EN[key] !== undefined) ? lead + EN[key] + trail : raw;
+    });
+    var els = root.querySelectorAll("[placeholder],[aria-label],[title]");
+    Array.prototype.forEach.call(els, function (el) {
+      if (el.closest("[data-noi18n]")) return;
+      ["placeholder", "aria-label", "title"].forEach(function (a) {
+        if (!el.hasAttribute(a)) return;
+        el.__jpa = el.__jpa || {};
+        if (el.__jpa[a] === undefined) { if (!first || !JPRE.test(el.getAttribute(a))) return; el.__jpa[a] = el.getAttribute(a); }
+        var jp = el.__jpa[a];
+        el.setAttribute(a, (LANG === "en" && EN[jp] !== undefined) ? EN[jp] : jp);
+      });
+    });
+    root.__i18n = true;
+  }
+  function relabelPresets() {
+    Array.prototype.forEach.call(document.querySelectorAll(".group-title[data-g]"), function (el) { el.textContent = T(el.getAttribute("data-g")); });
+    Array.prototype.forEach.call(document.querySelectorAll(".preset-card"), function (b) {
+      var nm = b.querySelector(".preset-name"); if (nm && PRESETS[b.dataset.key]) nm.textContent = T(PRESETS[b.dataset.key].label);
+    });
+  }
+  function setLang(l) {
+    if (l !== "ja" && l !== "en") return;
+    LANG = l;
+    try { window.localStorage.setItem(LANG_KEY, l); } catch (e) { /* ignore */ }
+    document.documentElement.lang = l;
+    syncSeg("segLang", l);
+    translateStatic();
+    relabelPresets();
+    rtMap = {};
+    state.items.forEach(function (it) { refreshName(it); });
+    $("toast").hidden = true;
+    var ie = $("importErr"); ie.hidden = true; ie.textContent = "";
+    syncUI(); renderMine(); renderMineNote(); update(); scheduleSave();
+  }
+  bindSeg("segLang", setLang);
+
+  /* ================= boot ================= */
+  document.documentElement.lang = LANG; syncSeg("segLang", LANG); translateStatic();
+  loadSaved();
+  loadMine();
+  state.items.forEach(function (it) { refreshName(it); });
+  buildPresetCards();
+  syncUI();
+  selectTab("scene", false);
+  renderMine();
+  renderMineNote();
+  if (!HAS_MATH) {
+    var fb = $("plotFallback"); fb.hidden = false;
+    fb.textContent = T("数式ライブラリを読み込めませんでした。通信状況を確認して、ページを再読み込みしてください。");
+  } else if (!HAS_PLOTLY) {
+    var fb2 = $("plotFallback"); fb2.hidden = false;
+    fb2.textContent = T("3D表示ライブラリを読み込めませんでした。コマンドの生成は使えます。");
+  }
+  update();
+  dirty = false;
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,604 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>NEXUS ロゴアニメーション v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@200&family=Lexend+Deca:wght@300&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000;
+    --ink:#f2f4ff;
+    --blue:#6fb7ff;
+    --indigo:#8a86ff;
+    --violet:#c39bff;
+    --fs:56px;
+    --tag:12px;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  *,*::before,*::after{box-sizing:inherit}
+  html,body{height:100%;margin:0;background:var(--bg);overflow:hidden}
+  canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+
+  .brand{
+    position:fixed;left:0;right:0;top:var(--textTop,70%);
+    text-align:center;pointer-events:none;color:var(--ink);
+  }
+  .word{
+    margin:0;font-family:"Lexend Zetta","Helvetica Neue",Arial,sans-serif;font-weight:200;
+    font-size:var(--fs);line-height:1.1;letter-spacing:.42em;padding-left:.42em;white-space:nowrap;
+    text-shadow:0 0 18px rgba(150,140,255,.55),0 0 2px rgba(255,255,255,.6);
+  }
+  .tag{
+    margin:calc(var(--fs)*.62) 0 0;font-family:"Lexend Deca","Helvetica Neue",Arial,sans-serif;font-weight:300;
+    font-size:var(--tag);letter-spacing:.34em;padding-left:.34em;text-transform:uppercase;white-space:nowrap;
+  }
+  .tag span{display:inline-block;margin:0 .55em}
+  .tag .a{color:var(--blue)}
+  .tag .b{color:var(--indigo)}
+  .tag .c{color:var(--violet)}
+
+  .word span,.tag span{opacity:0}
+  .brand.play .word span{animation:focus 1.6s cubic-bezier(.2,.7,.1,1) forwards;animation-delay:calc(2.4s + var(--i)*.14s)}
+  .brand.play .tag span{animation:focus 1.4s ease-out forwards;animation-delay:calc(3.5s + var(--i)*.32s)}
+  .word span{display:inline-block}
+  @keyframes focus{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:blur(0)}}
+
+  .fallback{display:none;position:fixed;inset:0;place-items:center;color:#8a86ff;font-family:sans-serif;text-align:center;padding:24px}
+  .nogl .fallback{display:grid}
+
+  @media (prefers-reduced-motion:reduce){
+    html:not(.playing) .word span,html:not(.playing) .tag span{opacity:1;animation:none!important;filter:none}
+  }
+  #play{position:fixed;left:50%;bottom:4vh;transform:translateX(-50%);z-index:2;padding:8px 18px;border-radius:999px;border:1px solid rgba(169,216,255,.4);background:rgba(10,14,40,.7);color:#a9d8ff;font:13px "Lexend Deca","Yu Gothic UI",sans-serif;cursor:pointer}
+  #play:hover,#play:focus-visible{background:rgba(92,184,255,.2)}
+</style>
+<style>.nx-nav{position:fixed;left:14px;top:12px;z-index:2;display:flex;gap:6px;font:13px "Lexend Deca","Yu Gothic UI",sans-serif}.nx-nav a{color:#a9d8ff;text-decoration:none;opacity:.55;padding:4px 8px;border-radius:6px}.nx-nav a:hover,.nx-nav a:focus-visible{opacity:1;background:rgba(92,184,255,.12)}</style>
+<nav class="nx-nav"><a href="/nexus.html">← ホームへ戻る</a><a href="NEXUS ロゴアニメーション【Web】.html">新しい版 →</a></nav>
+<canvas id="c" aria-label="NEXUS ロゴアニメーション" role="img"></canvas>
+<div class="brand play" id="brand">
+  <h1 class="word" id="word"><span style="--i:0">N</span><span style="--i:1">E</span><span style="--i:2">X</span><span style="--i:3">U</span><span style="--i:4">S</span></h1>
+  <p class="tag" id="tag"><span class="a" style="--i:0">Connecting.</span><span class="b" style="--i:1">Integrating.</span><span class="c" style="--i:2">Empowering.</span></p>
+</div>
+<button id="play" hidden>▶ アニメーションを再生</button>
+<div class="fallback">WebGLが利用できないため、アニメーションを表示できません。</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/MaskPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+(() => {
+'use strict';
+
+/* ================= 共通ユーティリティ ================= */
+let REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TAU = Math.PI * 2;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const seg = (t, s, d) => clamp((t - s) / d);
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeOut4 = x => 1 - Math.pow(1 - x, 4);
+const easeIO = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const easeIO2 = x => x < .5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x);
+const deg = d => d * Math.PI / 180;
+
+const canvas = document.getElementById('c');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+} catch (e) {
+  document.body.classList.add('nogl');
+  return;
+}
+const DPR = Math.min(window.devicePixelRatio || 1, 2);
+renderer.setPixelRatio(DPR);
+renderer.setClearColor(0x000000, 1);
+
+/* ================= パレット ================= */
+const C = {
+  white:  new THREE.Color(0xf2f5ff),
+  ice:    new THREE.Color(0xa9d8ff),
+  cyan:   new THREE.Color(0x5cb8ff),
+  blue:   new THREE.Color(0x4a6cff),
+  indigo: new THREE.Color(0x6f5cff),
+  violet: new THREE.Color(0xb08cff),
+};
+
+/* ================= シーン・カメラ ================= */
+const scene = new THREE.Scene();
+const FOV = 20, CAM_Z = 14;
+const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
+camera.position.set(0, 0, CAM_Z);
+
+const holder = new THREE.Group();   // 画面上の位置
+const root   = new THREE.Group();   // ポインタ傾き
+const bg     = new THREE.Group();   // 円環・目盛り
+const net    = new THREE.Group();   // ノード網
+const tetra  = new THREE.Group();   // 回転する正四面体
+scene.add(holder); holder.add(root);
+root.add(bg, net, tetra);
+
+/* ================= テクスチャ ================= */
+function tex(draw, size = 128) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  draw(c.getContext('2d'), size);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+}
+const glowTex = tex((g, s) => {
+  const gr = g.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+  gr.addColorStop(0, 'rgba(255,255,255,1)');
+  gr.addColorStop(.22, 'rgba(255,255,255,.5)');
+  gr.addColorStop(.55, 'rgba(255,255,255,.12)');
+  gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, s, s);
+});
+const dotTex = tex((g, s) => {
+  const gr = g.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+  gr.addColorStop(0, 'rgba(255,255,255,1)');
+  gr.addColorStop(.4, 'rgba(255,255,255,1)');
+  gr.addColorStop(.55, 'rgba(255,255,255,.5)');
+  gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, s, s);
+});
+const ringFilledTex = tex((g, s) => {
+  g.beginPath(); g.arc(s/2, s/2, s * .34, 0, TAU); g.fillStyle = 'rgba(0,0,10,.92)'; g.fill();
+  g.lineWidth = s * .05; g.strokeStyle = '#fff'; g.stroke();
+}, 256);
+const ringClearTex = tex((g, s) => {
+  g.lineWidth = s * .045; g.strokeStyle = '#fff';
+  g.beginPath(); g.arc(s/2, s/2, s * .34, 0, TAU); g.stroke();
+}, 256);
+
+function sprite(map, size, color, { add = true, opacity = 1, order = 1 } = {}) {
+  const m = new THREE.SpriteMaterial({
+    map, color, transparent: true, opacity,
+    blending: add ? THREE.AdditiveBlending : THREE.NormalBlending,
+    depthWrite: false, depthTest: false
+  });
+  const s = new THREE.Sprite(m);
+  s.scale.set(size, size, 1); s.renderOrder = order;
+  return s;
+}
+function basicMat(color, op, vc = false) {
+  return new THREE.MeshBasicMaterial({
+    color, transparent: true, opacity: op, side: THREE.DoubleSide,
+    depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, vertexColors: vc
+  });
+}
+
+/* イントロ用フェード登録 */
+const fades = [];
+function fade(mat, base, start, dur) { mat.opacity = 0; fades.push({ mat, base, start, dur }); }
+
+/* ================= 背景の円環 ================= */
+function tint(geo, A, B, ph) {
+  const p = geo.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) {
+    const a = Math.atan2(p.getY(i), p.getX(i));
+    c.copy(A).lerp(B, .5 + .5 * Math.sin(a + ph));
+    col[i*3] = c.r; col[i*3+1] = c.g; col[i*3+2] = c.b;
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+}
+function arcs({ r, w, list, A, B, op, start, ph = 0 }) {
+  const g = new THREE.Group();
+  const mat = basicMat(0xffffff, op, true);
+  list.forEach(([a, l]) => {
+    const geo = new THREE.RingGeometry(r - w/2, r + w/2, Math.max(12, Math.ceil(l * 1.2)), 1, deg(a), deg(l));
+    tint(geo, A, B, ph);
+    const m = new THREE.Mesh(geo, mat); m.renderOrder = 1; g.add(m);
+  });
+  fade(mat, op, start, 1.6);
+  const pivot = new THREE.Group(); pivot.add(g); bg.add(pivot);   // 傾き用ピボット
+  g.userData.pivot = pivot;
+  return g;
+}
+const ringOuter = arcs({ r: .985, w: .0055, list: [[0, 360]], A: C.violet, B: C.indigo, op: .9, start: .2 });
+const ringB = arcs({ r: .925, w: .0038, list: [[8, 70], [100, 60], [190, 80], [290, 55]], A: C.cyan, B: C.violet, op: .75, start: .4, ph: 1 });
+const ringC = arcs({ r: .80, w: .0032, list: [[30, 110], [190, 100]], A: C.ice, B: C.indigo, op: .6, start: .6, ph: 2 });
+const ring66 = arcs({ r: .66, w: .0024, list: [[0, 360]], A: C.cyan, B: C.indigo, op: .26, start: .7 });
+const ringD = arcs({ r: .335, w: .0048, list: [[108, 52], [20, 52]], A: C.cyan, B: C.ice, op: .95, start: 1.0 });
+const ringE = arcs({ r: .26, w: .0042, list: [[205, 130]], A: C.ice, B: C.cyan, op: .9, start: 1.1 });
+const ring17 = arcs({ r: .17, w: .0026, list: [[0, 360]], A: C.blue, B: C.cyan, op: .38, start: 1.2 });
+
+/* 目盛り */
+const tickPivot = new THREE.Group(); bg.add(tickPivot);
+const ticks = new THREE.Group(); tickPivot.add(ticks);
+
+/* 天球儀：各リングが別軸で歳差運動しながら傾く（回転中だけ立体、静止時は平面に収束） */
+const tilts = [];
+const tilt = (pivot, A, p, ph, z) => tilts.push({ pivot, A, p, ph, z });
+tilt(ringOuter.userData.pivot, .22,  1, 0.0, -.10);
+tilt(ringB.userData.pivot,     .42, -1, 1.2, -.06);
+tilt(tickPivot,                .34,  2, 2.1, -.03);
+tilt(ringC.userData.pivot,     .55,  1, 3.0,  .00);
+tilt(ring66.userData.pivot,    .48, -2, 0.7,  .03);
+tilt(ringD.userData.pivot,     .70,  1, 4.0,  .07);
+tilt(ringE.userData.pivot,     .65, -1, 5.0,  .09);
+tilt(ring17.userData.pivot,    .50,  2, 1.9,  .10);
+(function buildTicks() {
+  const dummy = new THREE.Object3D();
+  const majorIdx = [], minorIdx = [];
+  for (let i = 0; i < 72; i++) (i % 3 === 0 ? majorIdx : minorIdx).push(i);
+  const make = (idx, len, wid, color, op) => {
+    const mat = basicMat(color, op);
+    const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), mat, idx.length);
+    idx.forEach((k, j) => {
+      const a = k / 72 * TAU, r = .875;
+      dummy.position.set(Math.cos(a) * r, Math.sin(a) * r, 0);
+      dummy.rotation.set(0, 0, a); dummy.scale.set(len, wid, 1);
+      dummy.updateMatrix(); im.setMatrixAt(j, dummy.matrix);
+    });
+    im.renderOrder = 1; ticks.add(im); fade(mat, op, .5, 1.6);
+  };
+  make(majorIdx, .05, .0034, C.violet, .8);
+  make(minorIdx, .022, .002, C.cyan, .5);
+})();
+
+/* 軸線 */
+const axisPivot = new THREE.Group(); bg.add(axisPivot); tilt(axisPivot, .30, 1, 2.5, 0);
+[[.0016, 1.8, 0], [1.8, .0016, 0]].forEach(([w, h]) => {
+  const mat = basicMat(C.blue, .2);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.renderOrder = 0;
+  axisPivot.add(m); fade(mat, .2, .8, 1.6);
+});
+
+/* 外周・斜め位置のノード */
+const pOuter = ringOuter.userData.pivot, pC = ringC.userData.pivot;
+function ringNode(x, y, size, color, start, parent = bg) {
+  const s = sprite(ringFilledTex, size, color, { add: false, order: 3 });
+  s.position.set(x, y, 0); parent.add(s); fade(s.material, 1, start, 1.2); return s;
+}
+function dotNode(x, y, size, color, start, op = 1, parent = bg) {
+  const s = sprite(dotTex, size, color, { order: 3 });
+  s.position.set(x, y, 0); parent.add(s); fade(s.material, op, start, 1.2); return s;
+}
+[[90], [270], [0], [180]].forEach(([a], i) => {
+  ringNode(Math.cos(deg(a)) * .985, Math.sin(deg(a)) * .985, .085, i % 2 ? C.violet : C.ice, .5 + i * .08, pOuter);
+  dotNode(Math.cos(deg(a)) * .90, Math.sin(deg(a)) * .90, .034, C.white, .7 + i * .08, 1, tickPivot);
+  dotNode(Math.cos(deg(a)) * .76, Math.sin(deg(a)) * .76, .026, C.ice, .9 + i * .08, .9, pC);
+});
+[45, 135].forEach((a, i) => ringNode(Math.cos(deg(a)) * .86, Math.sin(deg(a)) * .86, .07, C.violet, .9 + i * .1, tickPivot));
+[-45, -135].forEach((a, i) => dotNode(Math.cos(deg(a)) * .83, Math.sin(deg(a)) * .83, .05, C.ice, 1 + i * .1, 1, pC));
+
+/* ================= ノード網（ロゴ内の星座） ================= */
+const NET_PX = [
+  [418,336],[523,328],[466,385],[407,442],[371,536],[277,536],
+  [728,327],[832,337],[785,385],[845,442],[879,536],[973,536],
+  [625,767],[537,773],[713,774],[625,829],[625,880],[625,193],
+  [338,722],[912,722]
+];
+const netPts = NET_PX.map(([x, y], i) => new THREE.Vector3((x - 627) / 410, (537 - y) / 410, Math.sin(i * 12.9898) * .14));
+const NET_EDGES = [
+  [0,1],[0,2],[2,3],[3,4],[2,1],[4,5],
+  [6,7],[6,8],[8,9],[9,10],[8,7],[10,11],
+  [13,12],[12,14],[12,15],[15,16],[13,15],[14,15],
+  [4,18],[10,19],[17,1],[17,6]
+];
+const netGeo = new THREE.BufferGeometry();
+(function buildNet() {
+  const pos = [];
+  NET_EDGES.forEach(([a, b]) => { pos.push(netPts[a].x, netPts[a].y, netPts[a].z, netPts[b].x, netPts[b].y, netPts[b].z); });
+  const geo = netGeo;
+  geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3).setUsage(THREE.DynamicDrawUsage));
+  const mat = new THREE.LineBasicMaterial({ color: 0x5b70ff, transparent: true, opacity: .4, blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false });
+  const lines = new THREE.LineSegments(geo, mat); lines.renderOrder = 0; lines.frustumCulled = false; net.add(lines);
+  fade(mat, .4, 1.0, 1.8);
+})();
+const netDots = netPts.map((p, i) => {
+  const s = sprite(dotTex, .026 + (i % 3) * .004, i % 2 ? C.ice : C.violet, { order: 2 });
+  s.position.copy(p); net.add(s);
+  return { spr: s, mat: s.material, phase: i * 1.7, base: .95, size: s.scale.x, disp: new THREE.Vector3(), k: 2.2 + (i % 5) * .7 };
+});
+
+/* ================= 正四面体（コンパスの針） ================= */
+const RT = .74;                       // 外接球半径（リング単位）
+const dirs = [new THREE.Vector3(0, 0, 1)];   // 0: 手前を向く頂点（休止時はロゴ中心）
+[90, 210, 330].forEach(a => dirs.push(new THREE.Vector3(Math.sqrt(8/9) * Math.cos(deg(a)), Math.sqrt(8/9) * Math.sin(deg(a)), -1/3)));
+
+const coreGeo = new THREE.CylinderGeometry(.0028, .0062, 1, 10, 1, true).translate(0, .5, 0);
+const haloGeo = new THREE.CylinderGeometry(.010, .026, 1, 12, 1, true).translate(0, .5, 0);
+const up = new THREE.Vector3(0, 1, 0);
+
+const arms = dirs.map((dir, id) => {
+  const order = [3, 0, 1, 2][id];          // 伸長の順序（上→左下→右下→手前）
+  const core = new THREE.Mesh(coreGeo, basicMat(0xdfe8ff, 1));
+  const halo = new THREE.Mesh(haloGeo, basicMat(0x4a63ff, .3));
+  core.renderOrder = 4; halo.renderOrder = 3;
+  core.quaternion.setFromUnitVectors(up, dir); halo.quaternion.copy(core.quaternion);
+  const ring = sprite(ringFilledTex, .10, C.ice, { add: false, order: 6 });
+  const glow = sprite(glowTex, .2, C.cyan, { order: 5 });
+  const spark = sprite(dotTex, .03, C.white, { order: 7 });
+  tetra.add(halo, core, glow, ring, spark);
+  // パルス
+  const head = sprite(glowTex, .09, 0xc9ecff, { order: 8 });
+  head.material.opacity = 0;
+  const trail = [];
+  for (let j = 0; j < 8; j++) { const t = sprite(glowTex, .07, 0x78a8ff, { order: 8 }); t.material.opacity = 0; tetra.add(t); trail.push(t); }
+  tetra.add(head);
+  return { id, dir, order, core, halo, ring, glow, spark, head, trail, off: [2.7, 0, .9, 1.8][id], cyc: -1 };
+});
+
+/* 重心（ハブ） */
+const hubGlow = sprite(glowTex, .55, C.indigo, { order: 5 });
+const hubHalo = sprite(glowTex, .2, C.ice, { order: 6 });
+const hubRing = sprite(ringClearTex, .17, C.white, { order: 6 });
+const hubCore = sprite(dotTex, .06, C.white, { order: 7 });
+root.add(hubGlow, hubHalo, hubRing, hubCore);
+
+/* 波紋 */
+const ripples = [];
+for (let i = 0; i < 3; i++) {
+  const mat = basicMat(C.indigo, 0);
+  const m = new THREE.Mesh(new THREE.RingGeometry(.975, 1, 160), mat); m.visible = false; m.renderOrder = 0;
+  root.add(m); ripples.push({ m, mat, age: -1 });
+}
+function spawnRipple() { const r = ripples.find(r => r.age < 0); if (r) { r.age = 0; r.m.visible = true; } }
+
+/* ================= ポストプロセス ================= */
+let W = innerWidth, H = innerHeight, composer, bloom, finalPass, msaa = false;
+const FinalShader = {
+  uniforms: { tDiffuse: { value: null }, time: { value: 0 }, uCenter: { value: new THREE.Vector2(.5, .5) } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: [
+    'uniform sampler2D tDiffuse; uniform float time; uniform vec2 uCenter; varying vec2 vUv;',
+    'float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + time) * 43758.5453); }',
+    'void main(){',
+    '  vec4 c = texture2D(tDiffuse, vUv);',
+    '  vec2 d = vUv - uCenter; d.x *= 1.0;',
+    '  float r = length(d);',
+    '  c.rgb += vec3(.018, .022, .07) * smoothstep(.62, .0, r);',   // ロゴ背後の淡い藍
+    '  c.rgb *= 1.0 - smoothstep(.45, 1.1, length(vUv - .5)) * .55;', // ビネット
+    '  c.rgb += (h(vUv * 1400.0) - .5) * .014;',                      // バンディング防止
+    '  gl_FragColor = vec4(max(c.rgb, 0.0), 1.0);',
+    '}'
+  ].join('\n')
+};
+function buildComposer() {
+  const w = Math.floor(W * DPR), h = Math.floor(H * DPR);
+  composer = null;
+  if (renderer.capabilities.isWebGL2 && THREE.WebGLMultisampleRenderTarget) {
+    try {
+      const rt = new THREE.WebGLMultisampleRenderTarget(w, h, { format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+      rt.samples = 4;
+      composer = new THREE.EffectComposer(renderer, rt); msaa = true;
+    } catch (e) { composer = null; }
+  }
+  if (!composer) { composer = new THREE.EffectComposer(renderer); msaa = false; }
+  composer.addPass(new THREE.RenderPass(scene, camera));
+  bloom = new THREE.UnrealBloomPass(new THREE.Vector2(w, h), 1.05, .62, .06);
+  composer.addPass(bloom);
+  finalPass = new THREE.ShaderPass(FinalShader);
+  composer.addPass(finalPass);
+}
+buildComposer();
+
+/* ================= レイアウト ================= */
+const brand = document.getElementById('brand'), word = document.getElementById('word'), tag = document.getElementById('tag');
+function layout() {
+  W = innerWidth; H = innerHeight;
+  renderer.setSize(W, H, false);
+  if (msaa) composer.setSize(Math.floor(W * DPR), Math.floor(H * DPR)); else composer.setSize(W, H);
+  camera.aspect = W / H; camera.updateProjectionMatrix();
+
+  const D0 = Math.min(W * .94, H * .78, 900);          // ロゴ直径の目安
+  let fs = Math.max(22, D0 * .072);
+  let tg = Math.max(9, D0 * .0175);
+  const set = () => { const st = document.documentElement.style; st.setProperty('--fs', fs + 'px'); st.setProperty('--tag', tg + 'px'); };
+  set();
+  for (let i = 0; i < 40 && word.scrollWidth > W * .9 && fs > 16; i++) { fs -= 2; set(); }
+  for (let i = 0; i < 20 && tag.scrollWidth > W * .94 && tg > 7; i++) { tg -= .5; set(); }
+
+  const textH = brand.offsetHeight, gap = Math.max(10, H * .02);
+  const D = Math.max(160, Math.min(D0, H * .96 - textH - gap));
+  const top0 = (H - (D + gap + textH)) / 2;
+  const cy = top0 + D / 2;
+  document.documentElement.style.setProperty('--textTop', (top0 + D + gap) + 'px');
+
+  const wpp = 2 * CAM_Z * Math.tan(deg(FOV / 2)) / H;
+  root.scale.setScalar(D * wpp / 2 * .97);
+  holder.position.set(0, (H / 2 - cy) * wpp, 0);
+  finalPass.uniforms.uCenter.value.set(.5, 1 - cy / H);
+}
+addEventListener('resize', () => { layout(); if (REDUCED) renderOnce(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { layout(); if (REDUCED) renderOnce(); });
+layout();
+
+/* ================= ポインタ視差 ================= */
+let tgtX = 0, tgtY = 0, tx = 0, ty = 0;
+addEventListener('pointermove', e => { tgtX = (e.clientX / W - .5) * 2; tgtY = (e.clientY / H - .5) * 2; });
+addEventListener('pointerleave', () => { tgtX = tgtY = 0; });
+
+/* クリックでイントロを再生 */
+let time = REDUCED ? 8 : 0;
+canvas.addEventListener('pointerdown', () => {
+  if (REDUCED) return startPlay();
+  time = 0; ripples.forEach(r => { r.age = -1; r.m.visible = false; }); arms.forEach(a => a.cyc = -1);
+  brand.classList.remove('play'); void brand.offsetWidth; brand.classList.add('play');
+});
+
+/* ================= 更新 ================= */
+const tmpV = new THREE.Vector3();
+const qA = new THREE.Quaternion(), qB = new THREE.Quaternion(), qS = new THREE.Quaternion(), qS2 = new THREE.Quaternion();
+const AX_Y = new THREE.Vector3(0, 1, 0), AX_X = new THREE.Vector3(1, 0, 0);
+const PERIOD = 3.6, TRAVEL = 1.15, PULSE_T0 = 3.4;
+/* ノード網の磁力追従：静止時の頂点位置からのズレ量を、近いノードほど強く受け取る */
+const NET_SIG = .5, NET_GAIN = .7;
+const vrest = dirs.map(d => d.clone().multiplyScalar(RT));
+const vcur = dirs.map(() => new THREE.Vector3());
+const netRest = netPts.map(p => p.clone());
+const netCur = netPts.map(p => p.clone());
+const netW = netPts.map(p => vrest.map(v => Math.exp(-p.distanceToSquared(v) / (NET_SIG * NET_SIG))));
+const tgtV = new THREE.Vector3(), tiltAxis = new THREE.Vector3();
+const ROT_T0 = 4.2, HOLD = 6, SPIN = 11;
+
+function update(dt) {
+  const t = time;
+
+  // イントロのフェード
+  for (const f of fades) f.mat.opacity = f.base * easeOut(seg(t, f.start, f.dur));
+
+  // 円環の回転
+  if (!REDUCED) {
+    ringB.rotation.z += dt * .06; ringC.rotation.z -= dt * .045;
+    ringD.rotation.z -= dt * .05; ringE.rotation.z += dt * .07; ticks.rotation.z -= dt * .015;
+  }
+
+  // ポインタ視差
+  const k = 1 - Math.exp(-dt * 3);
+  tx += (tgtX - tx) * k; ty += (tgtY - ty) * k;
+  root.rotation.y = tx * .16; root.rotation.x = ty * .12;
+
+  // 星座のまたたき
+  const nf = easeOut(seg(t, .9, 1.6));
+
+  // 正四面体の姿勢：静止(ロゴ) → 回転 → ロゴへ収束
+  let s = 0;
+  if (!REDUCED && t > ROT_T0) { const c = (t - ROT_T0) % (HOLD + SPIN); s = c < HOLD ? 0 : (c - HOLD) / SPIN; }
+  qA.setFromAxisAngle(AX_Y, TAU * easeIO(s));
+  const wob = Math.pow(Math.sin(Math.PI * s), 2) * .55;
+  qB.setFromAxisAngle(AX_X, wob);
+  tetra.quaternion.copy(qB).multiply(qA);
+  if (!REDUCED) {
+    qS.setFromAxisAngle(AX_X, .035 * Math.sin(t * .5)); qS2.setFromAxisAngle(AX_Y, .05 * Math.sin(t * .37));
+    tetra.quaternion.multiply(qS).multiply(qS2);
+  }
+
+  // リング：歳差運動で傾く（env=0 の静止時は完全に平面）
+  const env = REDUCED ? 0 : Math.pow(Math.sin(Math.PI * s), 2);
+  const ph = TAU * easeIO(s);
+  for (const r of tilts) {
+    const psi = r.ph + ph * r.p;
+    tiltAxis.set(Math.cos(psi), Math.sin(psi), 0);
+    r.pivot.quaternion.setFromAxisAngle(tiltAxis, r.A * env);
+    r.pivot.position.z = r.z * env;
+  }
+
+  // ノード網：頂点の移動量に近いノードほど遅れて引き寄せられる
+  for (let k = 0; k < dirs.length; k++) vcur[k].copy(dirs[k]).applyQuaternion(tetra.quaternion).multiplyScalar(RT).sub(vrest[k]);
+  const npos = netGeo.attributes.position;
+  netDots.forEach((d, i) => {
+    tgtV.set(0, 0, 0);
+    for (let k = 0; k < dirs.length; k++) tgtV.addScaledVector(vcur[k], netW[i][k] * NET_GAIN);
+    d.disp.lerp(tgtV, 1 - Math.exp(-dt * d.k));
+    netCur[i].copy(netRest[i]).add(d.disp);
+    d.spr.position.copy(netCur[i]);
+    const mag = d.disp.length(), f = clamp(.5 + netCur[i].z / .8);
+    const sz = d.size * (.75 + .6 * f) * (1 + mag * 1.6);
+    d.spr.scale.set(sz, sz, 1);
+    d.mat.opacity = Math.min(1, nf * d.base * (.7 + .3 * Math.sin(t * 1.3 + d.phase)) * (.55 + .45 * f) * (1 + mag * 1.2));
+  });
+  NET_EDGES.forEach(([a, b], e) => {
+    npos.setXYZ(e * 2, netCur[a].x, netCur[a].y, netCur[a].z);
+    npos.setXYZ(e * 2 + 1, netCur[b].x, netCur[b].y, netCur[b].z);
+  });
+  npos.needsUpdate = true;
+
+  // パルス：各腕
+  let hubF = 0;
+  for (const a of arms) {
+    tmpV.copy(a.dir).applyQuaternion(tetra.quaternion);
+    const f = .5 + .5 * tmpV.z;                              // 奥行き 0(奥)〜1(手前)
+    const ext = easeOut4(seg(t, 1.3 + a.order * .18, 1.4));  // 伸長
+    const len = RT * ext;
+    const th = .65 + .75 * f;
+
+    a.core.scale.set(th, Math.max(len, 1e-4), th); a.halo.scale.set(th, Math.max(len, 1e-4), th);
+    const afade = clamp(ext * 3);
+    const nodePop = easeOut(seg(ext, .82, .18));
+
+    // パルス状態
+    let flash = 0, travelling = false, u = 0, tau = 0;
+    if (!REDUCED && t > PULSE_T0) {
+      const kk = (t - PULSE_T0 - a.off) / PERIOD;
+      if (kk >= 0) {
+        const cyc = Math.floor(kk); tau = (kk - cyc) * PERIOD;
+        if (a.cyc !== cyc) { a.cyc = cyc; if (a.id === 1) spawnRipple(); }
+        if (tau < TRAVEL) { travelling = true; u = tau / TRAVEL; } else { flash = Math.exp(-(tau - TRAVEL) * 3.4); }
+        hubF += Math.exp(-tau * 5);
+      }
+    }
+
+    a.core.material.opacity = afade * (.5 + .5 * f) * (1 + flash * .3);
+    a.halo.material.opacity = afade * (.14 + .3 * f + flash * .35);
+    a.core.material.color.setRGB(.87 + flash * .13, .91 + flash * .09, 1);
+
+    a.ring.position.copy(a.dir).multiplyScalar(len);
+    a.glow.position.copy(a.ring.position); a.spark.position.copy(a.ring.position);
+    const rs = .095 * (.85 + .3 * f) * (1 + .3 * flash) * nodePop;
+    a.ring.scale.set(rs, rs, 1);
+    a.ring.material.opacity = nodePop * (.5 + .5 * f);
+    a.ring.material.color.copy(C.ice).lerp(C.white, clamp(flash * 1.2));
+    const gs = .2 * (.8 + .4 * f) * (1 + flash * 1.4) * nodePop;
+    a.glow.scale.set(gs, gs, 1);
+    a.glow.material.opacity = nodePop * (.3 + .5 * f) * (.4 + flash * .9);
+    const ss = .03 * (.8 + .5 * f) * (1 + flash * 1.5) * nodePop;
+    a.spark.scale.set(ss, ss, 1); a.spark.material.opacity = nodePop * (.6 + .4 * f);
+
+    // ヘッド＆トレイル
+    const gate = travelling ? 1 : 0;
+    const e = easeIO2(u);
+    a.head.position.copy(a.dir).multiplyScalar(RT * e);
+    const hs = .085 * (.7 + .6 * f);
+    a.head.scale.set(hs, hs, 1);
+    a.head.material.opacity = gate * clamp(u * 8) * clamp((1 - u) * 14);
+    for (let j = 0; j < a.trail.length; j++) {
+      const tr = a.trail[j], uj = Math.max(0, u - (j + 1) * .034), q = 1 - (j + 1) / (a.trail.length + 1);
+      tr.position.copy(a.dir).multiplyScalar(RT * easeIO2(uj));
+      const sz = hs * (.35 + .55 * q); tr.scale.set(sz, sz, 1);
+      tr.material.opacity = gate * q * q * .8 * clamp(u * 8) * clamp((1 - u) * 14);
+    }
+  }
+
+  // ハブ（重心）
+  const hubIn = easeOut(seg(t, .9, 1.4));
+  const breathe = REDUCED ? .7 : .7 + .3 * Math.sin(t * 1.7);
+  const gS = .55 * (1 + hubF * .35);
+  hubGlow.scale.set(gS, gS, 1); hubGlow.material.opacity = hubIn * (.35 + .25 * breathe + hubF * .3);
+  const hS = .2 * (1 + hubF * .3);
+  hubHalo.scale.set(hS, hS, 1); hubHalo.material.opacity = hubIn * (.5 + hubF * .5);
+  hubRing.material.opacity = hubIn * .95;
+  const rr = .17 * (1 + hubF * .06); hubRing.scale.set(rr, rr, 1);
+  hubCore.material.opacity = hubIn; const cs = .06 * (1 + hubF * .5); hubCore.scale.set(cs, cs, 1);
+
+  // 波紋
+  for (const r of ripples) {
+    if (r.age < 0) continue;
+    r.age += dt; const p = r.age / 2.8;
+    if (p >= 1) { r.age = -1; r.m.visible = false; continue; }
+    r.m.scale.setScalar(.1 + easeOut(p) * .9);
+    r.mat.opacity = .55 * Math.pow(1 - p, 1.6);
+  }
+
+  bloom.strength = 1.0 + .12 * Math.sin(t * 1.1) + hubF * .1;
+  finalPass.uniforms.time.value = t % 10;
+}
+
+/* ================= ループ ================= */
+let last = performance.now();
+function renderOnce() { update(.016); composer.render(); }
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  time += dt; update(dt); composer.render();
+  requestAnimationFrame(frame);
+}
+/* 動きを減らす設定の時は静止画にし、ボタン（または画面のクリック）で再生できるようにする */
+const playBtn = document.getElementById('play');
+function startPlay() {
+  REDUCED = false; playBtn.hidden = true; time = 0; last = performance.now();
+  ripples.forEach(r => { r.age = -1; r.m.visible = false; }); arms.forEach(a => a.cyc = -1);
+  document.documentElement.classList.add('playing');
+  brand.classList.remove('play'); void brand.offsetWidth; brand.classList.add('play');
+  requestAnimationFrame(frame);
+}
+playBtn.addEventListener('click', startPlay);
+if (REDUCED) { playBtn.hidden = false; renderOnce(); requestAnimationFrame(() => renderOnce()); }
+else requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

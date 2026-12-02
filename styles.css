@@ -8,7 +8,8 @@
 }
 
 html {
-  background: linear-gradient(to bottom, #005f80, #001d2e);
+  /* 色は scripts.js が時刻に合わせて --bg-top・--bg-bottom に入れる（無い時はこの既定の色） */
+  background: linear-gradient(to bottom, var(--bg-top, #005f80), var(--bg-bottom, #001d2e));
   /* 英字は DM Mono、日本語は読みやすいゴシックへ落とす（DM Mono に日本語の字形が無いため） */
   font-family: "DM Mono", "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", monospace;
   min-height: 100%;
@@ -36,12 +37,17 @@ body > main { flex: 0 0 auto; max-width: 100%; }
 #footer { margin-top: auto; }
 #header, #footer { flex: 0 0 auto; width: 100%; }
 
+/* 本文の幅：広い画面では横いっぱい近くまで使う（左右に少しだけ余白） */
+:root { --nx-w: min(1760px, calc(100vw - clamp(16px, 4vw, 80px))); }
+/* 文章だけは長くなりすぎると読みにくいので行の長さを抑える */
+main > p, main > ul, main > ol, .nx-prose { max-width: 78em; }
+
 /* 本文は背景のグラデーションの上に半透明の板を敷いて読む */
 main {
   box-sizing: border-box;
   margin: 3vh auto 5vh;
   font-size: clamp(15px, 0.9rem + 0.3vw, 18px);
-  width: min(1100px, 94vw);
+  width: var(--nx-w);
   padding: clamp(14px, 3vw, 32px);
   background: rgba(0, 14, 24, 0.62);
   border: 1px solid rgba(143, 211, 255, 0.22);
@@ -189,7 +195,7 @@ body.col-resizing { cursor: col-resize; user-select: none; }
   position: relative;
   z-index: 1;
   box-sizing: border-box;
-  width: min(1100px, 94vw);
+  width: var(--nx-w);
   margin: 0 auto;
   padding: 0 clamp(14px, 3vw, 32px) 18px;
 }

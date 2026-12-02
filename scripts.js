@@ -229,3 +229,23 @@ fetch(customImage, { method: "HEAD" })
   // 見出し帯を作る処理の後に走らせる
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(run, 0); }); else setTimeout(run, 0);
 })();
+
+// 背景の色を時刻に合わせて変える（深夜は濃紺、朝は明るい青、夕方は紫がかった色）。10分ごとに塗り直す
+(function () {
+  var KEYS = [
+    [0, "#06203a", "#000a14"], [5, "#24365f", "#0a1430"], [7, "#3a7aa3", "#0e3450"],
+    [12, "#0a82ad", "#00314c"], [16, "#005f80", "#001d2e"], [18, "#5e4a78", "#191530"],
+    [20, "#0d2d55", "#030e1e"], [24, "#06203a", "#000a14"],
+  ];
+  function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+  function mix(a, b, u) { a = rgb(a); b = rgb(b); return "rgb(" + a.map(function (v, i) { return Math.round(v + (b[i] - v) * u); }).join(",") + ")"; }
+  function paint() {
+    var d = new Date(), h = d.getHours() + d.getMinutes() / 60, i = 0;
+    while (KEYS[i + 1][0] <= h) i++;
+    var a = KEYS[i], b = KEYS[i + 1], u = (h - a[0]) / (b[0] - a[0]), s = document.documentElement.style;
+    s.setProperty("--bg-top", mix(a[1], b[1], u));
+    s.setProperty("--bg-bottom", mix(a[2], b[2], u));
+  }
+  paint();
+  setInterval(paint, 10 * 60 * 1000);
+})();

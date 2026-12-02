@@ -20,15 +20,18 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#f2f5ff}
 .home{position:fixed;left:14px;top:12px;z-index:2;font:13px "Lexend Deca","Yu Gothic UI",sans-serif;color:#a9d8ff;text-decoration:none;opacity:.55;padding:4px 8px;border-radius:6px}
 .home:hover,.home:focus-visible{opacity:1;background:rgba(92,184,255,.12)}
 .hint{position:fixed;right:14px;top:12px;font:12px "Yu Gothic UI",sans-serif;color:#6f7ca8;opacity:.6;pointer-events:none}
+#play{position:fixed;left:50%;bottom:5vh;transform:translateX(-50%);z-index:2;padding:8px 18px;border-radius:999px;border:1px solid rgba(169,216,255,.4);background:rgba(10,14,40,.7);color:#a9d8ff;font:13px "Lexend Deca","Yu Gothic UI",sans-serif;cursor:pointer}
+#play:hover,#play:focus-visible{background:rgba(92,184,255,.2)}
 #nogl{position:fixed;inset:0;display:none;place-items:center;text-align:center;font:15px "Yu Gothic UI",sans-serif;color:#a9d8ff;padding:20px}
 @media (prefers-reduced-motion:reduce){.word,.tag{transition:none}}
 </style>
 </head>
 <body>
-<a class="home" href="/nexus.html">← ホームへ戻る</a>
+<a class="home" href="/nexus.html">← ホームへ戻る</a><a class="home" style="left:130px" href="NEXUS ロゴアニメーション v1【Web】.html">v1 を見る</a>
 <span class="hint">クリックでもう一度</span>
 <div id="stage" role="img" aria-label="NEXUS のロゴ。同心円の中で、三本の針が正四面体として回転する"></div>
 <div class="text" aria-hidden="true"><div class="word" id="word">NEXUS</div><div class="tag" id="tag">Connecting. Integrating. Empowering.</div></div>
+<button id="play" hidden>▶ アニメーションを再生</button>
 <div id="nogl">この環境では WebGL が使えないため、ロゴのアニメーションを表示できません。</div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -58,7 +61,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#f2f5ff}
   const HOLD = 6, SPIN = 11, SPIN_START = 4.2;     // 回転サイクル
   const LOGO_SCALE = 1.62, LOGO_Y = 0.42;
 
-  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   renderer.setPixelRatio(Math.min(2, devicePixelRatio));
   renderer.setClearColor(0x000000, 1);
   stage.appendChild(renderer.domElement);
@@ -80,6 +83,19 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#f2f5ff}
     g.fillStyle = r; g.fillRect(0, 0, 128, 128);
     return new THREE.CanvasTexture(c);
   })();
+  // くっきりした点（芯が硬い）と、暗い円を白で縁取った輪（アンカーの先端）
+  function canvasTex(size, draw) { const c = document.createElement("canvas"); c.width = c.height = size; draw(c.getContext("2d"), size);
+    const tx = new THREE.CanvasTexture(c); tx.anisotropy = 4; return tx; }
+  const hardTex = canvasTex(128, (g, s) => { const r = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+    r.addColorStop(0, "#fff"); r.addColorStop(.4, "#fff"); r.addColorStop(.55, "rgba(255,255,255,.5)"); r.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = r; g.fillRect(0, 0, s, s); });
+  const ringTex = canvasTex(256, (g, s) => { g.beginPath(); g.arc(s / 2, s / 2, s * .34, 0, Math.PI * 2); g.fillStyle = "rgba(0,0,10,.92)"; g.fill();
+    g.lineWidth = s * .05; g.strokeStyle = "#fff"; g.stroke(); });
+  function crisp(map, color, size, additive, order) {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map, color, transparent: true, depthWrite: false, depthTest: false,
+      blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending }));
+    s.scale.setScalar(size); s.userData.base = size; s.renderOrder = order; return s;
+  }
   function dot(color, size) {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
     s.scale.setScalar(size); s.userData.base = size; return s;
@@ -158,13 +174,19 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#f2f5ff}
   const tetra = new THREE.Group(); logo.add(tetra);
   const UP = new THREE.Vector3(0, 1, 0);
   const needles = REST.map((v, i) => {
-    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 8, 1, true),
-      new THREE.MeshBasicMaterial({ color: i ? C.white : C.ice, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
-    const tip = dot(C.white, i ? 0.08 : 0.2), pulse = dot(C.white, 0.06);
+    // 芯は細く先細り、外側に淡い光の筒を重ねる（太い1本だとぼやけて見える）
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.45, 1, 1, 10, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0xdfe8ff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false }));
+    const halo = new THREE.Mesh(new THREE.CylinderGeometry(.4, 1, 1, 12, 1, true),
+      new THREE.MeshBasicMaterial({ color: C.blue, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false }));
+    shaft.renderOrder = 4; halo.renderOrder = 3; logo.add(halo);
+    const ring = crisp(ringTex, C.ice, 0.1, false, 6), spark = crisp(hardTex, C.white, 0.03, true, 7);
+    logo.add(ring, spark);
+    const tip = dot(C.cyan, 0.2), pulse = dot(C.white, 0.06);
     const head = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.085, 3), new THREE.MeshBasicMaterial({ color: C.ice, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
     const trail = []; for (let j = 0; j < 7; j++) { const d = dot(j < 2 ? C.cyan : C.blue, 0.05 - j * 0.005); logo.add(d); trail.push(d); }
     logo.add(shaft, tip, pulse, head);
-    return { rest: v, shaft, tip, pulse, head, trail, cur: new THREE.Vector3(), flash: 0, lastFire: -1 };
+    return { rest: v, shaft, halo, ring, spark, tip, pulse, head, trail, cur: new THREE.Vector3(), flash: 0, lastFire: -1 };
   });
   const core = dot(C.white, 0.3); logo.add(core);
   const coreHalo = dot(C.indigo, 0.9); coreHalo.material.opacity = .5; logo.add(coreHalo);
@@ -239,8 +261,10 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#f2f5ff}
   function restart() {
     t0 = performance.now(); decoded = false; word.classList.remove("on"); tag.classList.remove("on");
     needles.forEach(n => { n.lastFire = -1; n.flash = 0; }); netNodes.forEach(n => n.userData.off.set(0, 0, 0)); ripples.forEach(r => r.t = 99);
-    if (calm) frame(performance.now());
+    if (calm) { calm = false; play.hidden = true; last = performance.now(); requestAnimationFrame(frame); }
   }
+  const play = document.getElementById("play");
+  play.addEventListener("click", restart);
   stage.addEventListener("click", restart);
 
   const euler = new THREE.Euler(), q = new THREE.Quaternion(), tmp = new THREE.Vector3(), mid = new THREE.Vector3();
@@ -282,11 +306,14 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#f2f5ff}
       n.shaft.position.copy(mid);
       n.shaft.quaternion.setFromUnitVectors(UP, end.clone().normalize());
       const w = 0.006 + depth * 0.008;
-      n.shaft.scale.set(w, len, w);
+      n.shaft.scale.set(w * .5, len, w * .5);
+      n.halo.position.copy(mid); n.halo.quaternion.copy(n.shaft.quaternion);
+      n.halo.scale.set(w * 2.2, len, w * 2.2);
+      n.halo.material.opacity = (0.12 + depth * 0.25) * (grow > 0 ? 1 : 0);
       n.shaft.material.opacity = (0.35 + depth * 0.65) * (grow > 0 ? 1 : 0);
       n.tip.position.copy(end);
       const dir = end.clone().normalize();
-      n.head.position.copy(end).addScaledVector(dir, 0.04);
+      n.head.position.copy(end).addScaledVector(dir, 0.085);
       n.head.quaternion.setFromUnitVectors(UP, dir);
       n.head.material.opacity = (0.3 + depth * 0.7) * grow * (i ? 1 : 1 - clamp01(depth * 1.2 - .1));
 
@@ -306,7 +333,14 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#f2f5ff}
       n.flash = Math.max(0, n.flash - dt * 2.4);
       const tipBase = n.tip.userData.base * (0.65 + depth * 0.5);
       n.tip.scale.setScalar(tipBase * (1 + n.flash * 1.6) * grow);
-      n.tip.material.opacity = (0.45 + depth * 0.55) * grow;
+      n.tip.material.opacity = (0.2 + depth * 0.4) * grow * (0.5 + n.flash);
+      const pop = clamp01((grow - .8) / .2);
+      n.ring.position.copy(end); n.spark.position.copy(end);
+      n.ring.scale.setScalar(0.095 * (0.85 + depth * 0.3) * (1 + n.flash * .3) * pop);
+      n.ring.material.opacity = pop * (0.5 + depth * 0.5);
+      n.ring.material.color.setHex(C.ice).lerp(new THREE.Color(C.white), Math.min(1, n.flash * 1.2));
+      n.spark.scale.setScalar(0.03 * (0.8 + depth * 0.5) * (1 + n.flash * 1.5) * pop);
+      n.spark.material.opacity = pop * (0.6 + depth * 0.4);
     });
 
     // 中心の光る球（手前を向いた頂点が静止時に重なる）
@@ -353,7 +387,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#f2f5ff}
     composer.render();
     if (!calm) requestAnimationFrame(frame);
   }
-  if (calm) { decoded = true; word.classList.add("on"); tag.classList.add("on"); frame(performance.now()); addEventListener("resize", () => frame(performance.now())); }
+  if (calm) { decoded = true; word.classList.add("on"); tag.classList.add("on"); frame(performance.now()); addEventListener("resize", () => calm && frame(performance.now())); play.hidden = false; }
   else requestAnimationFrame(frame);
 })();
 </script>
