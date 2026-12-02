@@ -405,7 +405,6 @@ def item_page(it):
     # 見出しは一覧と同じ作品名にする（README の題は装飾文字やプロジェクト名のことがあり、一覧と食い違う）
     h = [GENERATED, HEAD.format(title=esc(it['name']), desc=esc(it['summary'] or kind), ogimg=esc(og), hero=hero)]
     h.append('      <h1>%s %s</h1>\n' % (KIND_ICON.get(it['kind'], '📦'), esc(it['name'])))
-    h.append('      <p class="crumb"><a href="./">格納庫</a> › %s</p>\n' % esc(it['name']))
     h.append('      <section class="ars-head">')
     if it['icon']:
         h.append('<img class="ars-icon" src="%s" alt="">' % esc(it['icon']))

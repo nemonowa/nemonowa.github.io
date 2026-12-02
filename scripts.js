@@ -186,3 +186,46 @@ fetch(customImage, { method: "HEAD" })
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
 })();
+
+// パンくずリスト：見出しの上に「ホーム › 区画 › このページ」を出す（wiki は自前のものを持つので除く）
+(function () {
+  var SECTIONS = [
+    ["/source/page/arsenal/", "格納庫"],
+    ["/source/page/worlds/", "配布ワールド"],
+    ["/source/page/updates/", "更新情報"],
+    ["/source/page/players/", "艦員名簿"],
+    ["/source/page/feedback/", "要望・報告"],
+    ["/source/page/bug/", "バグトラッカー"],
+  ];
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text) e.textContent = text;
+    return e;
+  }
+  function run() {
+    var main = document.querySelector("body > main");
+    if (!main || main.classList.contains("wk") || main.classList.contains("portal") || document.querySelector(".nx-crumb")) return;
+    var path = decodeURIComponent(location.pathname).replace(/index\.html$/, "");
+    var trail = [["/nexus.html", "ホーム"]];
+    var sec = SECTIONS.filter(function (s) { return path.indexOf(s[0]) === 0; })[0];
+    var h1 = document.querySelector(".nx-hero h1") || main.querySelector("h1");
+    var here = h1 ? h1.textContent.replace(/^[^\w\u3040-\u30ff\u4e00-\u9fff]+/, "").trim() : document.title.split(" - ")[0];
+    if (sec) {
+      if (path === sec[0]) here = sec[1];
+      else trail.push(sec);
+    } else if (path.indexOf("/source/page/") === 0) {
+      trail.push(["/nexus.html#articles", "記事・ツール"]);
+    }
+    var nav = el("nav", { "class": "nx-crumb", "aria-label": "現在地" });
+    var ol = el("ol");
+    trail.forEach(function (t) { var li = el("li"); li.appendChild(el("a", { href: t[0] }, t[1])); ol.appendChild(li); });
+    var last = el("li", { "aria-current": "page" }, here);
+    ol.appendChild(last);
+    nav.appendChild(ol);
+    var inner = document.querySelector(".nx-hero-inner");
+    if (inner) inner.insertBefore(nav, inner.firstChild); else main.insertBefore(nav, main.firstChild);
+  }
+  // 見出し帯を作る処理の後に走らせる
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { setTimeout(run, 0); }); else setTimeout(run, 0);
+})();

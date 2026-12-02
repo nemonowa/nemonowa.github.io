@@ -8,7 +8,7 @@
     ["/source/page/updates/", "更新情報"],
     ["/source/page/tusbneo/", "TUSB NEO wiki"],
     ["/source/page/feedback/", "要望・報告"],
-    ["/nexus.html", "ページ一覧"],
+    ["/nexus.html#articles", "記事・ツール"],
   ];
   var CSS =
     ":host{all:initial;display:block;font-family:'DM Mono','Yu Gothic UI','Meiryo',sans-serif;line-height:1.4}" +
@@ -35,11 +35,11 @@
     if (!body || body.dataset.frame === "off" || document.querySelector("[data-neo-frame]") || document.getElementById("site-header")) return;
     var nav = LINKS.map(function (l) { return "<a href='" + l[0] + "'>" + l[1] + "</a>"; }).join("");
     var top = bar("top",
-      "<a class='logo' href='/nexus.html' aria-label='Project NEXUS のページ一覧へ'><img src='/source/asset/site/logo-nexus.png' alt='PROJECT-NEXUS'></a>" +
+      "<a class='logo' href='/nexus.html' aria-label='Project NEXUS のホームへ'><img src='/source/asset/site/logo-nexus.png' alt='PROJECT-NEXUS'></a>" +
       "<nav aria-label='サイト内の主なページ'>" + nav + "</nav>");
     var bottom = bar("bottom",
       "<span class='copy'>Copyright © 2010-2027 SoraFlete. All Rights Reserved.</span>" +
-      "<a href='/nexus.html'>← ページ一覧へ戻る</a>");
+      "<a href='/nexus.html'>← ホームへ戻る</a>");
 
     // body の外（html の直下）に置く。ページの body が flex・grid・余白を持っていても、その並びに混ざらない
     var html = document.documentElement;
