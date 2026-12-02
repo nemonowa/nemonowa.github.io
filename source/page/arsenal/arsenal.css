@@ -1,0 +1,74 @@
+/* 格納庫（source/tool/build_arsenal.py が作るページ）の見た目 */
+.ars .crumb { margin: 0 0 1em; font-size: 0.85em; color: #9fc4dc; }
+.ars .muted { color: #9fb6c6; }
+.ars .tag {
+  display: inline-block; padding: 0 0.6em; margin-right: 0.4em; border-radius: 999px;
+  border: 1px solid rgba(143, 211, 255, 0.45); color: #bfe4ff; font-size: 0.82em;
+}
+.ars .ars-meta { margin: 0.3em 0 0; font-size: 0.85em; color: #9fc4dc; }
+
+/* 一覧 */
+.ars-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 1em 0; }
+.ars-filter button {
+  padding: 3px 12px; border-radius: 999px; font: inherit; font-size: 0.85em; cursor: pointer;
+  background: none; color: #cfe6f7; border: 1px solid rgba(143, 211, 255, 0.35); text-shadow: none;
+}
+.ars-filter button:hover { background: rgba(143, 211, 255, 0.12); }
+.ars-filter button.on { background: rgba(30, 111, 168, 0.6); color: #fff; border-color: rgba(143, 211, 255, 0.6); }
+.ars-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.ars-card {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 10px; text-decoration: none;
+  background: rgba(4, 34, 52, 0.75); border: 1px solid rgba(143, 211, 255, 0.2);
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+main.ars a.ars-card, main.ars a.ars-card:visited { color: #e6f3ff; }
+.ars-card:hover { transform: translateY(-2px); border-color: rgba(143, 211, 255, 0.55); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35); }
+.ars-card[hidden] { display: none; }
+.ars-card .thumb { aspect-ratio: 16 / 9; background: #021a29; display: grid; place-items: center; overflow: hidden; }
+.ars-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.ars-card .thumb.pix img { width: auto; height: 70%; object-fit: contain; image-rendering: pixelated; }
+.ars-card .noimg { font-size: 2.4rem; }
+.ars-card .cbody { padding: 10px 14px 14px; }
+.ars-card h2 { margin: 0 0 0.3em; padding: 0; border: 0; font-size: 1.02em; line-height: 1.4; }
+.ars-card p { margin: 0; font-size: 0.85em; color: #b9d3e4; }
+
+/* 作品ページ */
+.ars-head { display: flex; gap: 16px; align-items: center; margin: 0 0 1em; }
+.ars-icon { width: 72px; height: 72px; image-rendering: pixelated; border-radius: 8px; background: #021a29; flex: 0 0 auto; }
+.ars-sum { margin: 0; font-size: 1.05em; }
+.ars-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1.4em; }
+.ars .btn {
+  display: inline-flex; align-items: center; gap: 0.4em; padding: 6px 14px; border-radius: 8px; text-decoration: none;
+  background: rgba(143, 211, 255, 0.08); border: 1px solid rgba(143, 211, 255, 0.4); font-size: 0.9em;
+}
+main.ars a.btn, main.ars a.btn:visited { color: #dff1ff; }
+.ars .btn:hover { background: rgba(143, 211, 255, 0.18); }
+main.ars a.btn.dl { background: rgba(30, 140, 90, 0.35); border-color: rgba(110, 231, 183, 0.6); }
+.ars .btn small { color: #a9cfbf; }
+.ars-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin: 0 0 1.4em; }
+.ars-gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; display: block; }
+
+/* README 本文 */
+.ars-body { overflow-wrap: anywhere; }
+.ars-body img { max-width: 100%; height: auto; border-radius: 6px; }
+.ars-body table { border-collapse: separate; border-spacing: 6px; }
+.ars-body td { vertical-align: top; }
+.ars-body .tbl { overflow-x: auto; }
+.ars-body .tbl table { border-collapse: collapse; border-spacing: 0; }
+.ars-body .tbl th, .ars-body .tbl td { border: 1px solid rgba(143, 211, 255, 0.22); padding: 4px 10px; }
+.ars-body blockquote, .ars-body .note {
+  margin: 0.6em 0; padding: 0.4em 0.9em; border-left: 3px solid rgba(143, 211, 255, 0.5);
+  background: rgba(143, 211, 255, 0.06); color: #c9dfee; font-size: 0.92em;
+}
+.ars-body pre.aa { font-size: 6px; line-height: 1.05; overflow-x: auto; color: #8fb4cc; background: none; }
+.ars-body .readme-txt { white-space: pre-wrap; }
+.ars-body .spoiler { background: #c9dfee; color: transparent; border-radius: 3px; padding: 0 0.3em; cursor: pointer; }
+.ars-body .spoiler:hover, .ars-body .spoiler:focus { color: #001a2b; }
+.ars-top { margin-top: 2.2em; }
+/* README の中の表（画像の横並び）は、狭い画面では横にスクロール */
+.ars-body > table { display: block; overflow-x: auto; max-width: 100%; }
+.ars-body > table img { min-width: 220px; }
+@media (max-width: 600px) {
+  .ars-head { align-items: flex-start; }
+  .ars-icon { width: 56px; height: 56px; }
+}

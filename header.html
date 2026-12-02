@@ -1,24 +1,67 @@
-<header
-  id="site-header"
-  onclick="location.href='https://nemonowa.github.io/nexus'"
->
-  <h1 class="site-title">✯ Welcome to the NEXUS ✯</h1>
+<header id="site-header">
+  <a class="sh-brand" href="/nexus.html" aria-label="Project NEXUS のページ一覧へ">
+    <img src="/source/asset/site/logo-nexus.png" alt="PROJECT-NEXUS" width="290" height="34" />
+  </a>
+  <input type="checkbox" id="sh-toggle" class="sh-toggle" aria-label="メニューを開く" />
+  <label for="sh-toggle" class="sh-burger" aria-hidden="true"><span></span><span></span><span></span></label>
+  <nav class="sh-nav" aria-label="サイト内の主なページ">
+    <a href="/source/page/arsenal/">格納庫</a>
+    <a href="/source/page/worlds/">配布ワールド</a>
+    <a href="/source/page/updates/">更新情報</a>
+    <a href="/source/page/tusbneo/">TUSB NEO wiki</a>
+    <a href="/source/page/players/">プレイヤー</a>
+    <a href="/source/page/feedback/">要望・報告</a>
+    <a href="/source/page/bug/">バグ</a>
+    <a href="/nexus.html">ページ一覧</a>
+  </nav>
 </header>
 
 <style>
   #site-header {
-    height: 15vh;
+    position: relative;
     display: flex;
-    justify-content: center;
     align-items: center;
-    background: rgba(0, 0, 0, 0.6); /* 背景だけ黒っぽく */
-    text-align: center;
-    cursor: pointer;
+    gap: 16px;
+    box-sizing: border-box;
+    min-height: 64px;
+    padding: 10px clamp(14px, 3vw, 32px);
+    background: linear-gradient(180deg, rgba(0, 10, 20, 0.9), rgba(0, 18, 32, 0.8));
+    border-bottom: 1px solid rgba(143, 211, 255, 0.25);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    font-family: "DM Mono", "Yu Gothic UI", "Meiryo", sans-serif;
+    line-height: 1.4;
+    z-index: 20;
   }
+  #site-header .sh-brand { display: flex; align-items: center; flex: 0 1 auto; min-width: 0; }
+  #site-header .sh-brand img {
+    display: block; width: clamp(170px, 24vw, 290px); height: auto;
+    image-rendering: pixelated; filter: drop-shadow(0 0 6px rgba(80, 120, 255, 0.45));
+  }
+  #site-header .sh-nav { display: flex; flex-wrap: wrap; gap: 2px 4px; margin-left: auto; justify-content: flex-end; }
+  #site-header .sh-nav a {
+    color: #d8ecff; text-decoration: none; font-size: 0.92rem;
+    padding: 6px 10px; border-radius: 6px; border: 1px solid transparent; white-space: nowrap;
+  }
+  #site-header .sh-nav a:hover { background: rgba(143, 211, 255, 0.12); border-color: rgba(143, 211, 255, 0.3); }
+  #site-header .sh-nav a[aria-current="page"] { color: #fff; background: rgba(30, 111, 168, 0.55); border-color: rgba(143, 211, 255, 0.45); }
+  #site-header .sh-nav a:focus-visible { outline: 2px solid #4fb3ff; outline-offset: 1px; }
+  #site-header .sh-toggle { position: absolute; opacity: 0; pointer-events: none; }
+  #site-header .sh-burger { display: none; }
 
-  .site-title {
-    font-size: clamp(2rem, 3vw, 2.5rem);
-    color: #f0f8ff;
-    text-shadow: none; /* 文字には影をつけない */
+  @media (max-width: 860px) {
+    #site-header { flex-wrap: wrap; }
+    #site-header .sh-burger {
+      display: flex; flex-direction: column; justify-content: center; gap: 5px;
+      width: 40px; height: 40px; margin-left: auto; cursor: pointer; border-radius: 6px;
+      border: 1px solid rgba(143, 211, 255, 0.35); box-sizing: border-box;
+    }
+    #site-header .sh-burger span { display: block; height: 2px; margin: 0 9px; background: #d8ecff; border-radius: 1px; transition: transform 0.2s, opacity 0.2s; }
+    #site-header .sh-nav { display: none; width: 100%; flex-direction: column; margin: 4px 0 2px; }
+    #site-header .sh-nav a { padding: 10px 12px; font-size: 1rem; }
+    #site-header .sh-toggle:checked ~ .sh-nav { display: flex; }
+    #site-header .sh-toggle:checked + .sh-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    #site-header .sh-toggle:checked + .sh-burger span:nth-child(2) { opacity: 0; }
+    #site-header .sh-toggle:checked + .sh-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    #site-header .sh-toggle:focus-visible + .sh-burger { outline: 2px solid #4fb3ff; }
   }
 </style>

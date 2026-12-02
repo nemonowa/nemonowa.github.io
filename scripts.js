@@ -16,11 +16,22 @@ function toggleMenu(menuId) {
 // サイトのルート（この scripts.js がある場所）。どの深さのページから読んでも、移した先でも同じ所を指す
 const SITE_ROOT = new URL(".", document.currentScript ? document.currentScript.src : location.href);
 
+// ヘッダーのナビゲーションで、今いるページ（とその配下）に印を付ける
+function markCurrentNav(root) {
+  var here = location.pathname.replace(/index\.html$/, "");
+  var best = null, bestLen = 0;
+  root.querySelectorAll(".sh-nav a").forEach(function (a) {
+    var p = new URL(a.getAttribute("href"), location.origin).pathname.replace(/index\.html$/, "");
+    if (here.indexOf(p) === 0 && p.length > bestLen) { best = a; bestLen = p.length; }
+  });
+  if (best) best.setAttribute("aria-current", "page");
+}
+
 // header.html を読み込む
 fetch(new URL("header.html", SITE_ROOT))
   .then((response) => response.text())
   .then((data) => {
-    document.getElementById("header").innerHTML = data;
+    { const el = document.getElementById("header"); if (el) { el.innerHTML = data; markCurrentNav(el); } }
   })
   .catch((error) => console.error("Error loading header:", error));
 
@@ -28,7 +39,7 @@ fetch(new URL("header.html", SITE_ROOT))
 fetch(new URL("footer.html", SITE_ROOT))
   .then((response) => response.text())
   .then((data) => {
-    document.getElementById("footer").innerHTML = data;
+    { const el = document.getElementById("footer"); if (el) el.innerHTML = data; }
   })
   .catch((error) => console.error("Error loading footer:", error));
 
@@ -36,7 +47,7 @@ fetch(new URL("footer.html", SITE_ROOT))
 fetch(new URL("ui.html", SITE_ROOT))
   .then((response) => response.text())
   .then((data) => {
-    document.getElementById("ui").innerHTML = data;
+    { const el = document.getElementById("ui"); if (el) el.innerHTML = data; }
   })
   .catch((error) => console.error("Error loading UI:", error));
 
@@ -74,3 +85,104 @@ fetch(customImage, { method: "HEAD" })
   .catch(() => {
     setOgImage(defaultImage);
   });
+
+// 表の列幅をユーザーが変えられるようにする：本文の表の見出しの右端をドラッグ。ダブルクリックで元に戻す。
+// 幅はページごと・表ごとに localStorage に残す。
+(function () {
+  function key(ti, ci) { return "colw:" + location.pathname + ":" + ti + ":" + ci; }
+  function setup() {
+    document.querySelectorAll("main table").forEach(function (table, ti) {
+      var head = table.tHead && table.tHead.rows[table.tHead.rows.length - 1];
+      if (!head || table.dataset.colResize === "off") return;
+      [].forEach.call(head.cells, function (th, ci) {
+        if (th.querySelector(".col-rs")) return;
+        th.classList.add("col-rs-host");
+        try { var saved = localStorage.getItem(key(ti, ci)); if (saved) { th.style.width = th.style.minWidth = saved + "px"; } } catch (e) {}
+        var h = document.createElement("span");
+        h.className = "col-rs"; h.title = "ドラッグで列幅を変更（ダブルクリックで戻す）";
+        h.setAttribute("aria-hidden", "true");
+        h.addEventListener("click", function (e) { e.stopPropagation(); e.preventDefault(); });
+        h.addEventListener("dblclick", function (e) {
+          e.stopPropagation(); th.style.width = th.style.minWidth = "";
+          try { localStorage.removeItem(key(ti, ci)); } catch (x) {}
+        });
+        h.addEventListener("pointerdown", function (e) {
+          e.preventDefault(); e.stopPropagation();
+          var x0 = e.clientX, w0 = th.getBoundingClientRect().width;
+          h.setPointerCapture(e.pointerId); h.classList.add("dragging"); document.body.classList.add("col-resizing");
+          function move(ev) { var w = Math.max(40, Math.round(w0 + ev.clientX - x0)); th.style.width = th.style.minWidth = w + "px"; }
+          function up() {
+            h.removeEventListener("pointermove", move); h.removeEventListener("pointerup", up); h.removeEventListener("pointercancel", up);
+            h.classList.remove("dragging"); document.body.classList.remove("col-resizing");
+            try { localStorage.setItem(key(ti, ci), parseInt(th.style.width, 10)); } catch (x) {}
+          }
+          h.addEventListener("pointermove", move); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
+        });
+        th.appendChild(h);
+      });
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", setup); else setup();
+  // 後から描かれる表（一覧を JS で作るページ）にも付ける
+  new MutationObserver(function () { clearTimeout(setup.t); setup.t = setTimeout(setup, 200); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+})();
+
+// 文章ページの「汎用記入枠」（white-space: pre-wrap の div）を読みやすくする：
+// ソースの字下げを取り除き、「## 」で始まる行を見出しに、URL と [文字](URL) をリンクにする。
+(function () {
+  function esc(t) { return t.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function inline(t) {
+    var out = "", re = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>()]+)/g, last = 0, m;
+    while ((m = re.exec(t))) {
+      out += esc(t.slice(last, m.index));
+      var url = m[2] || m[3], label = m[1] ? m[1].replace(/__/g, "") : url;
+      out += '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + "</a>";
+      last = re.lastIndex;
+    }
+    return out + esc(t.slice(last));
+  }
+  function run() {
+    document.querySelectorAll('main > div[style*="pre-wrap"]').forEach(function (d) {
+      if (d.dataset.nxProse || d.children.length) return;
+      var lines = d.textContent.replace(/^\s*\n|\n\s*$/g, "").split("\n");
+      var ind = Math.min.apply(null, lines.filter(function (l) { return l.trim(); }).map(function (l) { return l.match(/^\s*/)[0].length; }).concat([1e9]));
+      if (ind === 1e9) ind = 0;
+      var html = lines.map(function (l) {
+        l = l.slice(ind);
+        var h = l.match(/^##+\s+(.*)$/);
+        return h ? "<h2>" + inline(h[1]) + "</h2>" : inline(l);
+      }).join("\n").replace(/<\/h2>\n/g, "</h2>");
+      d.innerHTML = html;
+      d.removeAttribute("style");
+      d.className = (d.className + " nx-prose").trim();
+      d.dataset.nxProse = "1";
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();
+
+// ページの見出し帯：本文の最初の h1 を、neo のタイトル画像を敷いた帯へ移す（ページごとに画像を固定で選ぶ）
+(function () {
+  var HEROES = ["hero-sea", "hero-palace", "hero-falls", "hero-village"];
+  function run() {
+    var main = document.querySelector("body > main");
+    if (!main || main.classList.contains("wk") || document.querySelector(".nx-hero")) return;
+    var h1 = main.firstElementChild;
+    if (!h1 || h1.tagName !== "H1") return;
+    var path = location.pathname, sum = 0;
+    for (var i = 0; i < path.length; i++) sum = (sum * 31 + path.charCodeAt(i)) >>> 0;
+    var name = main.dataset.hero || HEROES[sum % HEROES.length];
+    var hero = document.createElement("div");
+    hero.className = "nx-hero";
+    hero.style.setProperty("--hero", "url(" + new URL("source/asset/site/" + name + ".webp", SITE_ROOT) + ")");
+    hero.style.setProperty("--hero-s", "url(" + new URL("source/asset/site/" + name + "-s.webp", SITE_ROOT) + ")");
+    var inner = document.createElement("div");
+    inner.className = "nx-hero-inner";
+    inner.appendChild(h1);
+    hero.appendChild(inner);
+    main.parentNode.insertBefore(hero, main);
+    main.classList.add("has-hero");
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run); else run();
+})();

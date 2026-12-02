@@ -94,6 +94,19 @@ main.wk{word-break:normal;overflow-wrap:break-word;width:min(1320px,96vw);font-s
   .wk .wk-top,.wk #side,.wk .flt,.wk .tabs,#header,#footer{display:none!important}
   .wk article{border:0;padding:0;background:#fff;color:#000}
 }
+.wk .abs{color:#f5c542;font-weight:bold;margin-left:1px}
+.wk .res{color:#7ee0a1}
+.wk small{color:var(--dim)}.wk small.arrow{color:var(--text);opacity:.85}
+.wk details.box summary{cursor:pointer;font-weight:bold}
+@media (prefers-color-scheme: light){html:not([data-wk-theme=dark]) .wk .abs{color:#a16207}html:not([data-wk-theme=dark]) .wk .res{color:#047857}}
+html[data-wk-theme=light] .wk .abs{color:#a16207}html[data-wk-theme=light] .wk .res{color:#047857}
+.wk table.mob td:nth-child(1){min-width:10em}.wk table.mob td:nth-child(3){min-width:6em;white-space:nowrap}
+.wk table.mob td:nth-child(4){min-width:8em}.wk table.mob td:nth-child(6){min-width:7em}.wk table.mob td:nth-child(7){min-width:14em}
+.wk table.mob td:nth-child(9){min-width:10em}
+/* サイト共通の main の板を、wiki では使わない（wiki は自前のパネルを持つ） */
+main.wk{background:none;border:0;box-shadow:none;border-radius:0;margin:0 auto;padding:2vh 0 4vh}
+.wk a:visited{color:var(--accent)}
+.wk h2{border-bottom:0}
 
 /* Minecraft の文字色。明るい背景では読めない色（黄・白・水色など）を暗く寄せる */
 .wk{--mc-black:#5a5a5a;--mc-dark_blue:#6b6bff;--mc-dark_green:#3fbf3f;--mc-dark_aqua:#2fc4c4;--mc-dark_red:#e04848;--mc-dark_purple:#c05cc0;--mc-gold:#ffaa00;--mc-gray:#aaaaaa;

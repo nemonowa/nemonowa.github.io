@@ -9,9 +9,12 @@
 
 html {
   background: linear-gradient(to bottom, #005f80, #001d2e);
-  font-family: "DM Mono", monospace; /* DM Mono フォントの適用 */
-  /*font-size: 3vw; 画面の幅の3%に設定 */
-  word-break: break-all;
+  /* 英字は DM Mono、日本語は読みやすいゴシックへ落とす（DM Mono に日本語の字形が無いため） */
+  font-family: "DM Mono", "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", monospace;
+  min-height: 100%;
+  /* 単語の途中で切らない。収まらない長い語だけ折り返す */
+  word-break: normal;
+  overflow-wrap: anywhere;
   color: #f0f8ff; /* 月白 */
 }
 
@@ -21,15 +24,29 @@ body {
   width: 100%;
   overflow: auto;
   overflow: -moz-scrollbars-vertical;
-  line-height: 1.2;
+  line-height: 1.7;
   color: inherit;
+  /* 中身が短いページでもフッターを画面の一番下へ置く */
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
+body > main { flex: 0 0 auto; max-width: 100%; }
+#footer { margin-top: auto; }
+#header, #footer { flex: 0 0 auto; width: 100%; }
 
+/* 本文は背景のグラデーションの上に半透明の板を敷いて読む */
 main {
-  margin: 0 auto;
-  font-size: 150%;
-  width: 85vw;
-  padding: 5vh 0;
+  box-sizing: border-box;
+  margin: 3vh auto 5vh;
+  font-size: clamp(15px, 0.9rem + 0.3vw, 18px);
+  width: min(1100px, 94vw);
+  padding: clamp(14px, 3vw, 32px);
+  background: rgba(0, 14, 24, 0.62);
+  border: 1px solid rgba(143, 211, 255, 0.22);
+  border-radius: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
 }
 
 /* 個別のスタイル */
@@ -104,4 +121,86 @@ body::before {
     linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 48px 48px; /* グリッド間隔 */
   mix-blend-mode: overlay; /* 下の背景に馴染ませる */
+}
+
+/* ===== 読みやすさの共通の決まり（本文 main の中だけ） ===== */
+main h1 { line-height: 1.35; margin: 0.2em 0 0.6em; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.3rem); text-shadow: 0 0 6px rgba(255, 255, 255, 0.35); }
+main h2 { line-height: 1.4; margin: 1.6em 0 0.5em; padding-bottom: 0.2em; border-bottom: 1px solid rgba(143, 211, 255, 0.3); }
+main h3 { line-height: 1.4; margin: 1.2em 0 0.4em; }
+main p, main ul, main ol { margin: 0.6em 0; }
+main ul, main ol { padding-left: 1.4em; }
+
+main a { color: #8fd3ff; text-underline-offset: 2px; }
+main a:visited { color: #c7b4ff; }
+main a:hover { color: #c9ecff; }
+main :focus-visible { outline: 2px solid #4fb3ff; outline-offset: 2px; border-radius: 2px; }
+
+main input, main select, main textarea {
+  font: inherit; font-size: 0.95em; color: #f0f8ff; background: #062a3c;
+  border: 1px solid rgba(143, 211, 255, 0.35); border-radius: 5px; padding: 0.35em 0.6em;
+}
+main input::placeholder, main textarea::placeholder { color: #8fa9b8; }
+main select option { background: #062a3c; color: #f0f8ff; }
+
+main table { border-collapse: collapse; }
+main table th, main table td { border-color: rgba(143, 211, 255, 0.22); }
+main table thead th { background: rgba(30, 111, 168, 0.35); }
+
+main code, main pre { font-family: "DM Mono", ui-monospace, Consolas, monospace; background: rgba(0, 0, 0, 0.35); border-radius: 4px; }
+main code { padding: 0.05em 0.35em; }
+main pre { padding: 0.8em 1em; overflow-x: auto; }
+main img { max-width: 100%; height: auto; }
+main details > summary { cursor: pointer; }
+
+/* 表の列幅をドラッグで変える取っ手（scripts.js が見出しに付ける） */
+th.col-rs-host { position: relative; }
+.col-rs { position: absolute; top: 0; right: -4px; width: 8px; height: 100%; cursor: col-resize; z-index: 2; touch-action: none; }
+.col-rs::after { content: ""; position: absolute; top: 20%; bottom: 20%; left: 3px; width: 2px; border-radius: 1px; background: rgba(143, 211, 255, 0.35); opacity: 0; transition: opacity 0.15s; }
+th.col-rs-host:hover .col-rs::after, .col-rs.dragging::after { opacity: 1; }
+body.col-resizing { cursor: col-resize; user-select: none; }
+
+@media (max-width: 600px) {
+  main { width: 100%; margin: 0 0 3vh; border-radius: 0; border-left: 0; border-right: 0; }
+  /* 狭い画面では、はみ出す表を横にスクロールさせる */
+  main:not(.wk) table { display: block; max-width: 100%; overflow-x: auto; }
+}
+
+/* 文章ページ（汎用記入枠）：scripts.js が字下げを取り除き、見出し・リンクを付ける */
+.nx-prose { white-space: pre-wrap; }
+.nx-prose h2 { white-space: normal; }
+.nx-prose a { word-break: break-all; }
+
+/* ===== 見出し帯（scripts.js が本文の最初の h1 をここへ移す） ===== */
+.nx-hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(150px, 26vh, 260px);
+  background: var(--hero) center 40% / cover no-repeat, #04263a;
+  border-bottom: 1px solid rgba(143, 211, 255, 0.25);
+}
+.nx-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 20, 36, 0.05) 0%, rgba(0, 20, 36, 0.35) 55%, rgba(0, 14, 24, 0.9) 100%);
+}
+.nx-hero-inner {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: min(1100px, 94vw);
+  margin: 0 auto;
+  padding: 0 clamp(14px, 3vw, 32px) 18px;
+}
+.nx-hero h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 1.2rem + 2vw, 2.8rem);
+  line-height: 1.25;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75), 0 0 2px rgba(0, 0, 0, 0.9);
+}
+main.has-hero { margin-top: -10px; position: relative; }
+@media (max-width: 600px) {
+  .nx-hero { background-image: var(--hero-s); min-height: 140px; }
+  main.has-hero { margin-top: 0; }
 }

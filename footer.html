@@ -3,76 +3,62 @@
   href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
 />
 
-<footer>
-  <div class="icon-grfft_logo">（ここにいい感じのロゴを挿入）</div>
+<footer id="site-footer">
+  <div class="sf-inner">
+    <a class="sf-brand" href="/nexus.html">
+      <img src="/source/asset/site/logo-nexus.png" alt="PROJECT-NEXUS" width="200" height="23" loading="lazy" />
+      <span>NEXUS異空旅団｜逓信観測局</span>
+    </a>
 
-  <div class="social-icons">
-    <a
-      href="https://twitter.com/yourusername"
-      target="_blank"
-      class="social-icon"
-    >
-      <i class="fab fa-twitter"></i>
-    </a>
-    <a
-      href="https://discord.com/invite/yourinvitecode"
-      target="_blank"
-      class="social-icon"
-    >
-      <i class="fab fa-discord"></i>
-    </a>
-    <a
-      href="https://www.youtube.com/channel/yourchannel"
-      target="_blank"
-      class="social-icon"
-    >
-      <i class="fab fa-youtube"></i>
-    </a>
+    <nav class="sf-links" aria-label="フッターのリンク">
+      <a href="/source/page/arsenal/">格納庫</a>
+      <a href="/source/page/worlds/">配布ワールド</a>
+      <a href="/source/page/updates/">更新情報</a>
+      <a href="/source/page/tusbneo/">TUSB NEO wiki</a>
+      <a href="/source/page/feedback/">要望・報告</a>
+      <a href="/source/page/bug/">バグ</a>
+      <a href="/nexus.html">ページ一覧</a>
+    </nav>
+
+    <div class="social-icons">
+      <a href="https://discord.gg/nqx8esTwzS" target="_blank" rel="noopener" class="social-icon" aria-label="Discord" title="Discord"><i class="fab fa-discord"></i></a>
+      <a href="https://github.com/nemonowa" target="_blank" rel="noopener" class="social-icon" aria-label="GitHub" title="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://suzuri.jp/argonautenemo" target="_blank" rel="noopener" class="social-icon" aria-label="SUZURI（グッズ）" title="SUZURI（グッズ）"><i class="fas fa-store"></i></a>
+    </div>
   </div>
 
-  <div class="copyrights">
-    Copyright © 2010-2027 SoraFlete. All Rights Reserved.
-  </div>
+  <div class="copyrights">Copyright © 2010-2027 SoraFlete. All Rights Reserved.</div>
 </footer>
 
 <style>
-  footer {
-    height: 15vh; /* 高さを固定 */
-    display: flex;
-    flex-direction: column; /* 縦に並べる */
-    justify-content: center;
-    align-items: center;
-    background: rgba(0, 0, 0, 0.6);
-    text-align: center;
-    color: #fff;
-    text-shadow: none; /* 文字には影をつけない */
-    overflow: hidden; /* はみ出し防止 */
+  #site-footer {
+    box-sizing: border-box;
+    padding: 22px clamp(14px, 3vw, 32px) 14px;
+    background: linear-gradient(180deg, rgba(0, 12, 22, 0.82), rgba(0, 6, 12, 0.94));
+    border-top: 1px solid rgba(143, 211, 255, 0.22);
+    color: #cfe6f7;
+    text-shadow: none;
+    line-height: 1.5;
+    font-family: "DM Mono", "Yu Gothic UI", "Meiryo", sans-serif;
   }
-
-  .icon-grfft_logo {
-    font-size: 1rem; /* ロゴ部分 */
-    margin-bottom: 0.3rem;
+  #site-footer .sf-inner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 14px 28px; max-width: 1100px; margin: 0 auto;
   }
-
-  .social-icons {
-    display: flex;
-    justify-content: center;
-    gap: 1rem; /* アイコン間の間隔 */
-    margin: 0.3rem 0;
+  #site-footer .sf-brand { display: flex; flex-direction: column; gap: 4px; color: #9fc4dc; text-decoration: none; font-size: 0.78rem; }
+  #site-footer .sf-brand img { width: 200px; height: auto; image-rendering: pixelated; }
+  #site-footer .sf-links { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.88rem; }
+  #site-footer .sf-links a { color: #d8ecff; text-decoration: none; }
+  #site-footer .sf-links a:hover { text-decoration: underline; }
+  #site-footer .social-icons { display: flex; gap: 14px; }
+  #site-footer .social-icon { color: #d8ecff; font-size: 1.35rem; transition: color 0.2s ease; }
+  #site-footer .social-icon:hover { color: #8fd3ff; }
+  #site-footer .copyrights {
+    max-width: 1100px; margin: 16px auto 0; padding-top: 10px;
+    border-top: 1px solid rgba(143, 211, 255, 0.12);
+    font-size: 0.72rem; color: #8aa9bd; text-align: center; overflow-wrap: normal;
   }
-
-  .social-icon {
-    color: #fff;
-    font-size: 1.5rem; /* アイコン小さめ */
-    transition: color 0.3s ease;
-  }
-
-  .social-icon:hover {
-    color: #1da1f2; /* hover時の色（例: Twitterブルー） */
-  }
-
-  footer .copyrights {
-    font-size: 0.7rem; /* コピーライト小さめ */
-    margin-top: 0.3rem;
+  @media (max-width: 600px) {
+    #site-footer .sf-inner { flex-direction: column; align-items: flex-start; }
   }
 </style>

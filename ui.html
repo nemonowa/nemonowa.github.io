@@ -4,22 +4,29 @@
   /* UI専用CSS */
   .button {
     position: fixed;
-    width: 15vh;
-    height: 15vh;
-    background-color: #000000;
-    opacity: 0.25;
+    width: clamp(52px, 9vh, 96px);
+    height: clamp(52px, 9vh, 96px);
+    background-color: #001a2b;
+    opacity: 0.45;
+    user-select: none;
+    transition: opacity 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
-    font-size: 2rem;
+    font-size: clamp(1rem, 2.6vh, 1.6rem);
     cursor: pointer;
     z-index: 10;
   }
 
   .button:hover {
-    opacity: 0.5;
+    opacity: 0.85;
   }
+  /* 三角の中で、絵文字を角に寄せる */
+  .top_left { align-items: flex-start; justify-content: flex-start; padding: 8px; box-sizing: border-box; }
+  .top_right { align-items: flex-start; justify-content: flex-end; padding: 8px; box-sizing: border-box; }
+  .bottom_left { align-items: flex-end; justify-content: flex-start; padding: 8px; box-sizing: border-box; }
+  .bottom_right { align-items: flex-end; justify-content: flex-end; padding: 8px; box-sizing: border-box; }
 
   .top_right {
     top: 0;
@@ -48,21 +55,30 @@
   .menu {
     display: none;
     position: fixed;
-    top: 20%;
-    left: 10%;
-    right: 10%;
-    background: rgba(0, 0, 0, 0.8);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(420px, 86vw);
+    box-sizing: border-box;
+    background: rgba(0, 16, 28, 0.94);
+    border: 1px solid rgba(143, 211, 255, 0.35);
+    line-height: 1.9;
     color: #fff;
     padding: 20px;
     border-radius: 10px;
     box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
-    z-index: 5;
-    font-size: 4vw;
+    z-index: 30;
+    font-size: 1rem;
   }
 
   .menu p {
     margin-bottom: 10px;
+    color: #8fd3ff;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
   }
+  .menu a { color: #e6f3ff; text-decoration: none; }
+  .menu a:hover { color: #8fd3ff; text-decoration: underline; }
 </style>
 
 <div class="button top_left" onclick="toggleMenu('menu1')">⚓</div>
