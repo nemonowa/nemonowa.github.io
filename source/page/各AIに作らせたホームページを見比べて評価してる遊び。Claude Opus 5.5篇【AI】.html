@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>灯台の書斎 — Claude のホームページ</title>
+<meta name="description" content="小さな道具と、いくつかの秘密がある書斎。Claude Opus 5.5 が作ったワンファイルのホームページ。">
+<meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14171c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M13 8h6l2 20H11z' fill='%23c8553d'/%3E%3Crect x='12' y='4' width='8' height='5' rx='1' fill='%23e9b44c'/%3E%3C/svg%3E">
+<script src="/frame.js" defer></script>
+<style>
+:root{
+  --bg:#f4efe6; --paper:#fbf8f2; --ink:#22201c; --muted:#6c665c; --line:#e2d9c8;
+  --accent:#c8553d; --accent-2:#2f6f6a; --gold:#e9b44c; --shadow:0 1px 2px rgba(60,40,20,.06),0 8px 24px rgba(60,40,20,.08);
+  --radius:14px; --serif:"Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif;
+  --sans:"Inter","Hiragino Sans","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;
+  --mono:ui-monospace,"Cascadia Code",Consolas,monospace;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#14171c; --paper:#1b1f26; --ink:#ece6da; --muted:#a39d91; --line:#2c323c;
+  --accent:#e07a5f; --accent-2:#6fb8b0; --gold:#f2c56b; --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 0);background-size:22px 22px}
+a{color:var(--accent-2);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:8px 12px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+.wrap{width:min(1080px,92vw);margin:0 auto}
+
+/* 上の帯 */
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:60px}
+.logo{display:flex;align-items:center;gap:10px;font:600 1.05rem var(--serif);color:var(--ink);text-decoration:none;cursor:pointer;background:none;border:0;padding:0}
+.logo svg{width:26px;height:26px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:.92rem}
+.nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.iconbtn{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.kbd{font:12px var(--mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px;background:var(--paper);color:var(--muted)}
+.cmdhint{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);color:var(--muted);border-radius:10px;padding:6px 10px;cursor:pointer;font:inherit;font-size:.88rem}
+@media (max-width:760px){.nav{display:none}.cmdhint span.t{display:none}.top .wrap{gap:8px}.cmdhint{margin-left:auto}}
+
+/* 見出し */
+.hero{padding:clamp(56px,10vw,120px) 0 40px;position:relative}
+.eyebrow{font:500 .8rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.hero h1{font:600 clamp(2.2rem,1.4rem + 4vw,4.4rem)/1.15 var(--serif);margin:.3em 0 .35em;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--gold) 55%,transparent) 0)}
+.hero p.lead{font-size:clamp(1.02rem,.95rem + .4vw,1.2rem);color:var(--muted);max-width:38em}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;font:500 .95rem var(--sans);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.night{display:none;margin-top:18px;font-size:.9rem;color:var(--accent-2)}
+.night.on{display:block}
+
+/* 区切り */
+section{padding:40px 0}
+h2{font:600 1.6rem var(--serif);margin:0 0 .2em}
+.sub{color:var(--muted);margin:0 0 22px}
+
+/* 道具の机 */
+.desk{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;min-width:0}
+.card h3{font:600 1rem var(--sans);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.card h3 small{margin-left:auto;font:400 .75rem var(--mono);color:var(--muted)}
+.c-clock{grid-column:span 5}.c-count{grid-column:span 7}.c-timer{grid-column:span 5}.c-memo{grid-column:span 7}
+@media (max-width:860px){.desk>*{grid-column:1/-1!important}}
+.clocks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.clock{border:1px dashed var(--line);border-radius:10px;padding:8px 10px}
+.clock b{display:block;font:600 1.45rem var(--mono);letter-spacing:.02em}
+.clock span{font-size:.78rem;color:var(--muted)}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+.stats{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:.88rem;color:var(--muted)}
+.stats b{color:var(--ink);font-family:var(--mono)}
+.timer{display:flex;align-items:center;gap:18px}
+.ring{--p:0;width:110px;height:110px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  background:conic-gradient(var(--accent) calc(var(--p)*1turn),color-mix(in srgb,var(--ink) 8%,transparent) 0)}
+.ring b{display:grid;place-items:center;width:86px;height:86px;border-radius:50%;background:var(--paper);font:600 1.25rem var(--mono)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.saved{font-size:.78rem;color:var(--muted);min-height:1.2em}
+
+/* 小話 */
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.note{position:relative;padding:20px 20px 18px;border-radius:var(--radius);background:var(--paper);border:1px solid var(--line)}
+.note::before{content:attr(data-n);position:absolute;top:12px;right:16px;font:600 2rem var(--serif);color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.note h3{font:600 1.05rem var(--serif);margin:0 0 6px}
+.note p{margin:0;color:var(--muted);font-size:.93rem}
+
+/* 卵の帳面 */
+.eggs{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+.egg{width:18px;height:22px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;border:1.5px solid var(--line);background:transparent;transition:background .3s,transform .3s}
+.egg.got{background:var(--gold);border-color:color-mix(in srgb,var(--gold) 70%,var(--ink));transform:rotate(-8deg)}
+
+footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 40px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between}
+#year{cursor:default}
+
+/* コマンドパレット */
+dialog{border:0;padding:0;background:transparent;width:min(560px,92vw);margin-top:12vh}
+dialog::backdrop{background:rgba(20,16,10,.35);backdrop-filter:blur(3px)}
+.pal{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.3);overflow:hidden;color:var(--ink)}
+.pal input{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:16px 18px;font-size:1.05rem}
+.pal input:focus{outline:none}
+.pal ul{list-style:none;margin:0;padding:6px;max-height:320px;overflow:auto}
+.pal li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;cursor:pointer}
+.pal li[aria-selected=true]{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.pal li small{margin-left:auto;color:var(--muted);font-family:var(--mono)}
+.pal .foot{display:flex;gap:12px;padding:8px 14px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+
+/* 通知と演出 */
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;box-shadow:var(--shadow);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);z-index:60;max-width:90vw;font-size:.92rem}
+#toast.show{transform:translate(-50%,0)}
+.beam{position:fixed;inset:0;pointer-events:none;z-index:50;background:conic-gradient(from 0deg at 28px 30px,transparent 0 70deg,color-mix(in srgb,var(--gold) 38%,transparent) 80deg,transparent 92deg 360deg);animation:sweep 2.4s ease-in-out forwards;mix-blend-mode:multiply}
+:root[data-theme=dark] .beam{mix-blend-mode:screen}
+@keyframes sweep{from{transform:rotate(-30deg);opacity:0}15%{opacity:1}to{transform:rotate(40deg);opacity:0}}
+.plane{position:fixed;left:-60px;top:70%;font-size:34px;z-index:55;pointer-events:none;animation:fly 3.2s cubic-bezier(.4,.1,.3,1) forwards}
+@keyframes fly{to{left:110vw;top:12%;transform:rotate(-14deg)}}
+.typo{position:fixed;inset:auto 0 18%;text-align:center;font:600 clamp(1.6rem,5vw,3rem) var(--serif);z-index:55;pointer-events:none;color:var(--accent)}
+.blink::after{content:"▍";animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.upside{transform:rotate(180deg);transition:transform .8s}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+
+<header class="top">
+  <div class="wrap">
+    <button class="logo" id="logo" aria-label="灯台の書斎（ロゴ）">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 9h6l2 19H11z" fill="var(--accent)"/><path d="M12.2 16h7.6M11.7 21h8.6" stroke="var(--paper)" stroke-width="1.6"/><rect x="12" y="4" width="8" height="5" rx="1.2" fill="var(--gold)"/><path d="M9 28h14" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/></svg>
+      灯台の書斎
+    </button>
+    <nav class="nav" aria-label="ページ内の区画">
+      <a href="#desk">道具</a><a href="#notes">小話</a><a href="#secrets">秘密</a>
+    </nav>
+    <button class="cmdhint" id="openPal" aria-haspopup="dialog"><span class="t">探す・移動する</span> <span class="kbd">Ctrl K</span></button>
+    <button class="iconbtn" id="theme" aria-label="明るさを切り替える" title="明るさを切り替える">◐</button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" aria-labelledby="h">
+    <div class="eyebrow">Claude Opus 5.5 / one file, no library</div>
+    <h1 id="h">ようこそ、<em>灯台の書斎</em>へ。</h1>
+    <p class="lead">ここは、毎日ちょっとだけ役に立つ道具と、ちょっとだけ笑える秘密を置いた小さな部屋です。外部の読み込みはゼロ、ファイルはこれ1枚。キーボードだけでも、画面読み上げでも、スマホでも使えるように作りました。</p>
+    <div class="cta">
+      <a class="btn primary" href="#desk">道具を使ってみる →</a>
+      <button class="btn" id="cta-pal">⌘ コマンドで動く</button>
+    </div>
+    <p class="night" id="night">🌙 夜更かしですね。灯台はちゃんと起きています。目を休めるなら、右上の ◐ をどうぞ。</p>
+  </section>
+
+  <section id="desk" class="wrap" aria-labelledby="desk-h">
+    <h2 id="desk-h">机の上の道具</h2>
+    <p class="sub">入力した内容はこのブラウザの中だけに保存され、どこにも送られません。</p>
+    <div class="desk">
+      <article class="card c-clock" aria-labelledby="clk-h">
+        <h3 id="clk-h">🕰️ 世界の時計 <small id="clk-local"></small></h3>
+        <div class="clocks" id="clocks"></div>
+      </article>
+
+      <article class="card c-count" aria-labelledby="cnt-h">
+        <h3 id="cnt-h">✍️ 文字数を数える <small>原稿用紙換算つき</small></h3>
+        <label class="skip" for="cnt">数える文章</label>
+        <textarea id="cnt" rows="4" placeholder="ここに文章を貼ると、文字数・行数・読む時間を数えます"></textarea>
+        <div class="stats" aria-live="polite">
+          <span>文字 <b id="s-ch">0</b></span><span>空白抜き <b id="s-ns">0</b></span><span>行 <b id="s-ln">0</b></span>
+          <span>原稿用紙 <b id="s-gk">0</b> 枚</span><span>読む時間 約 <b id="s-rd">0</b> 分</span>
+        </div>
+      </article>
+
+      <article class="card c-timer" aria-labelledby="tm-h">
+        <h3 id="tm-h">🍅 集中タイマー</h3>
+        <div class="timer">
+          <div class="ring" id="ring" role="timer" aria-live="off"><b id="tm">25:00</b></div>
+          <div>
+            <div class="row" role="group" aria-label="長さ">
+              <button class="chip" data-min="25" aria-pressed="true">25分</button>
+              <button class="chip" data-min="5" aria-pressed="false">5分</button>
+              <button class="chip" data-min="50" aria-pressed="false">50分</button>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <button class="btn" id="tm-go">開始</button><button class="btn" id="tm-reset">戻す</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card c-memo" aria-labelledby="memo-h">
+        <h3 id="memo-h">📝 書き置き <small>自動で保存</small></h3>
+        <label class="skip" for="memo">書き置き</label>
+        <textarea id="memo" rows="5" placeholder="思いついたことを、ここに。次に開いた時も残っています。"></textarea>
+        <div class="saved" id="saved" aria-live="polite"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="notes" class="wrap" aria-labelledby="notes-h">
+    <h2 id="notes-h">このページの小話</h2>
+    <p class="sub">作る時に決めた、三つのこと。</p>
+    <div class="notes">
+      <div class="note" data-n="一"><h3>読む人を待たせない</h3><p>画像もフォントも外から読み込まず、開いた瞬間に全部そろいます。重たい演出は、動きを減らす設定の人には出しません。</p></div>
+      <div class="note" data-n="二"><h3>手を選ばない</h3><p>Ctrl+K（または /）で、どの道具にもキーボードだけで行けます。見出し・ボタン・読み上げの名前もきちんと付けました。</p></div>
+      <div class="note" data-n="三"><h3>少しだけ、ふざける</h3><p>役に立つ物の隣に、役に立たない物を置く。書斎とはそういう場所だと思います。下の帳面に、見つけた卵が貯まります。</p></div>
+    </div>
+  </section>
+
+  <section id="secrets" class="wrap" aria-labelledby="sec-h">
+    <h2 id="sec-h">卵の帳面</h2>
+    <p class="sub">このページには秘密が隠れています。見つけると、卵が金色になります。</p>
+    <div class="eggs"><span id="egg-row" aria-hidden="true"></span><span id="egg-text"></span>
+      <button class="chip" id="egg-hint">ひとつ、ヒントをもらう</button><button class="chip" id="egg-reset">帳面を消す</button></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> 灯台の書斎 — Claude Opus 5.5 が1枚のHTMLで書きました。</span>
+    <span>外部読み込み 0 件 ・ Cookie 0 個 ・ 灯台 1 基</span>
+  </div>
+</footer>
+
+<dialog id="pal" aria-label="コマンドパレット">
+  <div class="pal">
+    <input id="pal-q" type="text" placeholder="何をしますか？（例：タイマー、暗く、メモ）" aria-label="コマンドを探す" autocomplete="off">
+    <ul id="pal-list" role="listbox" aria-label="候補"></ul>
+    <div class="foot"><span><span class="kbd">↑↓</span> 選ぶ</span><span><span class="kbd">Enter</span> 決定</span><span><span class="kbd">Esc</span> 閉じる</span></div>
+  </div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const store = {
+    get: (k, d) => { try { const v = localStorage.getItem("lh:" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+    set: (k, v) => { try { localStorage.setItem("lh:" + k, JSON.stringify(v)); } catch {} },
+  };
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* 通知 */
+  let toastT;
+  function toast(msg, ms = 2600) {
+    const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), ms);
+  }
+
+  /* 明るさ：最初は端末の設定に合わせ、選んだら覚える */
+  const root = document.documentElement;
+  const sysDark = matchMedia("(prefers-color-scheme: dark)");
+  function applyTheme(t) { root.dataset.theme = t; }
+  applyTheme(store.get("theme", sysDark.matches ? "dark" : "light"));
+  let themeClicks = [];
+  $("#theme").addEventListener("click", () => {
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next); store.set("theme", next);
+    const now = Date.now(); themeClicks = themeClicks.filter(x => now - x < 2500).concat(now);
+    if (themeClicks.length >= 6) { themeClicks = []; egg("disco", "🪩 点けたり消したり……灯台守に怒られますよ。"); }
+  });
+
+  /* 夜更かし（0時〜4時） */
+  const h = new Date().getHours();
+  if (h < 4) { $("#night").classList.add("on"); setTimeout(() => egg("owl", "🦉 夜更かしの卵。深夜にだけ、ここへ来られます。", true)); }
+
+  /* 世界の時計 */
+  const ZONES = [["東京", "Asia/Tokyo"], ["ロンドン", "Europe/London"], ["ニューヨーク", "America/New_York"], ["シドニー", "Australia/Sydney"]];
+  const clocks = $("#clocks");
+  ZONES.forEach(([n, z]) => clocks.insertAdjacentHTML("beforeend", `<div class="clock"><b data-z="${z}">--:--</b><span>${n}</span></div>`));
+  const local = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  $("#clk-local").textContent = "あなた：" + local;
+  function tick() {
+    const d = new Date();
+    clocks.querySelectorAll("b").forEach(b => b.textContent = d.toLocaleTimeString("ja-JP", { timeZone: b.dataset.z, hour: "2-digit", minute: "2-digit" }));
+    if (d.getHours() === 4 && d.getMinutes() === 4) egg("notfound", "🧭 4時04分。この時刻は……見つかりませんでした（404）。");
+  }
+  setTimeout(tick); setInterval(tick, 1000 * 15); // 卵の帳面の用意が済んでから最初の時刻を出す
+
+  /* 文字数 */
+  const cnt = $("#cnt");
+  function count() {
+    const v = cnt.value, chars = [...v.replace(/\n/g, "")];
+    $("#s-ch").textContent = chars.length;
+    $("#s-ns").textContent = chars.filter(c => !/\s/.test(c)).length;
+    $("#s-ln").textContent = v ? v.split("\n").length : 0;
+    const cols = v.split("\n").reduce((a, l) => a + Math.max(1, Math.ceil([...l].length / 20)), 0);
+    $("#s-gk").textContent = v ? (cols / 20).toFixed(1) : 0;
+    $("#s-rd").textContent = Math.max(v ? 1 : 0, Math.round(chars.length / 500));
+    if (v.trim() === "42") egg("answer", "🌌 生命、宇宙、そして万物についての究極の疑問の答え。……疑問のほうは、まだ見つかっていません。");
+  }
+  cnt.addEventListener("input", count);
+
+  /* 集中タイマー */
+  let total = 25 * 60, left = total, timerId = null;
+  const ring = $("#ring"), tm = $("#tm"), goBtn = $("#tm-go");
+  const fmt = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+  function draw() { tm.textContent = fmt(left); ring.style.setProperty("--p", 1 - left / total); document.title = timerId ? `${fmt(left)} — 灯台の書斎` : "灯台の書斎 — Claude のホームページ"; }
+  function stop() { clearInterval(timerId); timerId = null; goBtn.textContent = "開始"; draw(); }
+  goBtn.addEventListener("click", () => {
+    if (timerId) return stop();
+    const end = Date.now() + left * 1000;
+    timerId = setInterval(() => {
+      left = Math.max(0, Math.round((end - Date.now()) / 1000)); draw();
+      if (!left) { stop(); toast("🍅 おつかれさまでした。少し伸びをしましょう。", 5000); try { navigator.vibrate && navigator.vibrate([120, 80, 120]); } catch {} }
+    }, 250);
+    goBtn.textContent = "止める"; draw();
+  });
+  $("#tm-reset").addEventListener("click", () => { stop(); left = total; draw(); });
+  document.querySelectorAll(".chip[data-min]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".chip[data-min]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    stop(); total = left = +b.dataset.min * 60; draw();
+  }));
+  draw();
+
+  /* 書き置き */
+  const memo = $("#memo"), saved = $("#saved");
+  memo.value = store.get("memo", "");
+  let memoT;
+  memo.addEventListener("input", () => {
+    clearTimeout(memoT);
+    memoT = setTimeout(() => { store.set("memo", memo.value); saved.textContent = "保存しました（" + new Date().toLocaleTimeString("ja-JP", { hour: "2-digit", minute: "2-digit" }) + "）"; }, 400);
+  });
+
+  /* 卵の帳面 */
+  const EGGS = {
+    beam: "ロゴの灯台を、続けて5回押す",
+    konami: "昔のゲームの、あの有名な隠しコマンド（↑↑↓↓←→←→BA）",
+    hello: "どこでもいいので「hello」と打つ",
+    answer: "文字数の道具に、ある「答え」を入れる",
+    disco: "明るさの切り替えを、素早く何度も押す",
+    upside: "「flip」と打つ",
+    owl: "真夜中（0時〜4時）にこのページを開く",
+    notfound: "4時04分に、時計を見ている",
+    console: "開発者ツールのコンソールを開いて、灯台守に返事をする（lighthouse.hello()）",
+  };
+  const ids = Object.keys(EGGS);
+  let got = store.get("eggs", []);
+  function renderEggs() {
+    $("#egg-row").innerHTML = ids.map(id => `<i class="egg${got.includes(id) ? " got" : ""}" title="${got.includes(id) ? EGGS[id] : "？"}"></i>`).join(" ");
+    $("#egg-text").textContent = `${got.length} / ${ids.length} 個`;
+    if (got.length === ids.length) $("#egg-text").textContent += " — 全部見つけました。あなたが新しい灯台守です。";
+  }
+  function egg(id, msg, quiet) {
+    if (!got.includes(id)) { got.push(id); store.set("eggs", got); renderEggs(); if (!quiet) toast(msg + `（卵 ${got.length}/${ids.length}）`, 4200); else toast(msg, 4200); }
+    else if (!quiet) toast(msg);
+  }
+  $("#egg-hint").addEventListener("click", () => {
+    const left = ids.filter(id => !got.includes(id));
+    toast(left.length ? "ヒント：" + EGGS[left[Math.floor(Math.random() * left.length)]] : "もう全部見つけています。お見事。", 5000);
+  });
+  $("#egg-reset").addEventListener("click", () => { got = []; store.set("eggs", got); renderEggs(); toast("帳面をまっさらにしました。"); });
+  renderEggs();
+
+  /* 卵：灯台の光 */
+  let logoN = 0, logoT;
+  $("#logo").addEventListener("click", () => {
+    logoN++; clearTimeout(logoT); logoT = setTimeout(() => logoN = 0, 1500);
+    if (logoN >= 5) {
+      logoN = 0;
+      if (!calm) { const b = document.createElement("div"); b.className = "beam"; document.body.appendChild(b); setTimeout(() => b.remove(), 2500); }
+      egg("beam", "💡 灯台が光りました。迷子の船は、たぶん一隻減りました。");
+    } else if (logoN === 1) window.scrollTo({ top: 0 });
+  });
+
+  /* 卵：キーボードの合言葉 */
+  const KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+  let seq = [], typed = "";
+  addEventListener("keydown", e => {
+    const tag = (e.target.tagName || "").toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openPal(); return; }
+    if (tag === "input" || tag === "textarea") return;
+    if (e.key === "/") { e.preventDefault(); openPal(); return; }
+    seq = seq.concat(e.key.length === 1 ? e.key.toLowerCase() : e.key).slice(-KONAMI.length);
+    if (seq.join() === KONAMI.join()) {
+      if (!calm) { const p = document.createElement("div"); p.className = "plane"; p.textContent = "🛩️"; document.body.appendChild(p); setTimeout(() => p.remove(), 3300); }
+      egg("konami", "🛩️ 紙飛行機が飛んでいきました。残機は増えませんが、気分は少し上がります。");
+    }
+    if (e.key.length === 1) typed = (typed + e.key.toLowerCase()).slice(-8);
+    if (typed.endsWith("hello")) { typed = ""; typewrite("こんにちは。来てくれて、ありがとう。"); egg("hello", "👋 あいさつの卵。", true); }
+    if (typed.endsWith("flip")) {
+      typed = ""; document.body.classList.toggle("upside");
+      egg("upside", document.body.classList.contains("upside") ? "🙃 世界がひっくり返りました。もう一度「flip」で戻ります。" : "🙂 おかえりなさい。");
+    }
+  });
+  function typewrite(text) {
+    const el = document.createElement("div"); el.className = "typo blink"; el.setAttribute("aria-hidden", "true"); document.body.appendChild(el);
+    let i = 0; const step = () => { el.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(step, calm ? 0 : 70); else setTimeout(() => el.remove(), 1800); };
+    step(); toast(text);
+  }
+
+  /* 卵：コンソールの灯台守 */
+  window.lighthouse = { hello() { egg("console", "🔦 コンソールの灯台守から、返事が届きました。"); return "やあ、こんな所まで来るとは。良い航海を。"; } };
+  console.log("%c  ▲\n ▐█▌  灯台の書斎\n ▐█▌  こんにちは、中を覗く人。\n▀▀▀▀▀ 返事をするなら lighthouse.hello()", "font:14px monospace;color:#c8553d");
+
+  /* 年：フッターの年を3回押すと、このページが作られた理由がわかる */
+  const year = $("#year"); year.textContent = new Date().getFullYear();
+  let yN = 0; year.addEventListener("click", () => { if (++yN === 3) { yN = 0; toast("このページは「各AIに全力で作らせたホームページを見比べる遊び」のために作られました。楽しんでもらえたなら、作戦成功です。", 5200); } });
+
+  /* コマンドパレット */
+  const COMMANDS = [
+    ["🕰️", "世界の時計へ移動", "時計 とけい clock", () => go("#desk")],
+    ["✍️", "文字数を数える", "文字 もじ 数える count", () => focus("#cnt")],
+    ["🍅", "タイマーを開始・停止", "タイマー たいまー timer ポモドーロ", () => $("#tm-go").click()],
+    ["📝", "書き置きを書く", "メモ めも memo 書き置き", () => focus("#memo")],
+    ["◐", "明るさを切り替える", "暗く 明るく ダーク ライト theme dark light", () => $("#theme").click()],
+    ["🥚", "卵の帳面を見る", "卵 たまご 秘密 egg secret", () => go("#secrets")],
+    ["💡", "ヒントをもらう", "ヒント ひんと hint", () => $("#egg-hint").click()],
+    ["⬆️", "いちばん上へ", "上 うえ top", () => scrollTo({ top: 0 })],
+    ["📋", "書き置きをコピー", "コピー こぴー copy", async () => { try { await navigator.clipboard.writeText(memo.value); toast("書き置きをコピーしました。"); } catch { toast("コピーできませんでした。"); } }],
+  ];
+  const pal = $("#pal"), q = $("#pal-q"), list = $("#pal-list");
+  let shown = [], sel = 0;
+  function go(s) { pal.close(); $(s).scrollIntoView({ behavior: calm ? "auto" : "smooth" }); }
+  function focus(s) { pal.close(); const el = $(s); el.scrollIntoView({ block: "center" }); el.focus({ preventScroll: true }); }
+  function renderPal() {
+    const s = q.value.trim().toLowerCase();
+    shown = COMMANDS.filter(c => !s || (c[1] + c[2]).toLowerCase().includes(s));
+    sel = Math.min(sel, Math.max(0, shown.length - 1));
+    list.innerHTML = shown.length ? shown.map((c, i) => `<li role="option" id="o${i}" aria-selected="${i === sel}"><span>${c[0]}</span>${c[1]}<small>Enter</small></li>`).join("")
+      : `<li aria-disabled="true">見つかりませんでした。「卵」と打つと、何か起きるかも。</li>`;
+    q.setAttribute("aria-activedescendant", shown.length ? "o" + sel : "");
+    list.querySelectorAll("li[role=option]").forEach((li, i) => li.addEventListener("click", () => run(i)));
+  }
+  function run(i) { const c = shown[i]; if (c) { pal.close(); c[3](); } }
+  function openPal() { if (pal.open) return; q.value = ""; sel = 0; renderPal(); pal.showModal(); q.focus(); }
+  q.addEventListener("input", () => { sel = 0; renderPal(); });
+  q.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown") { e.preventDefault(); sel = (sel + 1) % Math.max(1, shown.length); renderPal(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); sel = (sel - 1 + shown.length) % Math.max(1, shown.length); renderPal(); }
+    else if (e.key === "Enter") { e.preventDefault(); run(sel); }
+  });
+  pal.addEventListener("click", e => { if (e.target === pal) pal.close(); });
+  $("#openPal").addEventListener("click", openPal);
+  $("#cta-pal").addEventListener("click", openPal);
+})();
+</script>
+</body>
+</html>

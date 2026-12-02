@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXUS ロゴアニメーション</title>
+<meta name="description" content="NEXUS のロゴを Three.js で描き、正四面体の3D回転を軸に動かすアニメーション。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300&family=Lexend+Zetta:wght@200&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#f2f5ff}
+#stage{position:fixed;inset:0;cursor:pointer}
+#stage canvas{display:block;width:100%;height:100%}
+.text{position:fixed;left:0;right:0;bottom:12vh;text-align:center;pointer-events:none}
+.word{font:200 clamp(2rem,7vw,4.6rem) "Lexend Zetta",sans-serif;letter-spacing:.32em;margin-right:-.32em;color:#f2f5ff;text-shadow:0 0 18px rgba(92,184,255,.55)}
+.tag{margin-top:.6em;font:300 clamp(.72rem,1.6vw,1rem) "Lexend Deca",sans-serif;letter-spacing:.28em;margin-right:-.28em;color:#a9d8ff}
+.word,.tag{opacity:0;filter:blur(14px);transform:scale(1.04);transition:opacity 1.4s ease,filter 1.6s ease,transform 1.6s ease}
+.on{opacity:1;filter:blur(0);transform:none}
+.home{position:fixed;left:14px;top:12px;z-index:2;font:13px "Lexend Deca","Yu Gothic UI",sans-serif;color:#a9d8ff;text-decoration:none;opacity:.55;padding:4px 8px;border-radius:6px}
+.home:hover,.home:focus-visible{opacity:1;background:rgba(92,184,255,.12)}
+.hint{position:fixed;right:14px;top:12px;font:12px "Yu Gothic UI",sans-serif;color:#6f7ca8;opacity:.6;pointer-events:none}
+#nogl{position:fixed;inset:0;display:none;place-items:center;text-align:center;font:15px "Yu Gothic UI",sans-serif;color:#a9d8ff;padding:20px}
+@media (prefers-reduced-motion:reduce){.word,.tag{transition:none}}
+</style>
+</head>
+<body>
+<a class="home" href="/nexus.html">← ホームへ戻る</a>
+<span class="hint">クリックでもう一度</span>
+<div id="stage" role="img" aria-label="NEXUS のロゴ。同心円の中で、三本の針が正四面体として回転する"></div>
+<div class="text" aria-hidden="true"><div class="word" id="word">NEXUS</div><div class="tag" id="tag">Connecting. Integrating. Empowering.</div></div>
+<div id="nogl">この環境では WebGL が使えないため、ロゴのアニメーションを表示できません。</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+(() => {
+  "use strict";
+  const stage = document.getElementById("stage");
+  const C = { white: 0xf2f5ff, ice: 0xa9d8ff, cyan: 0x5cb8ff, blue: 0x4a6cff, indigo: 0x6f5cff, violet: 0xb08cff };
+
+  let renderer;
+  try {
+    const t = document.createElement("canvas");
+    if (!window.THREE || !(t.getContext("webgl2") || t.getContext("webgl"))) throw 0;
+    renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+  } catch (e) { document.getElementById("nogl").style.display = "grid"; return; }
+
+  // 調整箇所
+  const RT = 0.74;                       // 正四面体の外接球半径
+  const NET_SIG = 0.5, NET_GAIN = 0.7;    // ノード網の引き寄せの範囲と強さ
+  const PERIOD = 3.6, TRAVEL = 1.15, STAGGER = 0.9; // データパルス
+  const HOLD = 6, SPIN = 11, SPIN_START = 4.2;     // 回転サイクル
+  const LOGO_SCALE = 1.62, LOGO_Y = 0.42;
+
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  renderer.setClearColor(0x000000, 1);
+  stage.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(20, 1, 0.1, 100);
+  camera.position.set(0, 0, 14);
+
+  const logo = new THREE.Group();
+  logo.scale.setScalar(LOGO_SCALE); logo.position.y = LOGO_Y;
+  scene.add(logo);
+
+  // 光る点の画像
+  const glowTex = (() => {
+    const c = document.createElement("canvas"); c.width = c.height = 128;
+    const g = c.getContext("2d"), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+    r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(.18, "rgba(255,255,255,.85)");
+    r.addColorStop(.42, "rgba(255,255,255,.22)"); r.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+  })();
+  function dot(color, size) {
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    s.scale.setScalar(size); s.userData.base = size; return s;
+  }
+  const lineMat = (color, opacity) => new THREE.LineBasicMaterial({ color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false });
+  function circle(r, seg = 256) {
+    const p = []; for (let i = 0; i < seg; i++) { const a = i / seg * Math.PI * 2; p.push(new THREE.Vector3(Math.cos(a) * r, Math.sin(a) * r, 0)); }
+    return new THREE.BufferGeometry().setFromPoints(p);
+  }
+
+  // 同心円環（天球儀のように各リングを別軸で傾ける）
+  const rings = [];
+  function tilt(r, amount, color, opacity, depth) {
+    const grp = new THREE.Group(), line = new THREE.LineLoop(circle(r), lineMat(color, opacity));
+    grp.add(line); logo.add(grp);
+    const o = { grp, mats: [line.material], amount, opacity, depth, phase: rings.length * 1.37, r };
+    rings.push(o); return o;
+  }
+  const outer = tilt(0.985, 0.22, C.ice, 0.9, -0.35);
+  tilt(0.925, 0.30, C.cyan, 0.5, -0.28);
+  const tickRing = tilt(0.80, 0.38, C.blue, 0.55, -0.18);
+  tilt(0.66, 0.46, C.indigo, 0.45, -0.06);
+  tilt(0.335, 0.56, C.cyan, 0.55, 0.12);
+  tilt(0.26, 0.63, C.violet, 0.5, 0.2);
+  tilt(0.17, 0.70, C.ice, 0.6, 0.28);
+
+  // ゆっくり回る破線の弧（計器の針の外側を走る）
+  function arcs(r, n, fill, color, op) {
+    const p = [];
+    for (let i = 0; i < n; i++) {
+      const a0 = i / n * Math.PI * 2, a1 = a0 + Math.PI * 2 / n * fill;
+      for (let j = 0; j < 12; j++) { const u = a0 + (a1 - a0) * j / 12, v = a0 + (a1 - a0) * (j + 1) / 12;
+        p.push(new THREE.Vector3(Math.cos(u) * r, Math.sin(u) * r, 0), new THREE.Vector3(Math.cos(v) * r, Math.sin(v) * r, 0)); }
+    }
+    return new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(p), lineMat(color, op));
+  }
+  const spinners = [];
+  [[0.955, 3, .22, C.cyan, .75, .05, 0], [0.71, 6, .35, C.violet, .5, -.08, 3], [0.40, 2, .3, C.ice, .6, .14, 4]].forEach(([r, n, f, c, op, sp, ring]) => {
+    const a = arcs(r, n, f, c, op); rings[ring].grp.add(a); rings[ring].mats.push(a.material); spinners.push([a, sp]);
+  });
+
+  // 目盛り：半径 0.875 に 72 本、3 本ごとに長く
+  {
+    const p = [];
+    for (let i = 0; i < 72; i++) {
+      const a = i / 72 * Math.PI * 2, len = i % 3 === 0 ? 0.05 : 0.022, c = Math.cos(a), s = Math.sin(a);
+      p.push(new THREE.Vector3(c * 0.875, s * 0.875, 0), new THREE.Vector3(c * (0.875 - len), s * (0.875 - len), 0));
+    }
+    const ticks = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(p), lineMat(C.cyan, 0.7));
+    tickRing.grp.add(ticks); tickRing.mats.push(ticks.material);
+  }
+
+  // 外周ノード：軸上 4、斜め上 2、斜め下の小さい光点 2
+  [[90, .09], [0, .09], [180, .09], [270, .09], [45, .075], [135, .075], [-45, .04], [-135, .04]].forEach(([d, s]) => {
+    const a = d * Math.PI / 180, n = dot(d % 90 ? C.ice : C.white, s);
+    n.position.set(Math.cos(a) * 0.985, Math.sin(a) * 0.985, 0); outer.grp.add(n); outer.mats.push(n.material);
+  });
+
+  // ノード網（星座）：20 点・22 本
+  const NET = [[-.62,.38],[-.45,.55],[-.27,.73],[-.70,.10],[-.52,.22],[-.40,-.04],[-.66,-.30],[-.48,-.48],[-.25,-.63],[-.05,-.74],
+               [.18,-.68],[.38,-.56],[.58,-.40],[.70,-.12],[.52,.05],[.64,.30],[.46,.50],[.29,.67],[.12,.52],[-.13,.50]];
+  const EDGES = []; for (let i = 0; i < 19; i++) EDGES.push([i, i + 1]); EDGES.push([19, 1], [4, 0], [14, 12]);
+  const net = new THREE.Group(); logo.add(net);
+  const netNodes = NET.map(([x, y], i) => {
+    const n = dot(i % 4 ? C.ice : C.violet, i % 3 ? 0.04 : 0.055);
+    n.position.set(x, y, 0); n.userData.rest = new THREE.Vector3(x, y, 0); n.userData.off = new THREE.Vector3(); net.add(n); return n;
+  });
+  const netPos = new Float32Array(EDGES.length * 6);
+  const netGeo = new THREE.BufferGeometry(); netGeo.setAttribute("position", new THREE.BufferAttribute(netPos, 3));
+  const netLines = new THREE.LineSegments(netGeo, lineMat(C.blue, 0.42)); net.add(netLines);
+
+  // 正四面体：v0 が手前、残り三つが上・左下・右下
+  const k = Math.sqrt(8 / 9);
+  const REST = [[0, 0, 1], [0, k, -1 / 3], [-k * Math.sqrt(3) / 2, -k / 2, -1 / 3], [k * Math.sqrt(3) / 2, -k / 2, -1 / 3]]
+    .map(v => new THREE.Vector3(...v).multiplyScalar(RT));
+  const tetra = new THREE.Group(); logo.add(tetra);
+  const UP = new THREE.Vector3(0, 1, 0);
+  const needles = REST.map((v, i) => {
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 8, 1, true),
+      new THREE.MeshBasicMaterial({ color: i ? C.white : C.ice, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const tip = dot(C.white, i ? 0.08 : 0.2), pulse = dot(C.white, 0.06);
+    const head = new THREE.Mesh(new THREE.ConeGeometry(0.03, 0.085, 3), new THREE.MeshBasicMaterial({ color: C.ice, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const trail = []; for (let j = 0; j < 7; j++) { const d = dot(j < 2 ? C.cyan : C.blue, 0.05 - j * 0.005); logo.add(d); trail.push(d); }
+    logo.add(shaft, tip, pulse, head);
+    return { rest: v, shaft, tip, pulse, head, trail, cur: new THREE.Vector3(), flash: 0, lastFire: -1 };
+  });
+  const core = dot(C.white, 0.3); logo.add(core);
+  const coreHalo = dot(C.indigo, 0.9); coreHalo.material.opacity = .5; logo.add(coreHalo);
+
+  // 背景の塵：奥にゆっくり漂う
+  const dust = (() => {
+    const n = 420, a = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { const r = 2.5 + Math.random() * 5, th = Math.random() * 6.283, ph = Math.acos(Math.random() * 2 - 1);
+      a.set([r * Math.sin(ph) * Math.cos(th), r * Math.sin(ph) * Math.sin(th) * .6, -2 - Math.random() * 6], i * 3); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(a, 3));
+    const m = new THREE.PointsMaterial({ color: C.ice, size: 0.018, map: glowTex, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+    const p = new THREE.Points(g, m); scene.add(p); return p;
+  })();
+
+  // 波紋
+  const ripples = [];
+  for (let i = 0; i < 4; i++) { const r = new THREE.LineLoop(circle(1, 128), lineMat(C.cyan, 0)); logo.add(r); ripples.push({ r, t: 99 }); }
+  let nextRipple = 0;
+  function fireRipple() { const o = ripples[nextRipple++ % ripples.length]; o.t = 0; }
+
+  rings.forEach(o => o.mats.forEach(m => m.userData.op = m.opacity));
+
+  // ポストプロセス：MSAA 4x → Bloom → 最終シェーダ
+  const size = new THREE.Vector2();
+  const rt = renderer.capabilities.isWebGL2
+    ? new THREE.WebGLMultisampleRenderTarget(1, 1, { format: THREE.RGBAFormat }) : undefined;
+  if (rt) rt.samples = 4;
+  const composer = new THREE.EffectComposer(renderer, rt);
+  composer.addPass(new THREE.RenderPass(scene, camera));
+  const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(1, 1), 1.05, 0.62, 0.06);
+  composer.addPass(bloom);
+  const finalPass = new THREE.ShaderPass({
+    uniforms: { tDiffuse: { value: null }, uRes: { value: new THREE.Vector2() }, uCenter: { value: new THREE.Vector2(.5, .58) }, uTime: { value: 0 }, uGlow: { value: 0 } },
+    vertexShader: "varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+    fragmentShader: `uniform sampler2D tDiffuse;uniform vec2 uRes,uCenter;uniform float uTime,uGlow;varying vec2 vUv;
+      float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+uTime)*43758.5453);}
+      void main(){vec3 c=texture2D(tDiffuse,vUv).rgb;vec2 a=vec2(uRes.x/uRes.y,1.);
+        float d=length((vUv-uCenter)*a);c+=vec3(.16,.12,.42)*exp(-d*d*7.)*uGlow;
+        float v=length((vUv-.5)*a);c*=mix(1.,.38,smoothstep(.35,1.05,v));
+        c+=(h(gl_FragCoord.xy)-.5)/255.*1.5;gl_FragColor=vec4(c,1.);}`,
+  });
+  finalPass.renderToScreen = true;
+  composer.addPass(finalPass);
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false); composer.setSize(w, h); bloom.setSize(w, h);
+    renderer.getDrawingBufferSize(size); finalPass.uniforms.uRes.value.copy(size);
+    camera.aspect = w / h;
+    // 縦長の画面ではロゴ全体が入るよう引く
+    camera.position.z = 14 * Math.max(1, 1.15 / camera.aspect);
+    camera.updateProjectionMatrix();
+  }
+  addEventListener("resize", resize); resize();
+
+  // ポインタの視差
+  const ptr = { x: 0, y: 0, sx: 0, sy: 0 };
+  addEventListener("pointermove", e => { ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = e.clientY / innerHeight * 2 - 1; });
+
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const word = document.getElementById("word"), tag = document.getElementById("tag");
+  const GLYPH = "NEXUS", NOISE = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789/<>#";
+  let decoded = false;
+  function decode(s) {   // 一文字ずつ乱れた文字から確定していく
+    if (decoded) return;
+    const fixed = Math.floor(s / 0.16);
+    if (fixed >= GLYPH.length) { word.textContent = GLYPH; decoded = true; return; }
+    word.textContent = [...GLYPH].map((c, i) => i < fixed ? c : NOISE[(Math.random() * NOISE.length) | 0]).join("");
+  }
+  let t0 = performance.now();
+  function restart() {
+    t0 = performance.now(); decoded = false; word.classList.remove("on"); tag.classList.remove("on");
+    needles.forEach(n => { n.lastFire = -1; n.flash = 0; }); netNodes.forEach(n => n.userData.off.set(0, 0, 0)); ripples.forEach(r => r.t = 99);
+    if (calm) frame(performance.now());
+  }
+  stage.addEventListener("click", restart);
+
+  const euler = new THREE.Euler(), q = new THREE.Quaternion(), tmp = new THREE.Vector3(), mid = new THREE.Vector3();
+  let last = performance.now();
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const t = calm ? 30 : (now - t0) / 1000;
+
+    if (t > 2.4) { word.classList.add("on"); decode(t - 2.4); }
+    if (t > 3.5) tag.classList.add("on");
+
+    // 回転サイクル：静止 HOLD 秒・回転 SPIN 秒
+    let p = 0, amp = 0;
+    if (!calm && t > SPIN_START) {
+      const c = (t - SPIN_START) % (HOLD + SPIN);
+      if (c > HOLD) { p = ease((c - HOLD) / SPIN); amp = Math.sin(Math.PI * p); }
+    }
+    euler.set(Math.sin(p * Math.PI * 2) * 0.55 * amp + amp * 0.25, p * Math.PI * 2, 0);
+    q.setFromEuler(euler);
+
+    // 円環：歳差運動で傾く。外周ほど奥、内側ほど手前
+    rings.forEach((o, i) => {
+      const a = o.phase + t * 0.7;
+      o.grp.rotation.set(Math.sin(a) * o.amount * amp, Math.cos(a) * o.amount * amp, 0);
+      o.grp.position.z = o.depth * amp;
+      const f = clamp01((t - 0.2 - i * 0.08) / 0.8);
+      o.mats.forEach(m => m.opacity = m.userData.op * f);
+    });
+
+    // 針：重心から頂点へ。奥行きで明るさと太さが変わる
+    needles.forEach((n, i) => {
+      const grow = ease(clamp01((t - 1.3 - i * 0.18) / 0.55));
+      n.cur.copy(n.rest).applyQuaternion(q);
+      const end = tmp.copy(n.cur).multiplyScalar(grow);
+      const depth = clamp01((n.cur.z / RT + 1) / 2);   // 0=奥 1=手前
+      const len = Math.max(1e-4, end.length());
+      mid.copy(end).multiplyScalar(.5);
+      n.shaft.position.copy(mid);
+      n.shaft.quaternion.setFromUnitVectors(UP, end.clone().normalize());
+      const w = 0.006 + depth * 0.008;
+      n.shaft.scale.set(w, len, w);
+      n.shaft.material.opacity = (0.35 + depth * 0.65) * (grow > 0 ? 1 : 0);
+      n.tip.position.copy(end);
+      const dir = end.clone().normalize();
+      n.head.position.copy(end).addScaledVector(dir, 0.04);
+      n.head.quaternion.setFromUnitVectors(UP, dir);
+      n.head.material.opacity = (0.3 + depth * 0.7) * grow * (i ? 1 : 1 - clamp01(depth * 1.2 - .1));
+
+      // データパルス
+      let pulseVis = 0, pu = 0;
+      if (!calm && t > 3.4) {
+        const lt = t - 3.4 - i * STAGGER;
+        if (lt >= 0) {
+          const k = Math.floor(lt / PERIOD), ph = lt - k * PERIOD;
+          if (k !== n.lastFire) { n.lastFire = k; fireRipple(); }
+          if (ph < TRAVEL) { const u = ph / TRAVEL; pu = u * u * (3 - 2 * u); n.pulse.position.copy(n.cur).multiplyScalar(pu); pulseVis = 1; }
+          else if (ph - dt < TRAVEL || (ph < TRAVEL + 0.06 && n.flash < .5)) n.flash = 1;
+        }
+      }
+      n.pulse.material.opacity = pulseVis * (0.5 + depth * 0.5);
+      n.trail.forEach((d, j) => { d.position.copy(n.cur).multiplyScalar(Math.max(0, pu - (j + 1) * 0.035)); d.material.opacity = pulseVis * (0.55 - j * 0.07) * (0.5 + depth * 0.5); });
+      n.flash = Math.max(0, n.flash - dt * 2.4);
+      const tipBase = n.tip.userData.base * (0.65 + depth * 0.5);
+      n.tip.scale.setScalar(tipBase * (1 + n.flash * 1.6) * grow);
+      n.tip.material.opacity = (0.45 + depth * 0.55) * grow;
+    });
+
+    // 中心の光る球（手前を向いた頂点が静止時に重なる）
+    const cg = ease(clamp01((t - 1.0) / 0.8));
+    core.scale.setScalar(0.3 * cg * (1 + Math.sin(t * 2.2) * 0.04));
+    coreHalo.scale.setScalar(0.9 * cg);
+
+    // 波紋
+    ripples.forEach(o => {
+      o.t += dt; const u = o.t / 1.6;
+      o.r.material.opacity = u < 1 ? (1 - u) * 0.55 : 0;
+      o.r.scale.setScalar(0.17 + u * 0.55);
+    });
+
+    // ノード網：頂点に近いノードほど強く引き寄せられる
+    const nf = clamp01((t - 0.9) / 0.9);
+    netNodes.forEach((n, i) => {
+      const rest = n.userData.rest, target = tmp.set(0, 0, 0);
+      let best = 0;
+      needles.forEach(nd => {
+        const d = Math.hypot(rest.x - nd.rest.x, rest.y - nd.rest.y);
+        const w = Math.exp(-(d * d) / (2 * NET_SIG * NET_SIG));
+        if (w > best) { best = w; target.copy(nd.cur).sub(nd.rest).multiplyScalar(NET_GAIN * w); }
+      });
+      const follow = 1 - Math.exp(-dt * (2 + (1 - best) * 4)); // 近いほど遅れて付いてくる
+      n.userData.off.lerp(target, calm ? 1 : follow);
+      n.position.copy(rest).add(n.userData.off);
+      n.material.opacity = nf;
+      n.scale.setScalar(n.userData.base * (0.6 + 0.4 * nf));
+    });
+    EDGES.forEach(([a, b], i) => { const A = netNodes[a].position, B = netNodes[b].position; netPos.set([A.x, A.y, A.z, B.x, B.y, B.z], i * 6); });
+    netGeo.attributes.position.needsUpdate = true;
+    netLines.material.opacity = 0.42 * nf;
+
+    spinners.forEach(([a, sp]) => a.rotation.z = t * sp);
+    dust.rotation.z = t * 0.01; dust.material.opacity = 0.5 * clamp01((t - 0.5) / 2);
+
+    // 視差
+    ptr.sx += (ptr.x - ptr.sx) * 0.05; ptr.sy += (ptr.y - ptr.sy) * 0.05;
+    logo.rotation.set(ptr.sy * 0.12, ptr.sx * 0.16, 0);
+
+    finalPass.uniforms.uTime.value = t % 10;
+    finalPass.uniforms.uGlow.value = clamp01((t - 0.2) / 1.5);
+    composer.render();
+    if (!calm) requestAnimationFrame(frame);
+  }
+  if (calm) { decoded = true; word.classList.add("on"); tag.classList.add("on"); frame(performance.now()); addEventListener("resize", () => frame(performance.now())); }
+  else requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
