@@ -108,6 +108,10 @@ main.wk{background:none;border:0;box-shadow:none;border-radius:0;margin:0 auto;p
 .wk a:visited{color:var(--accent)}
 .wk h2{border-bottom:0}
 
+/* トップページなどで短い区画を横に並べる（狭い画面では縦に積む） */
+.wk .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 28px;align-items:start}
+.wk .cols>section>h2:first-child{margin-top:1.2em}
+
 /* Minecraft の文字色。明るい背景では読めない色（黄・白・水色など）を暗く寄せる */
 .wk{--mc-black:#5a5a5a;--mc-dark_blue:#6b6bff;--mc-dark_green:#3fbf3f;--mc-dark_aqua:#2fc4c4;--mc-dark_red:#e04848;--mc-dark_purple:#c05cc0;--mc-gold:#ffaa00;--mc-gray:#aaaaaa;
  --mc-dark_gray:#8a8a8a;--mc-blue:#7b7bff;--mc-green:#55ff55;--mc-aqua:#55ffff;--mc-red:#ff5555;--mc-light_purple:#ff77ff;--mc-yellow:#ffff55;--mc-white:#ffffff}
@@ -119,3 +123,20 @@ html[data-wk-theme=light] .wk{--mc-black:#000;--mc-dark_blue:#0000aa;--mc-dark_g
 .mc-bold{font-weight:bold}.mc-italic{font-style:italic}.mc-underlined{text-decoration:underline}.mc-strikethrough{text-decoration:line-through}
 .mc-underlined.mc-strikethrough{text-decoration:underline line-through}
 .mc-obfuscated{filter:blur(2.5px);user-select:none}
+
+.wk .mob td small.slot{display:inline-block;min-width:2.2em;opacity:.65}
+.wk .mob td small.ench{color:var(--accent)}
+
+/* フレーム図鑑：島の一言 */
+.wk dl.isl{display:grid;grid-template-columns:minmax(8em,max-content) 1fr;gap:4px 16px;margin:.4em 0 1.6em}
+.wk dl.isl dt{font-weight:bold}
+.wk dl.isl dd{margin:0}
+.wk .wanted{opacity:.45}
+.wk h2 small.fc{font-size:.6em;color:var(--accent);margin-left:.6em}
+@media (max-width:640px){.wk dl.isl{grid-template-columns:1fr}.wk dl.isl dd{margin-bottom:.5em}}
+.wk code.tp{font-size:.8em;opacity:.7;margin-left:.6em;white-space:nowrap;user-select:all}
+.wk small.near{opacity:.75}
+
+/* アイテムのアイコン（自作テクスチャか自前の図形） */
+.wk .ic{width:1.6em;height:1.6em;vertical-align:-.45em;margin-right:.35em;image-rendering:pixelated;flex:none}
+.wk td small .ic{width:1.3em;height:1.3em;vertical-align:-.35em}
