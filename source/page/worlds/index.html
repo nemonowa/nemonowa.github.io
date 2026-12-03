@@ -54,7 +54,7 @@
       <h1>🗺️ 配布ワールド共有</h1>
       <section id="list-view">
         <p>有志が作った Minecraft の配布ワールドを紹介しています。ダウンロードは作者の配布先から行います。</p>
-        <p class="wd-note">投稿は誰でも、このページのフォームか Discord の「📥｜作品共有場所」フォーラムから（運営が確かめてから載ります）。</p>
+        <p class="wd-note">投稿は誰でも、このページのフォームか Discord の「📥｜作品共有場所」フォーラムから（運営が確かめてから載ります）。フォームからの投稿は GitHub に届きます。</p>
         <details id="submit-box">
           <summary>📮 配布ワールドを投稿する</summary>
           <form id="submit-form" class="wd-form" novalidate>
@@ -244,6 +244,7 @@
           for (const x of authorWorks) ul.append(el("li", {}, el("a", { href: `#${x.id}`, text: x.title })));
           view.append(el("h3", { text: `${w.author} のほかの作品` }), ul);
         }
+        window.NexusComments?.mount(view, w.id);
       }
 
       function route() {
@@ -265,8 +266,36 @@
           const form = $("submit-form");
           const result = $("submit-result");
           if (!base) {
-            form.querySelector("button").disabled = true;
-            result.textContent = "サイトからの投稿は準備中です。Discord の「📥｜作品共有場所」フォーラムに投稿してください。";
+            // カイの口が無い間は、入力を GitHub Discussions の投稿画面へ渡す（GitHub アカウントが要る）。
+            // サイトからの投稿はゲーム内・Discord より信用度が低い扱いで、一覧（worlds.json）には載せない。運営が確かめて Discord から登録する。
+            const button = form.querySelector("button");
+            button.textContent = "GitHub で投稿する";
+            result.replaceChildren("GitHub の投稿画面が開きます（GitHub アカウントが要ります）。投稿は運営が確かめてから一覧に載ります。",
+              el("br"), el("a", { href: "https://github.com/nemonowa/nemonowa.github.io/discussions/categories/%E3%82%B5%E3%82%A4%E3%83%88%E3%81%8B%E3%82%89", target: "_blank", rel: "noopener", text: "サイトから届いた投稿（未確認）を見る" }));
+            form.addEventListener("submit", (ev) => {
+              ev.preventDefault();
+              if (!form.reportValidity()) return;
+              const d = Object.fromEntries(new FormData(form));
+              if (d.website) return;
+              const tags = [...$("f-tags").querySelectorAll("input:checked")].map((x) => x.value);
+              const body = [
+                "<!-- サイトの配布ワールドの投稿フォームから。運営が確かめてから一覧に載ります。 -->",
+                `**エディション**：${d.edition === "be" ? "統合版" : "Java版"}`,
+                `**区分**：${CATEGORIES[d.category] || d.category}`,
+                `**対応版**：${d.version || "—"}`,
+                `**配布リンク**：${d.downloadUrl}`,
+                `**サムネイル**：${d.imageUrl || "—"}`,
+                `**タグ**：${tags.join("、") || "—"}`,
+                `**作者名**：${d.author}`,
+                "", "### 説明", "", d.description, "",
+                "- [x] 自分の作品か、作者に許可を得たリンクです。リンク先の内容に責任を持ちます。",
+              ].join("\n");
+              const u = new URL("https://github.com/nemonowa/nemonowa.github.io/discussions/new");
+              u.searchParams.set("category", "%E3%82%B5%E3%82%A4%E3%83%88%E3%81%8B%E3%82%89");
+              u.searchParams.set("title", `[配布ワールド] ${d.title}`);
+              u.searchParams.set("body", body);
+              window.open(u, "_blank", "noopener");
+            });
             return;
           }
           form.addEventListener("submit", async (ev) => {
@@ -315,5 +344,6 @@
           window.addEventListener("hashchange", route);
         });
     </script>
+    <script src="/comments.js" data-manual defer></script>
   </body>
 </html>

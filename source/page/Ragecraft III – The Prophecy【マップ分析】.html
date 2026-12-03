@@ -155,4 +155,5 @@ const fk=document.getElementById('ik'),ft=document.getElementById('it'),fs=docum
 [...new Set(IT.map(i=>i.k))].forEach(v=>fk.add(new Option(v,v)));[...new Set(IT.map(i=>i.t))].forEach(v=>ft.add(new Option(v,v)));[...new Set(IT.flatMap(i=>i.a))].forEach(v=>fs.add(new Option(v,v)));
 function ri(){const q=fq.value.toLowerCase();document.getElementById('ib').innerHTML=IT.filter(i=>(!fk.value||i.k===fk.value)&&(!ft.value||i.t===ft.value)&&(!fs.value||i.a.includes(fs.value))&&(!q||i.n.toLowerCase().includes(q))).slice(0,300).map(i=>`<tr><td>${i.n}</td><td>${i.k}</td><td>${i.t}</td><td class="w">${i.e||'－'}</td><td>${i.u||'－'}</td><td class="w" style="min-width:150px">${i.x||'－'}</td><td>${i.q}</td><td class="w">${i.a.join('、')}</td></tr>`).join('')}
 [fk,ft,fs].forEach(e=>e.onchange=ri);fq.oninput=ri;ri();
-</script></body></html>
+</script>  <script src="/comments.js" defer></script>
+  </body></html>

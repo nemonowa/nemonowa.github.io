@@ -240,4 +240,5 @@ pts.forEach((s,i)=>{const x=L+pw*(i+.5),bh=s.l/ml*40;g+=`<rect x="${x-5}" y="${H
 if(s.we!=null)lw+=`${lw?'L':'M'}${x},${H-B-Math.min(s.we,5)*(H-B-14)/5} `;if(s.prot!=null)la+=`${la?'L':'M'}${x},${H-B-Math.min(s.prot,5)*(H-B-14)/5} `});
 g+=`<path d="${lw}" fill="none" stroke="#d6453d" stroke-width="2"/><path d="${la}" fill="none" stroke="#3d7bd6" stroke-width="2"/></svg>`;document.getElementById('g3').innerHTML=g;
 const O=PG.over;document.getElementById('g5').innerHTML=`<li>バニラの上限を超えるエンチャントを持つ装備の割合：魔法${O['魔法'][0]}/${O['魔法'][1]}（${Math.round(O['魔法'][0]/O['魔法'][1]*100)}%）、強力${O['強力'][0]}/${O['強力'][1]}（${Math.round(O['強力'][0]/O['強力'][1]*100)}%）、伝説${O['伝説'][0]}/${O['伝説'][1]}（${Math.round(O['伝説'][0]/O['伝説'][1]*100)}%）、ボーナス${O['ボーナス'][0]}/${O['ボーナス'][1]}（${Math.round(O['ボーナス'][0]/O['ボーナス'][1]*100)}%）。</li><li>最大値：${Object.entries(PG.best).map(([k,v])=>`${k}${v[0]}（上限${v[1]}）`).join('、')}。</li><li>魔法・強力は上限内に収め、伝説とボーナスだけが上限を破る段階設計です。</li>`})();
-</script></body></html>
+</script>  <script src="/comments.js" defer></script>
+  </body></html>

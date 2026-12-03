@@ -1,0 +1,40 @@
+# 最近のコメント（source/data/comments.json）を書き出す。コメントや話題が増えた・直された・消された時に動く。
+name: comments
+
+on:
+  discussion:
+    types: [created, edited, deleted, transferred, category_changed]
+  discussion_comment:
+    types: [created, edited, deleted]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"   # 取りこぼしと、運営の非表示（イベントが来ない）を拾うため1日1回
+
+permissions:
+  contents: write
+  discussions: read
+
+concurrency:
+  group: comments
+  cancel-in-progress: false
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 書き出す
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/comments.py
+      - name: 変わっていれば保存する
+        run: |
+          if git diff --quiet -- source/data/comments.json && git ls-files --error-unmatch source/data/comments.json >/dev/null 2>&1; then
+            echo "変化なし"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source/data/comments.json
+          git commit -m "最近のコメントを更新"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1

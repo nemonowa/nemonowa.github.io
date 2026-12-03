@@ -45,4 +45,5 @@ const IT=D.data.item_catalog,fk=document.getElementById('ik'),ft=document.getEle
 [...new Set(IT.map(i=>i.kind))].forEach(v=>fk.add(new Option(v,v)));[...new Set(IT.map(i=>i.tier))].forEach(v=>ft.add(new Option(v,v)));[...new Set(IT.flatMap(i=>i.areas))].forEach(v=>fs.add(new Option(v,v)));
 function ri(){const q=fq.value.toLowerCase();document.getElementById('ib').innerHTML=IT.filter(i=>(!fk.value||i.kind===fk.value)&&(!ft.value||i.tier===ft.value)&&(!fs.value||i.areas.includes(fs.value))&&(!q||i.name.toLowerCase().includes(q))).slice(0,300).map(i=>`<tr><td>${i.name}</td><td>${i.kind}</td><td>${i.tier}</td><td class="w">${i.ench||'－'}</td><td>${i.unbreaking||'－'}</td><td class="w" style="min-width:150px">${(i.effects||'').trim()||'－'}</td><td>${i.stacks}</td><td class="w">${i.areas.join('、')}</td></tr>`).join('')}
 [fk,ft,fs].forEach(e=>e.onchange=ri);fq.oninput=ri;ri();
-</script></body></html>
+</script>  <script src="/comments.js" defer></script>
+  </body></html>

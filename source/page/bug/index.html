@@ -34,6 +34,7 @@
       .bt-meta { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 12px 0; }
       .bt-hide-sm { }
       @media (max-width: 640px) { .bt-hide-sm { display: none; } }
+      .bt-comments { margin-top: 32px; padding-top: 8px; border-top: 1px solid rgba(127, 127, 127, 0.3); }
     </style>
   </head>
   <body>
@@ -42,6 +43,7 @@
       <h1>🐛 バグトラッカー</h1>
       <section id="list-view">
         <p>ゲーム内の「バグ報告」や Discord の「🔰｜よくある質問」に届き、上級士官が確かめたバグの一覧と対応状況です。要望・質問などは<a href="../feedback/">要望・報告</a>にあります。</p>
+        <p class="site-report">サイトからも報告できます（GitHub アカウントが要ります）：<a id="site-report-link" target="_blank" rel="noopener">GitHub でバグを報告する</a>・<a href="https://github.com/nemonowa/nemonowa.github.io/discussions/categories/%E3%82%B5%E3%82%A4%E3%83%88%E3%81%8B%E3%82%89" target="_blank" rel="noopener">届いた報告（未確認）を見る</a>。サイトからの報告は確かめるまで下の一覧には載りません。</p>
         <div class="bt-counts" id="counts"></div>
         <div class="bt-bar">
           <input id="q" type="search" placeholder="番号（NEO-12）・題・内容で探す" />
@@ -60,6 +62,17 @@
       <section id="detail-view" hidden></section>
     </main>
     <footer id="footer"></footer>
+    <script>
+      // サイトからの報告：GitHub Discussions の投稿画面を開く。ゲーム内・Discord の報告より信用度が低い扱いで、
+      // 一覧（C.A.I. が書くデータ）には載らない。上級士官が確かめてから Discord で登録する。
+      (() => {
+        const u = new URL("https://github.com/nemonowa/nemonowa.github.io/discussions/new");
+        u.searchParams.set("category", "%E3%82%B5%E3%82%A4%E3%83%88%E3%81%8B%E3%82%89");
+        u.searchParams.set("title", "[サイトからのバグ] ");
+        u.searchParams.set("body", "<!-- サイトから。上級士官が確かめてから一覧に載ります。 -->\n\n### 起きたこと\n\n\n\n### 起こし方（手順）\n\n\n\n### 版・OS\n\n\n\n### 期待していた動き\n\n");
+        document.getElementById("site-report-link").href = u;
+      })();
+    </script>
     <div id="ui"></div>
     <script>
       const STATUS = {
@@ -159,6 +172,17 @@
           el("hr"),
           el("div", { class: "bt-detail", text: b.content || "(内容なし)" }),
           ...(history.childElementCount ? [el("h3", { text: "経緯" }), history] : []));
+        // コメント（giscus。番号ごとのスレッド。報告のデータは C.A.I. だけが書く）
+        const box = el("section", { class: "bt-comments" }, el("h3", { text: "コメント" }), el("p", { class: "bt-note" }, "書き込む前に", el("a", { href: "../rules/", text: "投稿のルール" }), "を読んでください。"));
+        const g = document.createElement("script");
+        const attrs = { src: "https://giscus.app/client.js", "data-repo": "nemonowa/nemonowa.github.io", "data-repo-id": "R_kgDOMXIIAw",
+          "data-category": "Announcements", "data-category-id": "DIC_kwDOMXIIA84DMkpH", "data-mapping": "specific", "data-term": keyOf(b),
+          "data-strict": "1", "data-reactions-enabled": "1", "data-emit-metadata": "0", "data-input-position": "top",
+          "data-theme": "preferred_color_scheme", "data-lang": "ja", "data-loading": "lazy", crossorigin: "anonymous" };
+        for (const [k, v] of Object.entries(attrs)) g.setAttribute(k, v);
+        g.async = true;
+        box.append(g);
+        view.append(box);
       }
 
       function route() {

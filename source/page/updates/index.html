@@ -76,6 +76,9 @@
           li._more = more;
         }
         actions.append(el("a", { href: DATA + v.file, target: "_blank", rel: "noopener", text: "全文を読む" }));
+        const talk = el("button", { type: "button", text: "💬 コメント" });
+        talk.addEventListener("click", () => { talk.remove(); window.NexusComments?.mount(li, `update-${li.id}`); });
+        actions.append(talk);
         li.append(actions);
         return li;
       }
@@ -108,5 +111,6 @@
           document.getElementById("summary").textContent = `読み込めませんでした（${e.message}）。時間をおいて開き直してください。`;
         });
     </script>
+    <script src="/comments.js" data-manual defer></script>
   </body>
 </html>

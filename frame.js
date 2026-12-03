@@ -8,6 +8,7 @@
     ["/source/page/updates/", "更新情報"],
     ["/source/page/tusbneo/", "TUSB NEO wiki"],
     ["/source/page/feedback/", "要望・報告"],
+    ["/source/page/board/", "掲示板"],
     ["/nexus.html#articles", "記事・ツール"],
   ];
   var CSS =

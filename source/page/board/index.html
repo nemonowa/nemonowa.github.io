@@ -1,0 +1,116 @@
+<!-- 名称：掲示板 -->
+<!DOCTYPE html>
+<html lang="ja" itemtype="http://schema.org/WebPage">
+  <head>
+    <title>掲示板 - Project✯NEXUS</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1e28d2" />
+    <link rel="icon" href="../../../icon.png" />
+    <meta property="og:image" content="https://nemonowa.github.io/icon.png" />
+    <meta property="og:title" content="掲示板 - Project✯NEXUS" />
+    <meta property="og:description" content="雑談・フォーラムと、サイトに最近書かれたコメントの一覧。" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../styles.css" />
+    <script src="../../../scripts.js"></script>
+    <style>
+      .bd-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+      .bd-chip { border: 1px solid currentColor; border-radius: 999px; padding: 2px 10px; font-size: 0.85em; cursor: pointer; opacity: 0.75; background: none; color: inherit; }
+      .bd-chip[aria-pressed="true"] { opacity: 1; font-weight: 700; }
+      .bd-list { list-style: none; padding: 0; margin: 0; }
+      .bd-list li { padding: 10px 0; border-bottom: 1px solid rgba(127, 127, 127, 0.3); }
+      .bd-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.85em; opacity: 0.85; }
+      .bd-head img { width: 20px; height: 20px; border-radius: 50%; }
+      .bd-where { font-weight: 700; }
+      .bd-text { margin: 4px 0 0; overflow-wrap: anywhere; }
+      .bd-cat { border: 1px solid rgba(127, 127, 127, 0.5); border-radius: 4px; padding: 0 6px; }
+      .bd-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
+      .bd-links a { border: 1px solid rgba(127, 127, 127, 0.5); border-radius: 6px; padding: 4px 10px; text-decoration: none; color: inherit; }
+      .bd-forum { list-style: none; padding: 0; }
+      .bd-forum li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid rgba(127, 127, 127, 0.3); }
+      .bd-forum span { margin-left: auto; display: flex; gap: 8px; }
+      .bd-note { font-size: 0.85em; opacity: 0.8; }
+    </style>
+  </head>
+  <body>
+    <header id="header"></header>
+    <main>
+      <h1>💬 掲示板</h1>
+      <p>書き込むには GitHub のアカウントが要ります。書く前に<a href="../rules/">投稿のルール</a>を読んでください。</p>
+      <nav class="bd-links"><a href="#chat">雑談</a><a href="#forum">フォーラム</a><a href="#recent">最近のコメント</a></nav>
+
+      <h2 id="chat">雑談</h2>
+      <p>話題を立てるほどでもないことは、ここに気軽にどうぞ。</p>
+      <div id="chat-box"></div>
+
+      <h2 id="forum">フォーラム</h2>
+      <p>残しておきたい話は、種類を選んで話題を立ててください。</p>
+      <ul class="bd-forum">
+        <li><b>質問</b> 遊び方・導入で困ったこと。答えが付くと印が付きます。<span><a href="https://github.com/nemonowa/nemonowa.github.io/discussions/categories/q-a" target="_blank" rel="noopener">見る</a><a href="https://github.com/nemonowa/nemonowa.github.io/discussions/new?category=q-a" target="_blank" rel="noopener">＋ 立てる</a></span></li>
+        <li><b>アイデア</b> こんな物があったら、という提案。<span><a href="https://github.com/nemonowa/nemonowa.github.io/discussions/categories/ideas" target="_blank" rel="noopener">見る</a><a href="https://github.com/nemonowa/nemonowa.github.io/discussions/new?category=ideas" target="_blank" rel="noopener">＋ 立てる</a></span></li>
+        <li><b>作品の紹介</b> 建築・スクリーンショット・動画など。<span><a href="https://github.com/nemonowa/nemonowa.github.io/discussions/categories/show-and-tell" target="_blank" rel="noopener">見る</a><a href="https://github.com/nemonowa/nemonowa.github.io/discussions/new?category=show-and-tell" target="_blank" rel="noopener">＋ 立てる</a></span></li>
+        <li><b>話題</b> そのほかの話。<span><a href="https://github.com/nemonowa/nemonowa.github.io/discussions/categories/general" target="_blank" rel="noopener">見る</a><a href="https://github.com/nemonowa/nemonowa.github.io/discussions/new?category=general" target="_blank" rel="noopener">＋ 立てる</a></span></li>
+      </ul>
+      <p class="bd-note">バグと要望は<a href="../bug/">バグ</a>・<a href="../feedback/">要望・報告</a>のページから送ってください。</p>
+
+      <h2 id="recent">最近のコメント</h2>
+      <div class="bd-bar" id="cats"></div>
+      <p id="summary">読み込み中…</p>
+      <ul class="bd-list" id="list"></ul>
+      <p class="bd-head" id="updated"></p>
+
+    </main>
+    <footer id="footer"></footer>
+    <div id="ui"></div>
+    <script src="/comments.js" data-manual defer></script>
+    <script>
+      addEventListener("DOMContentLoaded", () => window.NexusComments?.mount(document.getElementById("chat-box"), "雑談", { category: "General", categoryId: "DIC_kwDOMXIIA84DMkpI", title: false }));
+    </script>
+    <script>
+      // データ（source/data/comments.json）は GitHub Actions（.github/workflows/comments.yml）が、コメントが付くたびに書き出す。
+      const $ = (id) => document.getElementById(id);
+      const el = (tag, attrs = {}, ...kids) => {
+        const e = document.createElement(tag);
+        for (const [k, v] of Object.entries(attrs)) {
+          if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v);
+        }
+        e.append(...kids);
+        return e;
+      };
+      const ago = (s) => {
+        const m = Math.round((Date.now() - new Date(s)) / 60000);
+        if (m < 60) return `${Math.max(m, 1)}分前`;
+        if (m < 1440) return `${Math.round(m / 60)}時間前`;
+        if (m < 43200) return `${Math.round(m / 1440)}日前`;
+        return new Date(s).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo" });
+      };
+      let items = [], cat = "";
+      function render() {
+        const shown = items.filter((c) => !cat || c.group === cat);
+        $("list").replaceChildren(...shown.map((c) => el("li", {},
+          el("div", { class: "bd-head" },
+            el("span", { class: "bd-cat", text: c.group }),
+            el("a", { class: "bd-where", href: c.where, text: c.title }),
+            ...(c.avatar ? [el("img", { src: c.avatar, alt: "", loading: "lazy" })] : []),
+            el("span", { text: c.author }),
+            el("a", { href: c.url, target: "_blank", rel: "noopener", text: ago(c.at) })),
+          el("p", { class: "bd-text", text: c.text }))));
+        $("summary").textContent = items.length ? `${shown.length} 件` : "まだコメントはありません。";
+      }
+      fetch("../../data/comments.json", { cache: "no-cache" })
+        .then((r) => (r.ok ? r.json() : {}))
+        .catch(() => ({}))
+        .then((d) => {
+          items = Array.isArray(d.comments) ? d.comments : [];
+          const groups = [...new Set(items.map((c) => c.group))];
+          for (const [v, label] of [["", "すべて"], ...groups.map((g) => [g, g])]) {
+            const b = el("button", { class: "bd-chip", type: "button", "aria-pressed": String(cat === v), text: label });
+            b.addEventListener("click", () => { cat = v; for (const x of $("cats").children) x.setAttribute("aria-pressed", String(x === b)); render(); });
+            $("cats").append(b);
+          }
+          if (d.updatedAt) $("updated").textContent = `更新：${new Date(d.updatedAt).toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" })}`;
+          render();
+        });
+    </script>
+  </body>
+</html>

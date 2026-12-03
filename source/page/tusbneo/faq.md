@@ -44,4 +44,6 @@ description: "名前のある商人とその取引。ワールドに入ってい
 
 ページの中身は Markdown で書かれている。見出しは行の頭に `##`、箇条書きは `- `。表などは HTML のまま書いてある。
 
+新しいページは右上の「＋ ページを足す」から作れる（ひな形が入った状態で開く。ファイル名は英数字にする）。横のメニューに載せるには、<a href="https://github.com/nemonowa/nemonowa.github.io/edit/main/_data/tusbneo_nav.yml">メニューの一覧</a>に1行足す。
+
 ページの下のコメント欄には、GitHub のアカウントで書き込める。
