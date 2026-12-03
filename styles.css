@@ -218,3 +218,16 @@ main.has-hero { margin-top: -10px; position: relative; }
 .nx-crumb a, .nx-crumb a:visited { color: #bfe4ff; text-decoration: none; }
 .nx-crumb a:hover { text-decoration: underline; }
 main > .nx-crumb ol { margin-bottom: 12px; }
+
+/* 明るい表示（ヘッダーのボタンで切り替え。scripts.js が html に data-theme="light" を付ける） */
+html[data-theme="light"] { background: linear-gradient(to bottom, #e8f3fa, #cfe3f1); color: #12263a; }
+html[data-theme="light"] body::before { opacity: 0.25; }
+html[data-theme="light"] main:not(.wk) { background: rgba(255, 255, 255, 0.86); border-color: rgba(30, 90, 140, 0.22); box-shadow: 0 6px 20px rgba(0, 40, 80, 0.12); }
+html[data-theme="light"] main:not(.wk) h1 { color: #0d3352; text-shadow: none; }
+html[data-theme="light"] main:not(.wk) a { color: #0b5fa5; }
+html[data-theme="light"] main:not(.wk) code, html[data-theme="light"] main:not(.wk) pre { background: rgba(0, 40, 80, 0.07); }
+html[data-theme="light"] main:not(.wk) table thead th { background: rgba(30, 111, 168, 0.15); }
+html[data-theme="light"] main:not(.wk) input, html[data-theme="light"] main:not(.wk) select, html[data-theme="light"] main:not(.wk) textarea, html[data-theme="light"] main:not(.wk) select option { color: #12263a; background: #fff; }
+html[data-theme="light"] main:not(.wk) a:visited { color: #6a3fb5; }
+html[data-theme="light"] main:not(.wk) a:hover { color: #073f6e; }
+html[data-theme="light"] .nx-hero h1 { color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); }

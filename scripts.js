@@ -13,6 +13,34 @@ function toggleMenu(menuId) {
   });
 }
 
+// 表示の明るさ：保存した選択を最初に当てる（未選択なら属性なし＝既定の暗い表示）
+function neoGetTheme() { try { return localStorage.getItem("nx-theme"); } catch (e) { return null; } }
+function neoApplyTheme(t) {
+  var r = document.documentElement;
+  if (t === "light" || t === "dark") { r.setAttribute("data-theme", t); r.setAttribute("data-wk-theme", t); }
+  else { r.removeAttribute("data-theme"); r.removeAttribute("data-wk-theme"); }
+  var b = document.querySelector("#site-header .sh-theme");
+  if (b) { var light = t === "light"; b.textContent = light ? "☾" : "☀"; b.setAttribute("aria-label", light ? "暗い表示に切り替える" : "明るい表示に切り替える"); }
+}
+neoApplyTheme(neoGetTheme());
+
+// ヘッダーの検索と明るさの切り替えを結び付ける
+function bindHeaderTools(root) {
+  var b = root.querySelector(".sh-theme");
+  if (b) b.addEventListener("click", function () {
+    var t = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    try { localStorage.setItem("nx-theme", t); } catch (e) {}
+    neoApplyTheme(t);
+  });
+  var f = root.querySelector(".sh-search");
+  if (f) f.addEventListener("submit", function (ev) {
+    var w = f.querySelector(".sh-search-input").value.trim();
+    if (!w) { ev.preventDefault(); return; }
+    f.querySelector('input[name="q"]').value = "site:" + location.host + " " + w;
+  });
+  neoApplyTheme(neoGetTheme());
+}
+
 // サイトのルート（この scripts.js がある場所）。どの深さのページから読んでも、移した先でも同じ所を指す
 const SITE_ROOT = new URL(".", document.currentScript ? document.currentScript.src : location.href);
 
@@ -31,7 +59,7 @@ function markCurrentNav(root) {
 fetch(new URL("header.html", SITE_ROOT))
   .then((response) => response.text())
   .then((data) => {
-    { const el = document.getElementById("header"); if (el) { el.innerHTML = data; markCurrentNav(el); } }
+    { const el = document.getElementById("header"); if (el) { el.innerHTML = data; markCurrentNav(el); bindHeaderTools(el); } }
   })
   .catch((error) => console.error("Error loading header:", error));
 

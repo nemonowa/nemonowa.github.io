@@ -13,6 +13,13 @@
     <a href="/source/page/feedback/">要望・報告</a>
     <a href="/source/page/bug/">バグ</a>
     <a href="/nexus.html#articles">記事・ツール</a>
+    <div class="sh-tools">
+      <form class="sh-search" role="search" action="https://www.google.com/search" method="get" target="_blank">
+        <input type="hidden" name="q" value="" />
+        <input type="search" class="sh-search-input" placeholder="サイト内を検索" aria-label="サイト内を検索" />
+      </form>
+      <button type="button" class="sh-theme" aria-label="明るい表示に切り替える" title="表示の明るさを切り替える">☀</button>
+    </div>
   </nav>
 </header>
 
@@ -45,6 +52,22 @@
   #site-header .sh-nav a:hover { background: rgba(143, 211, 255, 0.12); border-color: rgba(143, 211, 255, 0.3); }
   #site-header .sh-nav a[aria-current="page"] { color: #fff; background: rgba(30, 111, 168, 0.55); border-color: rgba(143, 211, 255, 0.45); }
   #site-header .sh-nav a:focus-visible { outline: 2px solid #4fb3ff; outline-offset: 1px; }
+  #site-header .sh-tools { display: flex; align-items: center; gap: 6px; margin-left: 6px; }
+  #site-header .sh-search-input {
+    width: 11em; padding: 5px 10px; font: inherit; font-size: 0.88rem; color: #f0f8ff;
+    background: rgba(0, 20, 36, 0.7); border: 1px solid rgba(143, 211, 255, 0.35); border-radius: 6px;
+  }
+  #site-header .sh-search-input:focus { outline: 2px solid #4fb3ff; outline-offset: 0; }
+  #site-header .sh-theme {
+    width: 34px; height: 32px; padding: 0; margin: 0; font-size: 1rem; line-height: 1; cursor: pointer;
+    color: #d8ecff; background: transparent; border: 1px solid rgba(143, 211, 255, 0.35); border-radius: 6px;
+  }
+  #site-header .sh-theme:hover { background: rgba(143, 211, 255, 0.12); }
+  html[data-theme="light"] #site-header { background: linear-gradient(180deg, rgba(240, 247, 252, 0.95), rgba(225, 238, 248, 0.92)); border-bottom-color: rgba(30, 90, 140, 0.25); box-shadow: 0 4px 14px rgba(0, 40, 80, 0.12); }
+  html[data-theme="light"] #site-header .sh-nav a, html[data-theme="light"] #site-header .sh-theme { color: #12344f; }
+  html[data-theme="light"] #site-header .sh-nav a[aria-current="page"] { color: #fff; }
+  html[data-theme="light"] #site-header .sh-search-input { color: #12344f; background: #fff; border-color: rgba(30, 90, 140, 0.35); }
+  html[data-theme="light"] #site-header .sh-burger span { background: #12344f; }
   #site-header .sh-toggle { position: absolute; opacity: 0; pointer-events: none; }
   #site-header .sh-burger { display: none; }
 
@@ -58,6 +81,10 @@
     #site-header .sh-burger span { display: block; height: 2px; margin: 0 9px; background: #d8ecff; border-radius: 1px; transition: transform 0.2s, opacity 0.2s; }
     #site-header .sh-nav { display: none; width: 100%; flex-direction: column; margin: 4px 0 2px; }
     #site-header .sh-nav a { padding: 10px 12px; font-size: 1rem; }
+    #site-header .sh-tools { margin: 6px 0 0; }
+    #site-header .sh-search { flex: 1; }
+    #site-header .sh-search-input { width: 100%; box-sizing: border-box; padding: 9px 12px; font-size: 1rem; }
+    #site-header .sh-theme { width: 42px; height: 40px; }
     #site-header .sh-toggle:checked ~ .sh-nav { display: flex; }
     #site-header .sh-toggle:checked + .sh-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     #site-header .sh-toggle:checked + .sh-burger span:nth-child(2) { opacity: 0; }
