@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ja" itemtype="http://schema.org/WebPage">
+  <head>
+    <title>{{ page.title }} - TUSB NEO 攻略wiki - Project✯NEXUS</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1e28d2" />
+    <link rel="icon" href="../../../icon.png" />
+    <meta property="og:image" content="https://nemonowa.github.io/icon.png" />
+    <meta property="og:title" content="{{ page.title }} - TUSB NEO 攻略wiki" />
+    <meta property="og:description" content="{{ page.description }}" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../../styles.css" />
+    <link rel="stylesheet" href="wiki.css" />
+    <script src="../../../scripts.js"></script>
+    <script>try{var t=localStorage.getItem('wk-theme');if(t)document.documentElement.dataset.wkTheme=t}catch(e){}</script>
+  </head>
+  <body>
+    <header id="header"></header>
+    <main class="wk" id="wk">
+<a class="skip" href="#content">本文へ移動</a>
+<div class="wk-top"><button class="mbtn" type="button" aria-controls="side" aria-expanded="false" title="メニュー">☰</button>
+<a class="logo" href="index.html">TUSB NEO 攻略wiki</a><span class="sub">The Unusual SkyBlock NEO 12.3.29 の攻略データベース</span>
+<form class="sf" action="search.html" role="search"><input name="q" type="search" aria-label="サイト内検索" placeholder="ページ・モブ・アイテムを検索"><button>検索</button></form>
+<button class="tbtn" type="button" title="明るさの切り替え（自動→明→暗）" aria-label="明るさの切り替え">◐</button></div>
+<div class="wrap">{% assign me = page.url | split: '/' | last %}<nav id="side" aria-label="wiki のメニュー">{% for sec in site.data.tusbneo_nav %}<h3>{{ sec.title }}</h3><ul>{% for it in sec.items %}{% if it.sub %}{% assign open = false %}{% if it.u == me %}{% assign open = true %}{% endif %}{% for c in it.sub %}{% if c.u == me %}{% assign open = true %}{% endif %}{% endfor %}<li class="grp{% if it.u == me %} cur{% endif %}"><details{% if open %} open{% endif %}><summary><a href="{{ it.u }}"{% if it.u == me %} aria-current="page"{% endif %}>{{ it.t }}</a></summary><ul>{% for c in it.sub %}<li{% if c.u == me %} class="cur"{% endif %}><a href="{{ c.u }}"{% if c.u == me %} aria-current="page"{% endif %}>{{ c.t }}</a></li>{% endfor %}</ul></details></li>{% else %}<li{% if it.u == me %} class="cur"{% endif %}><a href="{{ it.u }}"{% if it.u == me %} aria-current="page"{% endif %}>{{ it.t }}</a></li>{% endif %}{% endfor %}</ul>{% endfor %}</nav>
+<article id="content"><div class="wk-edit"><a href="https://github.com/nemonowa/nemonowa.github.io/edit/main/{{ page.path }}" target="_blank" rel="noopener">✎ このページを編集</a><a href="https://github.com/nemonowa/nemonowa.github.io/commits/main/{{ page.path }}" target="_blank" rel="noopener">履歴</a></div>
+{{ content }}
+<section class="wk-comments"><h2>コメント</h2><script src="https://giscus.app/client.js" data-repo="nemonowa/nemonowa.github.io" data-repo-id="R_kgDOMXIIAw" data-category="Announcements" data-category-id="DIC_kwDOMXIIA84DMkpH" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="ja" data-loading="lazy" crossorigin="anonymous" async></script></section></article></div>
+    </main>
+    <footer id="footer"></footer>
+    <script src="search_index.js" defer></script><script src="wiki.js" defer></script>
+  </body>
+</html>

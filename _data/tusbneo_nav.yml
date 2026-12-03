@@ -1,0 +1,82 @@
+- title: "はじめに"
+  items:
+    - u: "index.html"
+      t: 'トップページ'
+    - u: "start.html"
+      t: 'はじめに'
+- title: "世界"
+  items:
+    - u: "areas.html"
+      t: "エリア図鑑"
+      sub:
+        - u: "area_spawn.html"
+          t: '交易島・システム区画<small>スポーン</small>'
+        - u: "area_sky.html"
+          t: '異常世界<small>Skylands</small>'
+        - u: "area_under.html"
+          t: '地下世界<small>Underworld</small>'
+        - u: "area_cloudia.html"
+          t: 'クラウディア<small>Cloudia</small>'
+        - u: "area_table.html"
+          t: 'テーブルマウンテン'
+        - u: "area_gulliver.html"
+          t: 'ガリバーランド'
+        - u: "area_ice.html"
+          t: 'トカルトコルデ<small>IceSheetFloat</small>'
+        - u: "area_devil.html"
+          t: '悪夢世界<small>DevilWorld</small>'
+        - u: "area_apoc.html"
+          t: '亜空間・VIP<small>Apocalypsis</small>'
+        - u: "area_wool.html"
+          t: '羊毛世界<small>Wool</small>'
+        - u: "area_library.html"
+          t: '大図書館<small>Library</small>'
+    - u: "mobs.html"
+      t: 'エンティティ図鑑'
+    - u: "bosses.html"
+      t: '強敵・ボス'
+    - u: "items.html"
+      t: 'アイテム図鑑'
+- title: "攻略"
+  items:
+    - u: "rules.html"
+      t: 'ルールと攻略率'
+    - u: "omen.html"
+      t: 'イベント【嫌な予感】'
+    - u: "jobs.html"
+      t: 'スキル【職業異能】'
+    - u: "craft.html"
+      t: 'レシピ【超作業台】'
+    - u: "npc.html"
+      t: '交易【商人】'
+    - u: "faq.html"
+      t: 'よくある質問'
+    - u: "combat.html"
+      t: '知識【戦闘と敵】'
+- title: "資料"
+  items:
+    - u: "frames.html"
+      t: 'フレーム図鑑'
+    - u: "trades.html"
+      t: '村人の取引'
+    - u: "books.html"
+      t: '本・読み物'
+- title: "解析"
+  items:
+    - u: "system.html"
+      t: 'システム解説'
+    - u: "cmd_skills.html"
+      t: '職業スキル'
+    - u: "cmd_index.html"
+      t: "コマンド解析"
+      sub:
+        - u: "cmd_objectives.html"
+          t: 'スコア一覧'
+        - u: "cmd_tags.html"
+          t: 'タグ一覧'
+- title: "その他"
+  items:
+    - u: "l.html"
+      t: 'ページ一覧'
+    - u: "search.html"
+      t: '検索'

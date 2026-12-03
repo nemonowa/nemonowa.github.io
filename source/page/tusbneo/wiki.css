@@ -179,3 +179,8 @@ html[data-wk-theme=light] .wk{--mc-black:#000;--mc-dark_blue:#0000aa;--mc-dark_g
 .wk details.tr>summary{cursor:pointer;padding:6px 10px;display:flex;gap:10px;align-items:baseline}
 .wk details.tr>summary small{color:var(--dim)}
 .wk details.tr .tw{margin:0 8px 8px}
+
+.wk-edit{display:flex;justify-content:flex-end;gap:12px;font-size:.85em;margin-bottom:4px}
+.wk-edit a{color:var(--dim);text-decoration:none;border:1px solid var(--border);border-radius:4px;padding:2px 8px}
+.wk-edit a:hover{color:inherit;background:var(--panel)}
+.wk-comments{margin-top:40px;padding-top:8px;border-top:1px solid var(--border)}
