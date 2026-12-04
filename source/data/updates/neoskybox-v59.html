@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeoSkyBox v1.1.59 アップデート</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #0a0810;
+    --bg-mid: #1a1622;
+    --bg-panel: #1d1926;
+    --bg-panel-alt: rgba(184,147,74,0.04);
+    --border-gold: #b8934a;
+    --border-gold-bright: #d9b968;
+    --border-gold-dim: #5a4a2c;
+    --text: #e8e2d4;
+    --text-muted: #9c93a8;
+    --text-dim: #766f82;
+    --accent-red: #b3564f;
+    --accent-teal: #5a9c92;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body {
+    padding: 56px 20px 80px;
+    background: radial-gradient(ellipse 900px 500px at 50% -10%, #241d30 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', Georgia, 'Hiragino Mincho ProN', serif;
+    font-size: 19px;
+    line-height: 1.75;
+  }
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-gold-dim);
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px rgba(184,147,74,0.12), 0 24px 70px rgba(0,0,0,0.65), inset 0 0 120px rgba(184,147,74,0.025);
+    padding: 60px 68px 52px;
+    position: relative;
+  }
+  .page::before {
+    content: "";
+    position: absolute; inset: 14px;
+    border: 1px solid rgba(184,147,74,0.25);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+  .corner { position:absolute; width:34px; height:34px; color: var(--border-gold); opacity:0.65; font-size:22px; line-height:1; }
+  .corner.tl { top:6px; left:6px; }
+  .corner.tr { top:6px; right:6px; transform: scaleX(-1); }
+  .corner.bl { bottom:6px; left:6px; transform: scaleY(-1); }
+  .corner.br { bottom:6px; right:6px; transform: scale(-1,-1); }
+
+  h1.title {
+    font-family:'Cinzel', serif; font-weight:700;
+    font-size: 27px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--border-gold-bright); text-align:center; margin: 12px 0 4px;
+  }
+  p.catchphrase {
+    font-family:'Cinzel', serif; font-weight:600;
+    text-align:center; font-size: 21px; color: var(--text);
+    margin: 0 0 28px; letter-spacing: 0.5px;
+  }
+  .divider {
+    display:flex; align-items:center; gap:14px;
+    margin: 34px 0; color: var(--border-gold); opacity:0.8;
+  }
+  .divider::before, .divider::after {
+    content:""; flex:1; height:1px;
+    background: linear-gradient(to right, transparent, var(--border-gold-dim), transparent);
+  }
+  .divider span { font-size:14px; }
+
+  p.intro {
+    font-style: italic; color: var(--text-muted); text-align:center;
+    margin: 0 0 30px; font-size: 20px; line-height:1.8;
+  }
+
+  ul.highlights {
+    list-style:none; padding: 22px 30px; margin: 0 0 36px;
+    border: 1px solid var(--border-gold-dim); border-radius:4px;
+    background: rgba(0,0,0,0.22);
+  }
+  ul.highlights li {
+    padding: 7px 0 7px 26px; position:relative; color: var(--text);
+  }
+  ul.highlights li::before {
+    content: "\2756"; /* ❖ */
+    position:absolute; left:0; top:7px; color: var(--border-gold); font-size:15px;
+  }
+
+  section.feature { margin: 8px 0 44px; }
+  section.feature h2 {
+    font-family:'Cinzel', serif; font-weight:600; font-size:21px;
+    color: var(--border-gold-bright); letter-spacing: 0.5px;
+    display:flex; align-items:baseline; gap:14px; margin: 0 0 4px;
+  }
+  section.feature h2::after {
+    content:""; flex:1; height:1px; align-self:center;
+    background: linear-gradient(to right, var(--border-gold-dim), transparent);
+  }
+  p.subtitle {
+    color: var(--text-dim); font-style:italic; font-size:17px; margin: 0 0 16px;
+  }
+
+  section.feature p { margin: 0 0 16px; }
+  section.feature p:last-child { margin-bottom: 0; }
+
+  table {
+    width:100%; border-collapse:collapse; margin: 18px 0 24px; font-size:17px;
+  }
+  th, td { padding: 11px 16px; border-bottom:1px solid var(--border-gold-dim); text-align:left; vertical-align:top; }
+  th {
+    font-family:'Cinzel', serif; font-size:13px; letter-spacing:0.8px;
+    color: var(--border-gold); text-transform:uppercase;
+    border-bottom:2px solid var(--border-gold);
+  }
+  tbody tr:nth-child(even) td { background: var(--bg-panel-alt); }
+  table.bugfix td:first-child { color: var(--accent-red); }
+
+  strong { color: var(--border-gold-bright); font-weight:600; }
+
+  ul.plain, ol.plain { padding-left: 1.4em; margin: 0 0 16px; }
+  ul.plain li, ol.plain li { margin-bottom: 8px; }
+
+  footer.protocol {
+    text-align:center; color: var(--text-dim); font-size:14px;
+    letter-spacing:1.5px; margin-top: 48px; text-transform:uppercase;
+    font-family:'Cinzel', serif;
+  }
+
+  @media (max-width: 640px) {
+    .page { padding: 40px 26px 36px; }
+    body { font-size:17px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="corner tl">❖</div>
+  <div class="corner tr">❖</div>
+  <div class="corner bl">❖</div>
+  <div class="corner br">❖</div>
+
+  <h1 class="title">NeoSkyBox v1.1.59</h1>
+  <p class="catchphrase">乗って、運んで、つながる世界。</p>
+
+  <div class="divider"><span>&#10022;</span></div>
+
+  <p class="intro">本ビルドはビルド1682〜1770 に相当します。乗り物と乗れる生き物を時代ごとの表でそろえ、ベルトコンベアと荷物トロッコで物を運べるようにしました。地図・3Dスキン・天気・看板の文字など、見た目と遊びやすさも大きく手を入れています。</p>
+  <ul class="highlights">
+    <li>乗り物を時代1〜9 × 陸・海・空・レールの表で整理。人工の乗り物は燃料、生き物は草を食べて走る</li>
+    <li>いかだ・帆船・蒸気船・蒸気機関車・木の荷車・自転車・蒸気自動車・潜水艇</li>
+    <li>乗れる恐竜・竜・ユニコーン・ペガサス・麒麟など、陸海空の生き物</li>
+    <li>鞍と整備の道具：付けると速く、曲がりやすくなる</li>
+    <li>どんなエンティティにも乗れる基盤（モブ同士の騎乗・2人乗り・乗ったまま次元を移る）とリード</li>
+    <li>ベルトコンベア（3段・上り下り・箱から流す・仕分け）と荷物トロッコ・駅のレール</li>
+    <li>2Dの地図（行った所を本物の色で描く）</li>
+    <li>方角に合わせて針が回るコンパス（座標・次元・構造物を指せる）</li>
+    <li>スキンの重ね着を立体に、肘・膝をなめらかに曲げる、左利きの設定</li>
+    <li>雨・雪の粒、次元ごとの空と色合い、筆で描いたような地形</li>
+    <li>看板の文字を開かずに読める、マイクラの看板・頭のスキンと互換</li>
+    <li>アクセシビリティの設定（字幕など）</li>
+    <li>エンティティをリージョンごとに保存（マイクラ 1.17 以降と同じ形）</li>
+    <li>沈む街の始まりのビル・沈んだ中央駅の地下ダンジョン・生存者の仮拠点</li>
+    <li>アイテムの説明を説明枠に</li>
+    <li>プロトコル v60→v65</li>
+  </ul>
+
+  <div class="divider"><span>&#10022;</span></div>
+
+  <section class="feature">
+    <h2>乗り物</h2>
+    <p class="subtitle">時代ごとに、陸・海・空</p>
+    <p>乗り物と乗れる生き物の速さを、時代（1〜9）と陸・海・空・レールの表で決めるようにしました。</p>
+    <table>
+      <thead><tr><th>種類</th><th>走らせ方</th><th>特徴</th></tr></thead>
+      <tbody>
+        <tr><td>人工の乗り物</td><td>燃料を持ち物から1つずつ使う（動いている間だけ）</td><td>同じ時代の生き物より少し速い</td></tr>
+        <tr><td>乗れる生き物</td><td>止まっている間に足もとの草を食べ、少し回復する</td><td>餌をやらなくても使える</td></tr>
+      </tbody>
+    </table>
+    <p>燃料は時代ごとに、木の棒 → 木炭 → 石炭 → 灯油 → 電池と変わります。</p>
+    <p>新しく加わった乗り物：</p>
+    <table>
+      <thead><tr><th>時代</th><th>陸</th><th>海</th><th>レール</th></tr></thead>
+      <tbody>
+        <tr><td>石器</td><td>木の荷車</td><td>いかだ（2人）</td><td></td></tr>
+        <tr><td>鉄器</td><td>自転車</td><td></td><td>トロッコ・荷物トロッコ</td></tr>
+        <tr><td>軽工業</td><td></td><td>帆船（3人）</td><td></td></tr>
+        <tr><td>重工業</td><td>蒸気自動車（2人）</td><td>蒸気船（4人）</td><td>蒸気機関車</td></tr>
+        <tr><td>超工業</td><td></td><td>潜水艇（2人・潜れる）</td><td></td></tr>
+      </tbody>
+    </table>
+    <p>乗り物は時代と同じ段の動力台で作ります（鞍は Lv1、レールは Lv3）。作り方の無かったボート・気球・飛行機・ヘリコプター・レールにも作り方を足しました。</p>
+  </section>
+
+  <div class="divider"><span>&#10022;</span></div>
+
+  <section class="feature">
+    <h2>乗れる生き物</h2>
+    <p class="subtitle">恐竜から伝説まで</p>
+    <p>イルカ・クジラ・ウミガメなどの既存の生き物に加え、俊足竜・三角竜・暴君竜・巨首竜・首長竜・海竜・古代亀・グリフォン・翼竜・ワイバーン・ユニコーン・大フクロウ・雷鳥・ペガサス・麒麟に乗れます。</p>
+    <table>
+      <thead><tr><th>場所</th><th>操作</th></tr></thead>
+      <tbody>
+        <tr><td>陸</td><td>普通に走る</td></tr>
+        <tr><td>海</td><td>ジャンプで浮き、しゃがみで潜る</td></tr>
+        <tr><td>空</td><td>ジャンプで昇り、しゃがみで降り、何もしなければ滑空する</td></tr>
+      </tbody>
+    </table>
+    <p>空を飛ぶ生き物に乗って天井へ突っ込んでも、頭上に空きが無ければそれ以上昇りません。</p>
+    <p><strong>鞍と整備の道具</strong>：生き物は鞍が無くても乗れますが、鞍を付けると速く、曲がりやすくなります。人工の乗り物には時代ごとの整備の道具（鉄器・工業・未来）を付けると速くなります。乗り物を壊すと付けていた物を落とします。</p>
+  </section>
+
+  <div class="divider"><span>&#10022;</span></div>
+
+  <section class="feature">
+    <h2>騎乗の基盤とリード</h2>
+    <p>どのエンティティにも乗れる共通の仕組みにしました。</p>
+    <ul class="plain">
+      <li>モブ同士の騎乗、ラクダの2人乗り、ボートやトロッコへの乗り込み（触れたモブが乗る）</li>
+      <li>席の位置は乗り物の向きで回り、曲がってもずれない</li>
+      <li>乗り物が倒れると乗り手はすぐ横へ降りる。生き物の乗り物から落ちた痛みは乗り手にも</li>
+      <li>プレイヤーが乗ったままポータルを通ると、乗り物ごと移る</li>
+      <li>座る姿勢の無いモブは、またがった高さで乗る</li>
+      <li><code>/ride</code> の対象が見つからない時は、分かるエラーを出す</li>
+    </ul>
+    <p><strong>リード</strong>：生き物を右クリックでつなぎ、柵に結べます。ちぎれにくく、保存されます。</p>
+  </section>
+
+  <div class="divider"><span>&#10022;</span></div>
+
+  <section class="feature">
+    <h2>物流</h2>
+    <p class="subtitle">ベルトコンベアと荷物トロッコ</p>
+    <p><strong>ベルトコンベア</strong>は、上に乗った物・生き物・プレイヤーを流れの向きへ運びます。</p>
+    <table>
+      <thead><tr><th>帯</th><th>時代</th><th>速さ</th><th>働き</th></tr></thead>
+      <tbody>
+        <tr><td>木の帯</td><td>1〜3</td><td>毎秒1.2メートル</td><td>運ぶ</td></tr>
+        <tr><td>鉄の帯</td><td>4〜6</td><td>毎秒2.4メートル</td><td>同じ物を持つ脇の箱へ仕分ける</td></tr>
+        <tr><td>磁力の帯</td><td>7〜9</td><td>毎秒3.6メートル</td><td>仕分け・壁を最大16メートル持ち上げる・段差の下へ静かに下ろす</td></tr>
+        <tr><td>仕分けの帯</td><td>4〜</td><td>毎秒2.4メートル</td><td>真下の箱にある物だけ右へ曲げる</td></tr>
+      </tbody>
+    </table>
+    <ul class="plain">
+      <li>帯の終わりの先に箱や加工の台があれば、そこへ入れます。</li>
+      <li>箱の前に置いた帯は、箱の中身を少しずつ流します。</li>
+      <li>どの帯も、1段上の帯へ階段のように上れます。</li>
+      <li>動力のフレームに触れた帯は、動力が届けば1.5倍速、届かなければ止まります。</li>
+      <li>しゃがんでいるプレイヤーは運ばれません。</li>
+    </ul>
+    <p><strong>荷物トロッコ</strong>（チェスト付き27枠・ホッパー付き5枠）は、感知レールで隣の箱から積み、作動レールで隣の箱へ下ろします。ホッパー付きは近くに落ちている物を吸い込みます。右クリックで箱と同じ画面を開けます（ホスト・ひとりの時）。</p>
+    <p><strong>列車</strong>：機関車の後ろに並べたトロッコは引かれます（機関車を含めて8両まで）。しゃがみ右クリックで連結を外せます。</p>
+  </section>
+
+  <div class="divider"><span>&#10022;</span></div>
+
+  <section class="feature">
+    <h2>地図とコンパス</h2>
+    <p>マップ画面に2Dの地図を足しました（3Dの俯瞰と切り替え）。行ったことのある所だけを、本物のブロックの色で描きます。マルチプレイでは、ホストが記録した範囲がゲストにも届きます。地図を開くと、プレイヤーが地図を広げて見下ろします。</p>
+    <p><strong>コンパス</strong>は8方向の絵になり、向いている方向に合わせて針が回ります。</p>
+    <table>
+      <thead><tr><th>指す先</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>既定</td><td>北</td></tr>
+        <tr><td>座標</td><td>マイクラの磁石石のコンパスと同じ形式（別の次元なら針が回る）</td></tr>
+        <tr><td>構造物</td><td>一番近いその構造物</td></tr>
+        <tr><td>帰る場所</td><td>復活地点</td></tr>
+        <tr><td>物語の行き先</td><td>沈む街の支給品</td></tr>
+      </tbody>
+    </table>
+    <p>行き先を覚えたコンパスを持つかアクセサリ欄に入れると、画面上の方角表示に印と距離が出ます。</p>
+  </section>
+
+  <div class="divider"><span>&#10022;</span></div>
+
+  <section class="feature">
+    <h2>見た目</h2>
+    <p class="subtitle">プレイヤーと生き物</p>
+    <table>
+      <thead><tr><th>項目</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>3Dスキン</td><td>帽子・上着・袖・ズボンの重ね着を、画素ごとの粒で立体に描く（32メートル以内）</td></tr>
+        <tr><td>関節</td><td>腕・脚・尻尾の節が、隙間なくなめらかに曲がる</td></tr>
+        <tr><td>利き手</td><td>左利きを選べる。手足の左右を Blockbench の標準にそろえた</td></tr>
+        <tr><td>姿勢</td><td>しゃがみ・水泳を直し、止まっている時は立ち泳ぎ</td></tr>
+        <tr><td>アニメ</td><td>飛ぶ・泳ぐ・走る・草を食べる、を動きに合わせて選ぶ。羽ばたきも出る</td></tr>
+        <tr><td>アニメーションテクスチャ</td><td>まばたきなどのコマ送りの絵に対応</td></tr>
+        <tr><td>ほかのプレイヤー</td><td>自分の画面と同じアニメで見える</td></tr>
+        <tr><td>光る部品</td><td>暗い所でも光る</td></tr>
+        <tr><td>生存者</td><td>プレイヤーのスキンをそのまま着る。見た目違いを追加</td></tr>
+      </tbody>
+    </table>
+    <p>ミミックとチェストを新しいモデルにしました。チェストの中は暗く、中身が見えません。</p>
+  </section>
+
+  <div class="divider"><span>&#10022;</span></div>
+
+  <section class="feature">
+    <h2>世界の見た目</h2>
+    <p class="subtitle">空・天気・色合い</p>
+    <ul class="plain">
+      <li>雨と雪を、カメラの周りに降る立体の粒にしました。屋根の下には降りません。</li>
+      <li>次元ごとに空・朝夕・色合いが変わります。地形は筆で描いたような柔らかい色になりました（模様を描かない設定もあります）。</li>
+      <li>水面と氷の映り込みを軽くしました。</li>
+      <li>鉄格子・サボテン・コンクリートパウダー・磨かれた安山岩の絵を描き直しました。</li>
+    </ul>
+  </section>
+
+  <div class="divider"><span>&#10022;</span></div>
+
+  <section class="feature">
+    <h2>看板と頭</h2>
+    <ul class="plain">
+      <li>近くの看板の文字を、開かなくても看板の上で読めます。</li>
+      <li>マイクラの看板の形式（4行・文字の色・光る文字・装飾・蝋引き・押した時のコマンド）を読めます。</li>
+      <li>プレイヤーの頭のブロックを、そのプレイヤーのスキンで描きます。</li>
+    </ul>
+  </section>
+
+  <div class="divider"><span>&#10022;</span></div>
+
+  <section class="feature">
+    <h2>ノスタルマキア</h2>
+    <ul class="plain">
+      <li><strong>始まりのビル</strong>：沈む街のスタート地点に、10階建てのビルのダンジョン。各階で下り方と戦い方が変わり、1階は水没、2階は船着き場です。順路の印・看板・屋上の柵があります。</li>
+      <li><strong>沈んだ中央駅</strong>：駅舎を作り直し、地下に水没した大ドームのダンジョンを足しました。</li>
+      <li><strong>生存者の仮拠点</strong>を作り込みました。</li>
+      <li>沈む街の支給品に、サバイバルナイフ・ハンドライト・行き先を指すコンパスを足しました。</li>
+      <li>西部の集落を立体砂漠の砂の海へ移しました。ぼちゃ教団の戦略本部を改修しました。</li>
+    </ul>
+  </section>
+
+  <div class="divider"><span>&#10022;</span></div>
+
+  <section class="feature">
+    <h2>遊びやすさ</h2>
+    <table>
+      <thead><tr><th>項目</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>画面を開いたまま歩く</td><td>インベントリなどを開いたまま移動できる（地図・Esc などは止まる）</td></tr>
+        <tr><td>次の目標</td><td>進捗の次の目標を右上に数秒出す</td></tr>
+        <tr><td>アイテムの説明</td><td>特殊な働きのあるアイテム（60種あまり）とブロックに、使い方を説明枠で書いた</td></tr>
+        <tr><td>アクセシビリティ</td><td>字幕（効果音の内容をアクションバーに）などを詳細設定から</td></tr>
+        <tr><td>シナリオ</td><td>本文を進捗と同じ文体と配色に。ベンチマークもシナリオ選択から</td></tr>
+        <tr><td>受信箱</td><td>お知らせを受け取る <code>/inbox</code></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="divider"><span>&#10022;</span></div>
+
+  <section class="feature">
+    <h2>戦い・コマンド・保存</h2>
+    <ul class="plain">
+      <li><strong>なぎ払い</strong>：範囲ダメージ増加の付いた武器で、周りの敵にも当たります。エンチャントに珍しさの重みが付きました。</li>
+      <li><strong>湧く敵の強さ</strong>を、種類ごとの強さから決めるようにしました（同じ次元でも弱い敵は弱く）。</li>
+      <li><strong>幽霊</strong>は日光で薄れます。</li>
+      <li><strong>セレクター</strong>の引数を広げました（name・座標と範囲・向き・level・scores・nbt・advancements など）。<code>/tick</code> を足しました。</li>
+      <li><strong>エンティティの保存</strong>を、マイクラ 1.17 以降と同じ「リージョンごとのファイル」にしました。読み込んだ場所の分だけをメモリに置きます。</li>
+      <li>描画距離の外のふつうのモブは止まります（名前を付けた個体などは除く）。</li>
+    </ul>
+  </section>
+
+  <div class="divider"><span>&#10022;</span></div>
+
+  <section class="feature">
+    <h2>性能</h2>
+    <table>
+      <thead><tr><th>項目</th><th>内容</th></tr></thead>
+      <tbody>
+        <tr><td>地形の生成</td><td>洞窟の生成を軽くした</td></tr>
+        <tr><td>構造物の独り言</td><td>描画が数百ミリ秒止まっていたのを根本から直した</td></tr>
+        <tr><td>名前の表示</td><td>GPU を待たせない</td></tr>
+        <tr><td>被弾の赤い光</td><td>fps によらず同じ長さ</td></tr>
+        <tr><td>SSAO</td><td>効果に比べて重いので外した</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="divider"><span>&#10022;</span></div>
+
+  <section class="feature">
+    <h2>その他の主な修正</h2>
+    <table class="bugfix">
+      <thead><tr><th>症状</th><th>修正</th></tr></thead>
+      <tbody>
+        <tr><td>#tick・/schedule の function がチャットを埋める</td><td>結果をチャットへ出さない</td></tr>
+        <tr><td>梯子を上り下りすると窒息し、タキヨンフィールドへ飛ばされる</td><td>窒息の判定を直した</td></tr>
+        <tr><td>カーペット・ハーフブロックで引っかかる</td><td>直した</td></tr>
+        <tr><td>はしごが壁と反対側に付く</td><td>向きを直した</td></tr>
+        <tr><td>チェストの蓋が逆に開く</td><td>アニメの向きを Blockbench に合わせた</td></tr>
+        <tr><td>時計を止めたワールドでアニメが止まる</td><td>アニメの時刻を世界の時計から分けた</td></tr>
+        <tr><td>上がふさがったチェストが開く</td><td>開かないようにした</td></tr>
+        <tr><td><code>/summon</code> の <code>IsBaby:1b</code> など、型の付いた NBT の値が効かない</td><td>読めるようにした</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="divider"><span>&#10022;</span></div>
+
+  <section class="feature">
+    <h2>既知の課題</h2>
+    <ul class="plain">
+      <li>荷物トロッコの中身は、マルチプレイのゲストからは開けません。</li>
+      <li>列車の連結を外した状態は保存されません。</li>
+      <li>3Dスキンは、人の多い場所での重さをまだ測っていません。</li>
+      <li>物語の、前の段階の選択肢を後から押すと、今の段階が進んでしまいます。</li>
+      <li>新しい乗り物の材料の量は仮の値です。</li>
+    </ul>
+  </section>
+
+  <footer class="protocol">Protocol v60 → v65</footer>
+</div>
+</body>
+</html>
