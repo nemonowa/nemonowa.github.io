@@ -1,7 +1,17 @@
 {
  "version": 1,
- "updatedAt": "2026-12-03T17:13:56Z",
+ "updatedAt": "2026-12-04T03:16:34Z",
  "comments": [
+  {
+   "at": "2026-12-04T03:16:34Z",
+   "author": "nemonowa",
+   "avatar": "https://avatars.githubusercontent.com/u/105987977?u=23131d45d139a8ee59bf987f1e069423fd684f0e&v=4",
+   "text": "こういう仕組みか、理解。fromGithub",
+   "url": "https://github.com/nemonowa/nemonowa.github.io/discussions/2#discussioncomment-20126243",
+   "where": "https://nemonowa.github.io/source/page/board/#chat",
+   "title": "雑談",
+   "group": "雑談"
+  },
   {
    "at": "2026-12-03T17:13:56Z",
    "author": "PrincessMelody",
