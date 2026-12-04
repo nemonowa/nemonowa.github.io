@@ -83,3 +83,15 @@
       hits.slice(0, 300).map(function (h) { return '<div class="hit"><a href="' + esc(h.u) + '">' + esc(h.t) + '</a><small>' + esc(h.d) + '</small></div>'; }).join('');
   }
 })();
+// /tp の座標の横に「地図」のリンクを付ける（ワールドの地図 map.html のその場所へ）。世界は直前の見出しで決める（ネザー・エンド、それ以外は地上）
+(function () {
+  if (document.getElementById('wmap')) return;
+  var dim = 'overworld';
+  document.querySelectorAll('#content h2, #content code.tp').forEach(function (el) {
+    if (el.tagName === 'H2') { dim = /ネザー/.test(el.textContent) ? 'the_nether' : /エンド/.test(el.textContent) ? 'the_end' : 'overworld'; return; }
+    var m = el.textContent.match(/\/tp\s+(-?[\d.]+)\s+(\S+)\s+(-?[\d.]+)/); if (!m) return;
+    var a = document.createElement('a'); a.className = 'tpmap'; a.textContent = '地図';
+    a.href = 'map.html#d=' + dim + '&x=' + Math.floor(+m[1]) + '&z=' + Math.floor(+m[3]) + '&s=2';
+    el.after(a);
+  });
+})();

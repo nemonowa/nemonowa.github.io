@@ -184,3 +184,13 @@ html[data-wk-theme=light] .wk{--mc-black:#000;--mc-dark_blue:#0000aa;--mc-dark_g
 .wk-edit a{color:var(--dim);text-decoration:none;border:1px solid var(--border);border-radius:4px;padding:2px 8px}
 .wk-edit a:hover{color:inherit;background:var(--panel)}
 .wk-comments{margin-top:40px;padding-top:8px;border-top:1px solid var(--border)}
+
+/* ワールドの地図（map.html） */
+.wk .wmap{position:relative;height:70vh;min-height:360px;border:1px solid var(--border);background:#0b1420;overflow:hidden;margin:1em 0}
+.wk .wmap canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.wk .wmap-bar{position:absolute;left:8px;top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;background:var(--panel);border:1px solid var(--border);padding:4px 8px}
+.wk .wmap-bar select,.wk .wmap-bar button{font:inherit;background:var(--input);color:var(--text);border:1px solid var(--border);padding:2px 8px;cursor:pointer}
+.wk .wmap-pos{font-family:"DM Mono",monospace;color:var(--dim);min-width:12em}
+.wk .wmap-pop{position:absolute;right:8px;bottom:8px;max-width:min(420px,calc(100% - 16px));background:var(--panel);border:1px solid var(--border);padding:8px 12px;font-size:13px}
+.wk .wmap-pop p{margin:.3em 0}.wk .wmap-pop code{display:block;margin:.3em 0;user-select:all}
+.wk a.tpmap{font-size:.8em;margin-left:.4em;white-space:nowrap}

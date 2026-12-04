@@ -6,6 +6,8 @@
       t: 'はじめに'
 - title: "世界"
   items:
+    - u: "map.html"
+      t: "ワールドの地図"
     - u: "areas.html"
       t: "エリア図鑑"
       sub:
