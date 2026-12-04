@@ -91,7 +91,7 @@
     if (el.tagName === 'H2') { dim = /ネザー/.test(el.textContent) ? 'the_nether' : /エンド/.test(el.textContent) ? 'the_end' : 'overworld'; return; }
     var m = el.textContent.match(/\/tp\s+(-?[\d.]+)\s+(\S+)\s+(-?[\d.]+)/); if (!m) return;
     var a = document.createElement('a'); a.className = 'tpmap'; a.textContent = '地図';
-    a.href = 'map.html#d=' + dim + '&x=' + Math.floor(+m[1]) + '&z=' + Math.floor(+m[3]) + '&s=2';
+    a.href = 'map.html#d=' + dim + '&x=' + Math.floor(+m[1]) + (isNaN(+m[2]) ? '' : '&y=' + Math.floor(+m[2])) + '&z=' + Math.floor(+m[3]) + '&s=1';
     el.after(a);
   });
 })();
