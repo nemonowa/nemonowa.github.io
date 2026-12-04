@@ -1,4 +1,4 @@
-// ワールドの地図（map.html）。画像は map/<世界>/iso/<段>/<tx>_<ty>.png（256×256。段 0 が原寸、1 つ上がるごとに半分）。
+// ワールドマップ（map.html）。画像は map/<世界>/iso/<段>/<tx>_<ty>.png（256×256。段 0 が原寸、1 つ上がるごとに半分）。
 // 画像は nexus.neo の axiom-blueprint-builder スキルの scripts/iso_tiles.mjs で作る。印は frames.html から読む。
 (function () {
   var box = document.getElementById('wmap'); if (!box) return;
@@ -62,7 +62,7 @@
     pop.hidden = false; pop.innerHTML = ''; var b = document.createElement('b'); b.textContent = m.name; pop.appendChild(b);
     if (m.text) { var p = document.createElement('p'); p.textContent = m.text; pop.appendChild(p); }
     var c = document.createElement('code'); c.textContent = m.tp; pop.appendChild(c);
-    var a = document.createElement('a'); a.href = 'frames.html'; a.textContent = 'フレーム図鑑で見る'; pop.appendChild(a);
+    var a = document.createElement('a'); a.href = 'frames.html'; a.textContent = 'フレーム一覧で見る'; pop.appendChild(a);
   }
   // 操作
   var drag = null, pts = {};
@@ -88,7 +88,7 @@
   box.querySelector('[data-act=label]').onchange = function (e) { showLabel = e.target.checked; draw(); };
   window.addEventListener('hashchange', goHash);
   new ResizeObserver(resize).observe(box);
-  // フレーム図鑑から印を読む（見出しで世界を分ける：ネザー・エンド、それ以外は地上）
+  // フレーム一覧から印を読む（見出しで世界を分ける：ネザー・エンド、それ以外は地上）
   function loadMarks() {
     return fetch('frames.html').then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
       var doc = new DOMParser().parseFromString(t, 'text/html'), dim = 'overworld';

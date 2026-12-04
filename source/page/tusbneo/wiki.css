@@ -134,12 +134,12 @@ html[data-wk-theme=light] .wk{--mc-black:#000;--mc-dark_blue:#0000aa;--mc-dark_g
 .mc-black{color:var(--mc-black)}.mc-dark_blue{color:var(--mc-dark_blue)}.mc-dark_green{color:var(--mc-dark_green)}.mc-dark_aqua{color:var(--mc-dark_aqua)}.mc-dark_red{color:var(--mc-dark_red)}.mc-dark_purple{color:var(--mc-dark_purple)}.mc-gold{color:var(--mc-gold)}.mc-gray{color:var(--mc-gray)}.mc-dark_gray{color:var(--mc-dark_gray)}.mc-blue{color:var(--mc-blue)}.mc-green{color:var(--mc-green)}.mc-aqua{color:var(--mc-aqua)}.mc-red{color:var(--mc-red)}.mc-light_purple{color:var(--mc-light_purple)}.mc-yellow{color:var(--mc-yellow)}.mc-white{color:var(--mc-white)}
 .mc-bold{font-weight:bold}.mc-italic{font-style:italic}.mc-underlined{text-decoration:underline}.mc-strikethrough{text-decoration:line-through}
 .mc-underlined.mc-strikethrough{text-decoration:underline line-through}
-.mc-obfuscated{filter:blur(2.5px);user-select:none}
+.mc-obfuscated{user-select:none;font-family:ui-monospace,Consolas,monospace}
 
 .wk .mob td small.slot{display:inline-block;min-width:2.2em;opacity:.65}
 .wk .mob td small.ench{color:var(--accent)}
 
-/* フレーム図鑑：島の一言 */
+/* フレーム一覧：島の一言 */
 .wk dl.isl{display:grid;grid-template-columns:minmax(8em,max-content) 1fr;gap:4px 16px;margin:.4em 0 1.6em}
 .wk dl.isl dt{font-weight:bold}
 .wk dl.isl dd{margin:0}
@@ -185,7 +185,7 @@ html[data-wk-theme=light] .wk{--mc-black:#000;--mc-dark_blue:#0000aa;--mc-dark_g
 .wk-edit a:hover{color:inherit;background:var(--panel)}
 .wk-comments{margin-top:40px;padding-top:8px;border-top:1px solid var(--border)}
 
-/* ワールドの地図（map.html） */
+/* ワールドマップ（map.html） */
 .wk .wmap{position:relative;height:70vh;min-height:360px;border:1px solid var(--border);background:#0b1420;overflow:hidden;margin:1em 0}
 .wk .wmap canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 .wk .wmap-bar{position:absolute;left:8px;top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;background:var(--panel);border:1px solid var(--border);padding:4px 8px}

@@ -22,7 +22,7 @@
     const note = document.createElement("p");
     note.style.cssText = "font-size:.85em;opacity:.8";
     note.innerHTML = '書き込む前に<a href="/source/page/rules/">利用規約・投稿のルール</a>を読んでください（GitHub のアカウントが要ります）。' +
-      '権利の侵害は<a href="/source/page/rules/#delete">削除の申し出</a>から。<a href="/source/page/board/">最近のコメント</a>';
+      '<a href="/source/page/board/">最近のコメント</a>';
     const g = document.createElement("script");
     g.src = "https://giscus.app/client.js";
     for (const [k, v] of Object.entries(GISCUS)) g.setAttribute(k, v);

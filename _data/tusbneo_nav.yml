@@ -1,15 +1,11 @@
 - title: "はじめに"
   items:
     - u: "index.html"
-      t: 'トップページ'
-    - u: "start.html"
       t: 'はじめに'
 - title: "世界"
   items:
     - u: "map.html"
-      t: "ワールドの地図"
-    - u: "areas.html"
-      t: "エリア図鑑"
+      t: "ワールドマップ"
       sub:
         - u: "area_spawn.html"
           t: '交易島・システム区画<small>スポーン</small>'
@@ -58,11 +54,11 @@
 - title: "資料"
   items:
     - u: "frames.html"
-      t: 'フレーム図鑑'
+      t: 'フレーム一覧'
     - u: "trades.html"
       t: '村人の取引'
     - u: "books.html"
-      t: '本・読み物'
+      t: '本とテキスト'
 - title: "解析"
   items:
     - u: "system.html"
@@ -78,7 +74,7 @@
           t: 'タグ一覧'
 - title: "その他"
   items:
-    - u: "l.html"
+    - u: "index.html#pages"
       t: 'ページ一覧'
     - u: "search.html"
       t: '検索'

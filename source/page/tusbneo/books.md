@@ -1,40 +1,28 @@
 ---
 layout: tusbneo
-title: "本・読み物"
-description: "本・読み物"
+title: "本とテキスト"
+description: "本とテキスト"
 ---
 
-<div class="crumb"><a href="index.html">トップ</a> &gt; 本・読み物</div>
+<div class="crumb"><a href="index.html">トップ</a> &gt; 本とテキスト</div>
 
-# 本・読み物
+# 本とテキスト
 
-ワールドに置かれた本 80 冊の全文。世界観・攻略のヒントが多い。
+ワールドに置かれた本 76 冊（物語の 2 冊は題名だけ）。世界観・攻略のヒントが多い。
 
-<ul class="toc"><li><a href="#b0">集団心理</a> <small>敗北者</small></li><li><a href="#b1">(untitled)</a> <small>None</small></li><li><a href="#b2">NEO固有エンチャント解説</a> <small>コマンダー</small></li><li><a href="#b3">嫌な予感</a> <small>朝桜</small></li><li><a href="#b4">超・作業台THE・シークレットレシピガイド</a> <small>ウルトラバイオレット</small></li><li><a href="#b5">禁則事項です</a> <small>風紀委員会秩序維持課</small></li><li><a href="#b6">知識の本 一</a> <small>先駆者</small></li><li><a href="#b7">印板の効果範囲について</a> <small>印板屋</small></li><li><a href="#b8">この世界の補足</a> <small>英雄・Aldious</small></li><li><a href="#b9">Woosigson</a> <small>EternalReality56</small></li><li><a href="#b10">羊の空に挑むために</a> <small>ウールクリミール</small></li><li><a href="#b11">ルール</a> <small>anminmakura</small></li><li><a href="#b12">SHORTCUT NEO</a> <small>nemo</small></li><li><a href="#b13">移動の書 NEO版 1.0</a> <small>ジェムス</small></li><li><a href="#b14">DEATH NOTE</a> <small>anminmakura</small></li><li><a href="#b15">GMbook 1.5</a> <small></small></li><li><a href="#b16">剣士スキル改変</a> <small>剣士の人</small></li><li><a href="#b17">忍者スキル改変</a> <small>忍者の人</small></li><li><a href="#b18">狩人スキル改変</a> <small>狩人の人</small></li><li><a href="#b19">白魔道士スキル改変</a> <small>白魔道士の人</small></li><li><a href="#b20">黒魔道士スキル改変</a> <small>黒魔道士の人</small></li><li><a href="#b21">召喚士スキル改変</a> <small>召喚士の人</small></li><li><a href="#b22">超・作業台パーフェクトガイド</a> <small>ラフト・スパーク</small></li><li><a href="#b23">このレシピがすごい！簡単作業台ガイド ①</a> <small>クラフター・モート</small></li><li><a href="#b24">このレシピがすごい！簡単作業台ガイド その2</a> <small>クラフター・モート</small></li><li><a href="#b25">誰かの日記</a> <small>ボロボロになって最後の方は読めない</small></li><li><a href="#b26">羊毛生産機の使い方</a> <small>W&amp;E社</small></li><li><a href="#b27">あいぺっと取扱説明書</a> <small>Prin&#x27;s Eye</small></li><li><a href="#b28">オマエ モ ハラ ヘッテルノカ？</a> <small>飢狼(がろー)</small></li><li><a href="#b29">宝の地図[神山]</a> <small>先駆者</small></li><li><a href="#b30">宝の地図[氷結]</a> <small>トカルト地下探検隊</small></li><li><a href="#b31">本家元ネタ分析帳</a> <small>三代目兵長六代目曹長</small></li><li><a href="#b32">アイの教科書</a> <small>狂信者</small></li><li><a href="#b33">伝説の三弓</a> <small>雷上動マスター</small></li><li><a href="#b34">クラフターがNEOに迷い込んだ件</a> <small>Mappy3150</small></li><li><a href="#b35">「ダンテ」の手記</a> <small>ギルドマスター「ダンテ」</small></li><li><a href="#b36">変態科学者「トリノ」の手記</a> <small>トリノ</small></li><li><a href="#b37">結界の外に興味はありませんか？</a> <small>オーパーツ収集人</small></li><li><a href="#b38">welcome</a> <small>入国審査官「ナポリ」</small></li><li><a href="#b39">TUSB NEO v12.2.k</a> <small>Ver2 アップデート！</small></li><li><a href="#b40">もっと！？ 超・作業台上級者向けガイド ～防具編～</a> <small>ラフト・スパーク</small></li><li><a href="#b41">エストレーヤ釣りのすすめ</a> <small>釣り堀管理人</small></li><li><a href="#b42">先駆者の書置き</a> <small>先駆者</small></li><li><a href="#b43">4k|||r4l-神々のe聖歌4-4k|||r</a> <small></small></li><li><a href="#b44">超・作業台チュートリアルガイド</a> <small>ラフト・スパーク</small></li><li><a href="#b45">超作業台neo</a> <small>先駆者</small></li><li><a href="#b46">空にあこがれた少年</a> <small>驕主悉縺ｮ蜀帝匱螳ｶ:縺ゅｋ縺ｦ</small></li><li><a href="#b47">秘伝の書</a> <small>名前が読み取れない</small></li><li><a href="#b48">「記憶」</a> <small>SK</small></li><li><a href="#b49">Mushroom underground world</a> <small>anminmakura</small></li><li><a href="#b50">ネオ&amp;ノワCH</a> <small>製作者</small></li><li><a href="#b51">鋼鉄の魔術師</a> <small>アイアン=カトリーナ</small></li><li><a href="#b52">Cloudear</a> <small>anminmakura</small></li><li><a href="#b53">systemkeeper</a> <small>CommonGM</small></li><li><a href="#b54">もしかして:</a> <small>先駆者</small></li><li><a href="#b55">Table Mountain</a> <small>anminmakura</small></li><li><a href="#b56">乗艦の誘い</a> <small>艦長</small></li><li><a href="#b57">*ワープした！ についての講義記録</a> <small>あわぴょい二等教授</small></li><li><a href="#b58">zutaboの</a> <small>Zutabo</small></li><li><a href="#b59">やばいクレーマーのTUSB</a> <small>kookun</small></li><li><a href="#b60">NEO STORY 1</a> <small>TUSB NEO</small></li><li><a href="#b61">NEO STORY 2</a> <small>TUSB NEO</small></li><li><a href="#b62">R&amp;D社</a> <small>時計</small></li><li><a href="#b63">ベッドバグについて</a> <small>ベッドバグを許さない協会会長</small></li><li><a href="#b64">記憶の最後</a> <small>兄</small></li><li><a href="#b65">トカルトコルデ漂流記2</a> <small>兄</small></li><li><a href="#b66">金床愛好家</a> <small>直属軍参謀</small></li><li><a href="#b67">トカルトコルデ漂流記1</a> <small>兄</small></li><li><a href="#b68">トカルトコルデ漂流記5</a> <small>兄</small></li><li><a href="#b69">天性蒼天症</a> <small>時計</small></li><li><a href="#b70">僕の世界について</a> <small>鬼畜の悪魔</small></li><li><a href="#b71">悪夢</a> <small>鬼畜の悪魔</small></li><li><a href="#b72">トカルトコルデ漂流記3</a> <small>兄</small></li><li><a href="#b73">あくなき夜に</a> <small>時計</small></li><li><a href="#b74">トカルトコルデ漂流記4</a> <small>兄</small></li><li><a href="#b75">製品番号H-29及びD-30に関しての文書</a> <small>時計</small></li><li><a href="#b76">自問自答</a> <small>時計</small></li><li><a href="#b77">イロジカル(※個人差があります。)</a> <small>時計</small></li><li><a href="#b78">脅威と蜃気楼</a> <small>時計</small></li><li><a href="#b79">死の宣告</a> <small>艦長と夜猫</small></li></ul>
+<ul class="toc"><li><a href="#b5">禁則事項です</a> <small>風紀委員会秩序維持課</small></li><li><a href="#b3">嫌な予感</a> <small>朝桜</small></li><li><a href="#b50">ネオ&amp;ノワCH</a> <small>製作者</small></li><li><a href="#b57">*ワープした！ についての講義記録</a> <small>あわぴょい二等教授</small></li><li><a href="#b38">welcome</a> <small>入国審査官「ナポリ」</small></li><li><a href="#b8">この世界の補足</a> <small>英雄・Aldious</small></li><li><a href="#b11">ルール</a> <small>anminmakura</small></li><li><a href="#b39">TUSB NEO v12.2.k</a> <small>Ver2 アップデート！</small></li><li><a href="#b53">systemkeeper</a> <small>CommonGM</small></li><li><a href="#b37">結界の外に興味はありませんか？</a> <small>オーパーツ収集人</small></li><li><a href="#b0">集団心理</a> <small>敗北者</small></li><li><a href="#b63">ベッドバグについて</a> <small>ベッドバグを許さない協会会長</small></li><li><a href="#b60">NEO STORY 1</a> <small>TUSB NEO</small></li><li><a href="#b61">NEO STORY 2</a> <small>TUSB NEO</small></li><li><a href="#b44">超・作業台チュートリアルガイド</a> <small>ラフト・スパーク</small></li><li><a href="#b22">超・作業台パーフェクトガイド</a> <small>ラフト・スパーク</small></li><li><a href="#b40">もっと！？ 超・作業台上級者向けガイド ～防具編～</a> <small>ラフト・スパーク</small></li><li><a href="#b4">超・作業台THE・シークレットレシピガイド</a> <small>ウルトラバイオレット</small></li><li><a href="#b23">このレシピがすごい！簡単作業台ガイド ①</a> <small>クラフター・モート</small></li><li><a href="#b24">このレシピがすごい！簡単作業台ガイド その2</a> <small>クラフター・モート</small></li><li><a href="#b45">超作業台neo</a> <small>先駆者</small></li><li><a href="#b34">クラフターがNEOに迷い込んだ件</a> <small>Mappy3150</small></li><li><a href="#b16">剣士スキル改変</a> <small>剣士の人</small></li><li><a href="#b17">忍者スキル改変</a> <small>忍者の人</small></li><li><a href="#b18">狩人スキル改変</a> <small>狩人の人</small></li><li><a href="#b19">白魔道士スキル改変</a> <small>白魔道士の人</small></li><li><a href="#b20">黒魔道士スキル改変</a> <small>黒魔道士の人</small></li><li><a href="#b21">召喚士スキル改変</a> <small>召喚士の人</small></li><li><a href="#b2">NEO固有エンチャント解説</a> <small>コマンダー</small></li><li><a href="#b7">印板の効果範囲について</a> <small>印板屋</small></li><li><a href="#b6">知識の本 一</a> <small>先駆者</small></li><li><a href="#b32">アイの教科書</a> <small>狂信者</small></li><li><a href="#b26">羊毛生産機の使い方</a> <small>W&amp;E社</small></li><li><a href="#b27">あいぺっと取扱説明書</a> <small>Prin&#x27;s Eye</small></li><li><a href="#b41">エストレーヤ釣りのすすめ</a> <small>釣り堀管理人</small></li><li><a href="#b33">伝説の三弓</a> <small>雷上動マスター</small></li><li><a href="#b10">羊の空に挑むために</a> <small>ウールクリミール</small></li><li><a href="#b31">本家元ネタ分析帳</a> <small>三代目兵長六代目曹長</small></li><li><a href="#b47">秘伝の書</a> <small>名前が読み取れない</small></li><li><a href="#b28">オマエ モ ハラ ヘッテルノカ？</a> <small>飢狼(がろー)</small></li><li><a href="#b56">乗艦の誘い</a> <small>艦長</small></li><li><a href="#b66">金床愛好家</a> <small>直属軍参謀</small></li><li><a href="#b51">鋼鉄の魔術師</a> <small>アイアン=カトリーナ</small></li><li><a href="#b42">先駆者の書置き</a> <small>先駆者</small></li><li><a href="#b54">もしかして:</a> <small>先駆者</small></li><li><a href="#b29">宝の地図[神山]</a> <small>先駆者</small></li><li><a href="#b30">宝の地図[氷結]</a> <small>トカルト地下探検隊</small></li><li><a href="#b49">Mushroom underground world</a> <small>anminmakura</small></li><li><a href="#b52">Cloudear</a> <small>anminmakura</small></li><li><a href="#b55">Table Mountain</a> <small>anminmakura</small></li><li><a href="#b9">Woosigson</a> <small>EternalReality56</small></li><li><a href="#b35">「ダンテ」の手記</a> <small>ギルドマスター「ダンテ」</small></li><li><a href="#b36">変態科学者「トリノ」の手記</a> <small>トリノ</small></li><li><a href="#b25">誰かの日記</a> <small>ボロボロになって最後の方は読めない</small></li><li><a href="#b48">「記憶」</a> <small>SK</small></li><li><a href="#b64">記憶の最後</a> <small>兄</small></li><li><a href="#b46">空にあこがれた少年</a> <small>驕主悉縺ｮ蜀帝匱螳ｶ:縺ゅｋ縺ｦ</small></li><li><a href="#b67">トカルトコルデ漂流記1</a> <small>兄</small></li><li><a href="#b65">トカルトコルデ漂流記2</a> <small>兄</small></li><li><a href="#b72">トカルトコルデ漂流記3</a> <small>兄</small></li><li><a href="#b74">トカルトコルデ漂流記4</a> <small>兄</small></li><li><a href="#b68">トカルトコルデ漂流記5</a> <small>兄</small></li><li><a href="#b62">R&amp;D社</a> <small>時計</small></li><li><a href="#b69">天性蒼天症</a> <small>時計</small></li><li><a href="#b73">あくなき夜に</a> <small>時計</small></li><li><a href="#b75">製品番号H-29及びD-30に関しての文書</a> <small>時計</small></li><li><a href="#b76">自問自答</a> <small>時計</small></li><li><a href="#b77">イロジカル(※個人差があります。)</a> <small>時計</small></li><li><a href="#b78">脅威と蜃気楼</a> <small>時計</small></li><li><a href="#b70">僕の世界について</a> <small>鬼畜の悪魔</small></li><li><a href="#b71">悪夢</a> <small>鬼畜の悪魔</small></li><li><a href="#b43">4k|||r4l-神々のe聖歌4-4k|||r</a> <small></small></li><li><a href="#b58">zutaboの</a> <small>Zutabo</small></li><li><a href="#b59">やばいクレーマーのTUSB</a> <small>kookun</small></li><li><a href="#b79">死の宣告</a> <small>艦長と夜猫</small></li><li><a href="#b1">(untitled)</a> <small>None</small></li></ul>
 
-<h2 id="b0">集団心理</h2>
+<h2 id="b5">禁則事項です</h2>
 
-<p class="note">著：敗北者　場所：(-52, 53, -113)</p>
+<p class="note">著：風紀委員会秩序維持課　場所：(-13, 10, 2)</p>
 
-<div class="bpage"><span class="mc-bold">そりゃあさ、俺が悪いよ。<br>全く知らない奴だけど叩いたらどんな反応するかなｗって興味本位で叩いたらさ、集団で叩き返してくるじゃん。</span></div>
+<div class="bpage"><span class="mc-green mc-bold">TUSBneo</span>は<span class="mc-aqua mc-bold mc-underlined">無限の自由度と選択肢</span>が魅力のゲームです。<br>しかし楽しむための<span class="mc-red mc-bold">ルール</span>があるので始めに記載しておきます。</div>
 
-<div class="bpage"><span class="mc-bold">何？その集団心理は。全員一緒じゃないと気が済まないんか？1度の失敗は許されないんか？正義の元なら何してもいいんか？本当嫌いだわ豚ども。<br></span><span class="mc-bold mc-underlined">なんか半分ゾンビだし</span></div>
+<div class="bpage"><span class="mc-dark_red mc-bold mc-underlined">禁則事項</span><br>・チート及びクリエイティブモードの使用<br>・内部データの書き換え<br>・X回路区域(クラウディア初期地点直下の虹の中)への進入<br>・ネザーポータル自己作成等による、想定されたエントランス以外でのディメンション侵入<br>・ネザーアスレでのスキル使用<br>・バリアのすり抜け</div>
 
-<h2 id="b1">(untitled)</h2>
+<div class="bpage"><span class="mc-bold">・残留ポーションから効果付きの矢の作成<br>・エリトラのリペアコスト帳消しバグの悪用<br>・ADV鶴橋への効率強化エンチャント付与<br>・持ち込み、持ち出し禁止エリアのアイテムの密輸、強奪</span><br><br><span class="mc-dark_gray mc-underlined">☆初見の楽しみを奪う過度なネタバレ(SNSでは </span><span class="mc-green mc-underlined">#TUSBneo</span><span class="mc-dark_gray mc-underlined"> のタグをつけてほしいです)</span></div>
 
-<p class="note">著：None　場所：(-43, 61, -56)</p>
-
-<div class="bpage">???「TUSBerがお腹がすいたらどこに行くか？そのくらい簡単に読めることです。ここの食料はすべて私が頂きます。え？あなたたちですか？腐肉でも食べればいいんじゃないですか？？？」</div>
-
-<div class="bpage">damn it</div>
-
-<h2 id="b2">NEO固有エンチャント解説</h2>
-
-<p class="note">著：コマンダー　場所：(-12, 135, -57)</p>
-
-<div class="bpage"><span class="mc-gold mc-bold mc-italic">「魂の共鳴」</span><br>アイテムが奈落死をも超克してついてくるエンチャント。<br>詳細<br>アイテムを持っていると1分以内にチャット欄にそのアイテムと「共鳴」したことを知らせるコールが流れる。共鳴状態でそのアイテムを持ったまま死ぬとアイテムはドロップせず、持ったままリスポーンできる。</div>
-
-<div class="bpage"><span class="mc-dark_red mc-bold mc-italic">注意</span><br>1/100の確率で共鳴中でもロストしてしまう可能性があります(無駄死はしないようにね)<br>共鳴前に死ぬとドロップしないのでロストしてしまいます。</div>
+<div class="bpage"><span class="mc-bold">以上をTUSB NEOでは非正規攻略手段とみなしています。これらの不正は無しでお楽しみください。なお以上の行為を検知した場合</span><span class="mc-red mc-bold mc-underlined">ワールドへのペナルティ</span>が発動する場合があります。<br><br>なお完全攻略を達成した後はこれらの制限は消滅します。<br><span class="mc-light_purple mc-bold">楽しんでね！</span></div>
 
 <h2 id="b3">嫌な予感</h2>
 
@@ -88,6 +76,206 @@ description: "本・読み物"
 
 <div class="bpage"><span class="mc-bold mc-italic">「</span><span class="mc-dark_purple mc-bold mc-italic">………終焉ヲ告ゲニ来タ</span>」</div>
 
+<h2 id="b50">ネオ&amp;ノワCH</h2>
+
+<p class="note">著：製作者　場所：(-2877, 47, -2519)</p>
+
+<div class="bpage">もしMAPが楽しいと思ったら<span class="mc-dark_red mc-bold mc-underlined">チャンネル登録</span>してね！<br>マインクラフトの配布マップやコマンド関係、特にTUSBの動画を投稿するチャンネルです。<br>メインキャラクターは<span class="mc-light_purple">nemo</span>と<span class="mc-blue">nowa</span>で、ゆっくり実況の動画が多いです。<br>たまにボイスロイドの<span class="mc-gold">東北きりたん</span>に声を借りて配信もしてます。<br><br> </div>
+
+<h2 id="b57">*ワープした！ についての講義記録</h2>
+
+<p class="note">著：あわぴょい二等教授　場所：(-2853, 61, -2476)</p>
+
+<div class="bpage">やぁやぁ、諸君集まっているようだな。<br>今日も講義を始めようか。<br>今回のテーマは・・・<br><br>敵のテレポート、ワープについてだ。</div>
+
+<div class="bpage">君たち、此処に来ているってことは、mobの行動に興味を示し、あの地獄の中mobを観察し続けてきたのだろう。そんな君たちの大きな疑問の１つであろうテレポートについて、説明しようじゃないか。</div>
+
+<div class="bpage">まず基本事項の確認だ。mobの行動パターンには種類がある。スキルを発動、またはテレポートする。基本的にはこの２つだ。スキルのほうは、前回の講義でふれたと思うから、みんな分かっているだろう。<br>おい、奥のお前！眠そうな顔をするんじゃない！</div>
+
+<div class="bpage">コホン。では、テレポートについて説明しよう。テレポート・・・ワープとも言うが、これを発動したmobはプレイヤーの座標まで瞬間移動する。ワープが失敗する条件は、距離が遠すぎてプレイヤーを見失うときのみ。それ以外は成功するといってよい。</div>
+
+<div class="bpage">まぁ発展内容として亜空間を使った転移術式の場合、距離は関係なくなるんだがな・・・。これは今の君たちには難しすぎるからな。気になった人だけ調べてこい。</div>
+
+<div class="bpage">テレポートは、接敵しているプレイヤーから見ても、客観的に見ても、テレポートを発動してから一瞬で移動する。テレポート中のmobのカメラに映らない・・・消失時間は限りなく短い。ちなみに、スーパースローカメラであればテレポートの瞬間をとらえることも可能だ。</div>
+
+<div class="bpage">だが現時点ではテレポート中にどこにmobが存在しているのかは不明だし、テレポートの瞬間にどんな行動をしているかは分かっていない。<br>ほんとこれには学者も頭を悩ませていてな・・・。<br>何か仮説が思い浮かんだものはすぐに私に相談するように。</div>
+
+<div class="bpage">有力な仮説には、マナの消費によってmobの体を粒子レベルに分解したのち、プレイヤー座標に量子力学による量子テレポーテーションを用いて瞬間移動し、再度体を構築しているという説や、空間を捻じ曲げてmobの座標とプレイヤーの座標を結合して、移動している説も存在するが、真相は謎のままだ。</div>
+
+<div class="bpage">だから、とりあえず覚えることは、テレポート発動によって即座にプレイヤー座標へ移動する、これだけである。<br><br>さて、これまでは全体としてみたときのmobのテレポートのことだったが、今回はもっとクローズアップして具体的なmobたちで考えていこう。</div>
+
+<div class="bpage">例えば、スレイヤー。忍者であるこのmobなら、テレポートすることにも異議はないっていうのが学会の意見だ。さすが忍者汚いという主観を元に、最後までテレポートではないと否定し続けた学者もいたが、まあ無視していいだろう。</div>
+
+<div class="bpage">次に、防衛回路たち。彼らにも種類があるが、全種類テレポートが可能である。これは、トカルトコルデのオーバーテクノロジーによるものだというのが通説だな。防衛回路の出現地点は赤石遺跡やコマブロ遺跡など、比較的未知の技術の使われた場所であるため、技術力が高かったことからテレポートができるという説が有力だ。</div>
+
+<div class="bpage">さて、今度はみんな大好きなmobだ。<br>まあまあ、そう焦るな。興奮する気持ちもわかるが、落ち着いて話を聞きなさい</div>
+
+<div class="bpage">そう、アイ族・・・！<br>かわいい。<br><br>・・・おっと失礼つい見惚れてしまった。話を戻そう<br><br>アイ族にはいまだテレポートが可能な有力な仮説は存在しない。いろんな説があるが、私は可愛いからテレポートできる説を推している。</div>
+
+<div class="bpage">この説のメリットは、ほかのmobにも流用できる点だ。例えば、ギンガミ。あいつはエフェクトが綺麗だからテレポート可能だといえる。綺麗とかわいいはほぼ一緒だろう。細かいことを気にしたら負けだ。<br>逆に、ススガミはワープしない。あんな煤をまき散らすブスメンがテレポートしてきてもキモイだけだろ？</div>
+
+<div class="bpage">次は魔術師たちの魔法だ。虚空の魔術師の魔法も、ワープする。これは比較的イメージしやすいだろう。基礎魔法物理学をさらっと習った君たちなら、容易に理解できるはずだ。生憎と私はそちらの勉強が出来ていなくてね。詳細はほかの教授に聞いてくれ。</div>
+
+<div class="bpage">次に奇抜な見た目のBUGたち。彼らは、亜空間発生によるシステムホールを突いた、こちらの世界では説明不可能なテレポートだと言われている。そうでも言わないと、あんな見た目になる理由がつかない。<br>まったく、ほんとどうなっているんだ・・・</div>
+
+<div class="bpage">・・・おおっと、今日は短縮日課か。しょうがない。あとは流しで話すぞ。<br><br>魔弾の射手や皇子も、トカルトの技術と魔法の理論をフルに活用したテレポートだと言われている。何でもブーリが彼らに教えている瞬間を抑えた写真があると噂されている。</div>
+
+<div class="bpage">深淵様、深淵ノ王は、深淵ノ使者であるがゆえテレポートなど容易いことだろう。こっちは、ほかのスキルのほうが魅力的なせいで、研究してる人間が少ないんだ。あとは<br>キーンコーンカーンコーン<br><br>鳴ってしまったか。</div>
+
+<div class="bpage">まあ、そういうわけで今回の講義は以上とする。最後のほうが駆け足になってしまってすまなかった。次回講義冒頭、軽く補足説明をするかもしれない。<br><br>次回は、モブたちの装備や攻撃力について説明する。テストに出すことの多い重要単元だから、決してサボることのないように！</div>
+
+<h2 id="b38">welcome</h2>
+
+<p class="note">著：入国審査官「ナポリ」　場所：(-2460, 90, 1744)</p>
+
+<div class="bpage">商人の本拠地にようこそ！<br>インスペクターのナポリだ<br>ギルドマスターに代わり歓迎するよ。<br><br>招待状型転移装置は先ほど拝見した<br>帰りの船は間違えないようにな<br>行きと同じ船に乗れば手ぶらで帰れるさ</div>
+
+<div class="bpage">ところで、この場所は初めてかな？<br>見ての通り商人のハブになってる<br>この屋上が空港みたいなありさまだ<br><br>それから一つ忠告だ。<br>結界の外には絶対でるな。<br><span class="mc-underlined">この世界は狂ってる。</span></div>
+
+<div class="bpage">これは比喩じゃない、<br>本当に人を選ぶ無慈悲な世界なんだ。<br>ただ安心しろ、結界内は安全だ。<br><br>最近、結界が不安定らしいが<br>それは隣のビルの「トリノ」の担当だ<br>F2の連絡通路から行ってみるといい</div>
+
+<div class="bpage">より深い話を聞きたいなら<br>ギルドマスター「ダンテ」様だな<br>F1のVIPルームに立ち入れたらの話だな</div>
+
+<h2 id="b8">この世界の補足</h2>
+
+<p class="note">著：英雄・Aldious　場所：(-1533, 4, -2046)</p>
+
+<div class="bpage">この世界に来たならもう見てると 思うんだけど、その足元の祭壇からは この世界を探索する上で大きな力 となる、<br>【<span class="mc-gold mc-bold">スーパーシープ</span><span class="mc-black">】</span> が 定期的に湧くんだ。 彼らは重力の影響を受けにくく <span class="mc-blue mc-bold">ペガサス</span>のように君たちを 目的地まで運んでくれる ことだろう。</div>
+
+<div class="bpage">しかしそんな 彼らに頼る上でも<span class="mc-dark_red mc-underlined">注意点</span>が いくつかある。彼らは基本的に脆く 敵の攻撃はもちろん自分の脚力で 飛び上がった際の着地エネルギー ですらダメージを負う 幸い彼らは倒れても復活はするが <span class="mc-bold">荒い扱い方は出来ないだろう</span></div>
+
+<div class="bpage"><span class="mc-black">祭壇は各地の島に 設置されているようだ。 探すのもいいかもしれない。 そしてこの世界は 少し特殊な性質を持っているようだ この世界に来てから気づいたが </span><span class="mc-blue mc-underlined">自作できる防具やツール等は 使えないみたいなんだ</span><span class="mc-black">。 どういう原理かは分からないが </span><span class="mc-red">装備したり手に持つことで ぽっかり消えてしまう</span><span class="mc-black">。</span></div>
+
+<div class="bpage">そして最後に耳寄りな情報だ この世界は<span class="mc-dark_red mc-bold">死んでも魂が乖離しない 方法</span>があるらしい。それが島の各地隠されている【<span class="mc-gold mc-bold">星の羊毛</span>】というアイテムだ これを所持していることで奈落に落ちようが矢に射抜かれようがこの世界に魂を留めることができるらしい。健闘を祈る。 <span class="mc-black mc-bold mc-italic">ウールディアス</span></div>
+
+<h2 id="b11">ルール</h2>
+
+<p class="note">著：anminmakura　場所：(-1897, 83, -136)</p>
+
+<div class="bpage">_____ __  ______  ___ ____<br> ________      ________ __<br> ____    _____    _____  _<br>   __      _        ___   <br><br>〜ようこそ、雲の王国へ〜<br>____________EX Dungeon____<br> ___     ___     ____  __ <br>______   ________   __ _ _<br>  __________  ________ ___<br>__________  _____________</div>
+
+<div class="bpage">この世界を楽しむに当たっての「ルール」があります<br><br>   1. ベットで寝ない。<br>   (戻れなくなるので)<br>   2. 移動手段は<br>      エンダーパールで。<br>   (アドベンチャーにした<br>   意味でもある)<br>   <br>以上の点に注意し、<br>  全力で楽しむ事。<br>  &gt;&gt;はい   YES    OK</div>
+
+<h2 id="b39">TUSB NEO v12.2.k</h2>
+
+<p class="note">著：Ver2 アップデート！　場所：(-2482, 100, 1795)</p>
+
+<div class="bpage"><span class="mc-dark_blue mc-bold">アプデ内容まとめ</span><br><br><span class="mc-blue mc-bold mc-underlined">・ENDの大改変</span><span class="mc-blue mc-bold"><br>・全てのマイナーアプデ含まれたバグを修正<br>・その他TUSBneoサーバーでこれまでに報告された全てのバグ修正<br>・テクスチャのアップデート<br>・ルートテーブルの改編<br>・アップデートエリアの完成</span><br> </div>
+
+<div class="bpage"><span class="mc-blue mc-bold">・スキル設定場の大改変<br>・ストラクチャーデータの追加<br>・村人の追加修正と村人バックアップエリアの追加<br>・通常世界、ネザー、トカルト、大図書館、亜空間の改変<br>・ワールドオプション(防具縛り)の最適化<br>・攻略率表示の修正</span><br> </div>
+
+<div class="bpage"><span class="mc-blue mc-bold">・村人交易の見直し<br>・スキルの追加、調整<br>・印判の大量追加<br>・超作業代の大量追加<br>・一部島のスポナーの見直し<br>・一部島の報酬見直し<br>・予期していないフレームの削除<br>etc….</span></div>
+
+<h2 id="b53">systemkeeper</h2>
+
+<p class="note">著：CommonGM　場所：(-2882, 54, -2494)</p>
+
+<div class="bpage"><span class="mc-dark_blue mc-bold mc-underlined">*世界は秩序を取り戻した</span><br><br>TUSB玄人はこんなフレーズを聞いたことがあるかもしれない。<br><span class="mc-red mc-bold">SystemKeeper</span>という名前のアーマースタンドは、この世界の理を司るX回路区域のセーフティーネット。<br>彼とその下にあるコマンド群によってTUSBの秩序は保たれてきた。<br><br> </div>
+
+<div class="bpage">mob達の代表深淵王なら、<br>システムの王はSystemKeeperであろう。<br><br>そんな彼はプレイヤーに気づかれすらしないまま、常時読み込みチャンクのX回路区域のクモの巣の中で何万回と繰り返されるera12を無心に管理してきた。<br>あの日までは...<br><br> </div>
+
+<h2 id="b37">結界の外に興味はありませんか？</h2>
+
+<p class="note">著：オーパーツ収集人　場所：(-2471, 90, 1744)</p>
+
+<div class="bpage"><span class="mc-bold">外には異世界や別時代の危険な存在が転移してくるように、別世界の貴重品が散在しています。<br>私はその中でもera9のオーパーツを収集しています。<br><br>貴方には我々のような制約がないので、終焉の地での決着の後、結界の外を、本当の亜空間を知ることでしょう。その時までご贔屓に</span></div>
+
+<h2 id="b0">集団心理</h2>
+
+<p class="note">著：敗北者　場所：(-52, 53, -113)</p>
+
+<div class="bpage"><span class="mc-bold">そりゃあさ、俺が悪いよ。<br>全く知らない奴だけど叩いたらどんな反応するかなｗって興味本位で叩いたらさ、集団で叩き返してくるじゃん。</span></div>
+
+<div class="bpage"><span class="mc-bold">何？その集団心理は。全員一緒じゃないと気が済まないんか？1度の失敗は許されないんか？正義の元なら何してもいいんか？本当嫌いだわ豚ども。<br></span><span class="mc-bold mc-underlined">なんか半分ゾンビだし</span></div>
+
+<h2 id="b63">ベッドバグについて</h2>
+
+<p class="note">著：ベッドバグを許さない協会会長　場所：(17, 14, 5)</p>
+
+<div class="bpage">エリトラが開かなくなったりベッドから起き上がれなくなるバグがあります<br>エンドゲートウェイポータルに入ったりネザーアスレに入ったらリログしましょう<br>ベッドから起き上がれなくなったらマイクラ自体を一度落としてください</div>
+
+<h2 id="b60">NEO STORY 1</h2>
+
+<p class="note">著：TUSB NEO　場所：(-2721, 56, 197)</p>
+
+<p class="hidden-book">物語の内容なので、ここには載せていません。ゲームの中で読んでください。</p>
+
+<h2 id="b61">NEO STORY 2</h2>
+
+<p class="note">著：TUSB NEO　場所：(-2721, 56, 197)</p>
+
+<p class="hidden-book">物語の内容なので、ここには載せていません。ゲームの中で読んでください。</p>
+
+<h2 id="b44">超・作業台チュートリアルガイド</h2>
+
+<p class="note">著：ラフト・スパーク　場所：(-2739, 93, -362)</p>
+
+<div class="bpage"><span class="mc-dark_green mc-bold">⬢ 草 x5</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">蔦・・・・・・・1</span><br><br><br><span class="mc-gold mc-italic">ｽﾊﾟｰｸ氏の一言ｺﾒﾝﾄ</span><span class="mc-gold"><br></span><span class="mc-gold mc-italic">草を破壊すると種が出る。</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-dark_green">███</span><br>          <span class="mc-white">█</span><span class="mc-dark_green">█</span><span class="mc-white">█</span><br>          <span class="mc-white">█</span><span class="mc-dark_green">█</span><span class="mc-white">█</span></div>
+
+<div class="bpage"><span class="mc-gold mc-bold">⬢ 枯れ木 x5</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">種・・・・・・・1</span><br><br><br><span class="mc-gold mc-italic">ｽﾊﾟｰｸ氏の一言ｺﾒﾝﾄ</span><span class="mc-gold"><br></span><span class="mc-gold mc-italic">枯れ木を破壊すると棒。</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-white">█</span><span class="mc-dark_green">█</span><span class="mc-white">█</span><br>          <span class="mc-dark_green">███</span><br>          <span class="mc-white">█</span><span class="mc-dark_green">█</span><span class="mc-white">█</span></div>
+
+<div class="bpage"><span class="mc-gray mc-bold">⬢ ガラス</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-gray">█</span><span class="mc-dark_gray">ガラス瓶・・・・1</span><br><br><br><span class="mc-gold mc-italic">ｽﾊﾟｰｸ氏の一言ｺﾒﾝﾄ</span><span class="mc-gold"><br></span><span class="mc-gold mc-italic">エコロジー。</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-gray">█</span><span class="mc-white">█</span><span class="mc-gray">█</span><br>          <span class="mc-white">███</span><br>          <span class="mc-gray">█</span><span class="mc-white">█</span><span class="mc-gray">█</span></div>
+
+<div class="bpage"><span class="mc-dark_purple mc-bold">⬢ 苦汁 x8</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">草・・・・・・・1</span><br><span class="mc-gray">█</span><span class="mc-dark_gray">ガラス瓶・・・・1</span><br><br><span class="mc-gold mc-italic">ｽﾊﾟｰｸ氏の一言ｺﾒﾝﾄ</span><span class="mc-gold"><br></span><span class="mc-gold mc-italic">おいしくないです。</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-gray">███</span><br>          <span class="mc-gray">█</span><span class="mc-dark_green">█</span><span class="mc-gray">█</span><br>          <span class="mc-gray">███</span></div>
+
+<div class="bpage"><span class="mc-gray mc-bold">⬢ ウールピッケル</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_red">█</span><span class="mc-dark_gray">棒・・・・・・・・1</span><br><span class="mc-gray">█</span><span class="mc-dark_gray">薄灰色の羊毛・・・5</span><br><br><span class="mc-gold mc-italic">ｽﾊﾟｰｸ氏の一言ｺﾒﾝﾄ</span><span class="mc-gold"><br></span><span class="mc-gold mc-italic">振るのが遅い。</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-gray">███</span><br>          <span class="mc-white">█</span><span class="mc-dark_red">█</span><span class="mc-white">█</span><br>          <span class="mc-white">█</span><span class="mc-dark_red">█</span><span class="mc-white">█</span></div>
+
+<div class="bpage"><span class="mc-dark_gray mc-bold">⬢</span><span class="mc-dark_gray mc-bold mc-italic"> ﾗﾌﾄ・ｽﾊﾟｰｸの出版経歴</span><br><span class="mc-bold mc-strikethrough">                      </span><br>初<span class="mc-gold">超・作業台ﾊﾟｰﾌｪｸﾄｶﾞｲﾄﾞ</span><br>次<span class="mc-dark_green">超・作業台ﾁｭｰﾄﾘｱﾙｶﾞｲﾄﾞ</span><br>・<br>・<br>終<span class="mc-red">超・作業台上級者ｶﾞｲﾄﾞ</span><span class="mc-dark_red mc-italic">※1</span><br><span class="mc-dark_red mc-italic">※1・・・絶版</span><br><span class="mc-bold mc-strikethrough">                      </span><br><span class="mc-gold mc-bold">⬢</span><span class="mc-gold mc-bold mc-italic"> </span><span class="mc-gold">最後に</span><br><span class="mc-gold">   この本を気に入った<br>   のならば、他の本も<br>   読んでみよう！</span></div>
+
+<h2 id="b22">超・作業台パーフェクトガイド</h2>
+
+<p class="note">著：ラフト・スパーク　場所：(-1896, 6, -76)</p>
+
+<div class="bpage"><span class="mc-dark_gray mc-bold">⬢ チェーン装備</span><span class="mc-dark_gray"><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_gray">█砂利・・・・1<br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方 </span>防具一式<br><span class="mc-white">     ███   </span> <span class="mc-dark_gray">███</span><br><span class="mc-dark_gray">     █</span><span class="mc-white">█</span><span class="mc-dark_gray">█   </span> <span class="mc-dark_gray">█</span><span class="mc-white">█</span><span class="mc-dark_gray">█</span><br><span class="mc-dark_gray">     █</span><span class="mc-white">█</span><span class="mc-dark_gray">█   </span> <span class="mc-dark_gray">█</span><span class="mc-white">█</span><span class="mc-dark_gray">█</span><br><br><span class="mc-dark_gray">     █</span><span class="mc-white">█</span><span class="mc-dark_gray">█   </span> <span class="mc-dark_gray">███</span><br><span class="mc-dark_gray">     ███   </span> <span class="mc-dark_gray">█</span><span class="mc-white">█</span><span class="mc-dark_gray">█</span><br><span class="mc-dark_gray">     ███   </span> <span class="mc-white">███</span></div>
+
+<div class="bpage"><span class="mc-dark_green mc-bold">⬢ エーテルカプセル x9</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">エーテル・・・・1<br><br><br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-dark_green">███</span><br>          <span class="mc-dark_green">███</span><br>          <span class="mc-dark_green">███</span></div>
+
+<div class="bpage"><span class="mc-dark_green mc-bold">⬢ H.エーテルカプセル x9</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">ハイエーテル・・・・1<br><br><br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-dark_green">███</span><br>          <span class="mc-dark_green">███</span><br>          <span class="mc-dark_green">███</span></div>
+
+<div class="bpage"><span class="mc-dark_green mc-bold">⬢ S.エーテルカプセル x9</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">スーパーエーテル・・・1<br><br><br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-dark_green">███</span><br>          <span class="mc-dark_green">███</span><br>          <span class="mc-dark_green">███</span></div>
+
+<div class="bpage"><span class="mc-dark_red mc-bold">⬢ 土 x64</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_red">█</span><span class="mc-dark_gray">荒い土・・・・64</span><br><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-white">███</span><br>          <span class="mc-white">█</span><span class="mc-dark_red">█</span><span class="mc-white">█</span><br>          <span class="mc-white">███</span></div>
+
+<div class="bpage"><span class="mc-gold mc-bold">⬢ スポンジ x8</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-gold">█</span><span class="mc-dark_gray">フグ・・・・・・・1</span><br><span class="mc-yellow">█</span><span class="mc-dark_gray">黄色い羊毛・・・・1</span><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-yellow">███</span><br>          <span class="mc-yellow">█</span><span class="mc-gold">█</span><span class="mc-yellow">█</span><br>          <span class="mc-yellow">███</span></div>
+
+<div class="bpage"><span class="mc-dark_aqua mc-bold">⬢ 雪球.zip x4</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-gray">█</span>雪筒<span class="mc-dark_gray">・・・・1<br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><span class="mc-white">     </span><span class="mc-gray">██</span><span class="mc-white">█   </span> <span class="mc-white">█</span><span class="mc-gray">██</span><br><span class="mc-dark_gray">     </span><span class="mc-gray">██</span><span class="mc-white">█</span><span class="mc-dark_gray">   </span> <span class="mc-white">█</span><span class="mc-gray">██</span><br><span class="mc-dark_gray">     </span><span class="mc-white">███</span><span class="mc-dark_gray">   </span> <span class="mc-white">███</span><br><br><span class="mc-dark_gray">     </span><span class="mc-white">███</span><span class="mc-dark_gray">   </span> <span class="mc-white">███</span><br><span class="mc-dark_gray">     </span><span class="mc-gray">██</span><span class="mc-white">█</span><span class="mc-dark_gray">   </span> <span class="mc-white">█</span><span class="mc-gray">██</span><br><span class="mc-dark_gray">     </span><span class="mc-gray">██</span><span class="mc-white">█</span><span class="mc-dark_gray">   </span> <span class="mc-white">█</span><span class="mc-gray">██</span></div>
+
+<div class="bpage"><span class="mc-dark_aqua mc-bold">⬢ エリアエーテル x4</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">エーテル・・・・・・・1</span><br><span class="mc-dark_purple">█</span><span class="mc-dark_gray">コーラスフルーツ・・・1<br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-dark_purple">█</span><span class="mc-dark_green">█</span><span class="mc-dark_purple">█</span><br>          <span class="mc-dark_green">█</span><span class="mc-dark_purple">█</span><span class="mc-dark_green">█</span><br>          <span class="mc-dark_purple">█</span><span class="mc-dark_green">█</span><span class="mc-dark_purple">█</span></div>
+
+<div class="bpage"><span class="mc-dark_aqua mc-bold">⬢ エリアH.エーテル x4</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">ハイエーテル・・・・・1</span><br><span class="mc-dark_purple">█</span><span class="mc-dark_gray">コーラスフルーツ・・・3<br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-dark_purple">█</span><span class="mc-dark_green">█</span><span class="mc-dark_purple">█</span><br>          <span class="mc-dark_green">█</span><span class="mc-dark_purple">█</span><span class="mc-dark_green">█</span><br>          <span class="mc-dark_purple">█</span><span class="mc-dark_green">█</span><span class="mc-dark_purple">█</span></div>
+
+<div class="bpage"><span class="mc-gray mc-bold">⬢ ネザー水晶の階段 4s</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-gray">█</span><span class="mc-dark_gray">白の羊毛・・・・・・・1</span><br><span class="mc-gold">█</span><span class="mc-dark_gray">白材強化の印板</span><span class="mc-dark_gray">・・・・1<br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br><span class="mc-white">     </span><span class="mc-gold">█</span><span class="mc-white">█</span><span class="mc-gray">█    █</span><span class="mc-white">█</span><span class="mc-gold">█</span><br><span class="mc-dark_gray">     </span><span class="mc-white">█</span><span class="mc-gray">██    ██</span><span class="mc-white">█</span><br><span class="mc-dark_gray">     </span><span class="mc-gray">███    ███</span></div>
+
+<div class="bpage"><span class="mc-gold mc-bold">⬢ 額縁</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-gold">█</span><span class="mc-dark_gray">ボタン・・・・・・・1</span><br><span class="mc-yellow">█</span><span class="mc-dark_gray">棒・・・・・・・・・1</span><br><span class="mc-dark_purple">█</span><span class="mc-dark_gray">木の感圧板・・・・・1<br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-gold">█</span><span class="mc-yellow">█</span><span class="mc-gold">█</span><br>          <span class="mc-yellow">█</span><span class="mc-dark_purple">█</span><span class="mc-yellow">█</span><br>          <span class="mc-gold">█</span><span class="mc-yellow">█</span><span class="mc-gold">█</span></div>
+
+<div class="bpage"><span class="mc-gray mc-bold">⬢ エリトラ</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gold">█</span><span class="mc-dark_gray">レバー・・・・・・1</span><br><span class="mc-gray">█</span><span class="mc-dark_gray">灰色の染料・・・・1</span><br><span class="mc-dark_gray">█鉄格子・・・・・・1</span><br><span class="mc-aqua">█</span><span class="mc-dark_gray">リード・・・・・・1</span><br><span class="mc-yellow">█</span><span class="mc-dark_gray">羽・・・・・・・・1</span><br><span class="mc-dark_aqua">█</span><span class="mc-dark_gray">ホバーギフト</span><span class="mc-dark_gray">・・・1<br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-gold">█</span><span class="mc-gray">█</span><span class="mc-gold">█</span><br>          <span class="mc-dark_gray">█</span><span class="mc-aqua">█</span><span class="mc-dark_gray">█</span><br>          <span class="mc-yellow">█</span><span class="mc-dark_aqua">█</span><span class="mc-yellow">█</span></div>
+
+<div class="bpage"><span class="mc-gray mc-bold">⬢ リン酸カルシウム</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-red">█</span><span class="mc-dark_gray">ダメージ増加Ⅴ</span><span class="mc-dark_gray">・・・1</span><br><span class="mc-green">█</span><span class="mc-dark_gray">ノックバックⅡ</span><span class="mc-dark_gray">・・・1</span><br><span class="mc-gray">█</span><span class="mc-dark_gray">骨・・・・・・・・・1<br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-green">█</span><span class="mc-red">█</span><span class="mc-green">█</span><br>          <span class="mc-red">█</span><span class="mc-gray">█</span><span class="mc-red">█</span><br>          <span class="mc-green">█</span><span class="mc-red">█</span><span class="mc-green">█</span></div>
+
+<h2 id="b40">もっと！？ 超・作業台上級者向けガイド ～防具編～</h2>
+
+<p class="note">著：ラフト・スパーク　場所：(-2817, 74, -372)</p>
+
+<div class="bpage"><span class="mc-blue mc-bold">⬢ 潜水服一式</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gold">█</span><span class="mc-dark_gray">圧縮防具の印玉-革-・1</span><br><span class="mc-blue">█</span><span class="mc-dark_gray">生魚・・・・・・・・1</span><br><span class="mc-dark_aqua">█</span><span class="mc-dark_gray">ﾌﾟﾘｽﾞﾏﾘﾝの欠片・・・・3</span><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-blue">█</span><span class="mc-dark_aqua">█</span><span class="mc-blue">█</span><br>          <span class="mc-dark_aqua">█</span><span class="mc-gold">█</span><span class="mc-dark_aqua">█</span><br>          <span class="mc-blue">█</span><span class="mc-dark_aqua">█</span><span class="mc-blue">█</span></div>
+
+<div class="bpage"><span class="mc-dark_blue mc-bold">⬢ 怨霊防具一式</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gold">█</span><span class="mc-dark_gray">圧縮防具の印玉-革-・1</span><br><span class="mc-dark_gray">█クモの巣・・・・・・1</span><br><span class="mc-gray">█</span><span class="mc-dark_gray">骨・・・・・・・・・5</span><br><span class="mc-red">█</span><span class="mc-dark_gray">腐った肉・・・・・・5<br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-dark_gray">█</span><span class="mc-gray">█</span><span class="mc-dark_gray">█</span><br>          <span class="mc-red">█</span><span class="mc-gold">█</span><span class="mc-red">█</span><br>          <span class="mc-dark_gray">█</span><span class="mc-gray">█</span><span class="mc-dark_gray">█</span></div>
+
+<div class="bpage"><span class="mc-gold mc-bold">⬢ 雷光一式</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gold">█</span><span class="mc-dark_gray">圧縮防具の印玉-革-・1</span><br><span class="mc-yellow">█</span><span class="mc-dark_gray">金の剣・・・・・・・1</span><br><span class="mc-green">█</span><span class="mc-dark_gray">金のﾂﾙﾊｼ・・・・・・1</span><br><span class="mc-red">█</span><span class="mc-dark_gray">黄色の羊毛・・・・・1<br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-red">█</span><span class="mc-yellow">█</span><span class="mc-red">█</span><br>          <span class="mc-green">█</span><span class="mc-gold">█</span><span class="mc-green">█</span><br>          <span class="mc-red">█</span><span class="mc-yellow">█</span><span class="mc-red">█</span></div>
+
+<div class="bpage"><span class="mc-dark_gray mc-bold">⬢ シマトラ装備一式</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gray">█</span><span class="mc-dark_gray">圧縮防具の印玉-鎖-・1</span><br><span class="mc-dark_gray">█鉄格子・・・・・・・1</span><br><span class="mc-dark_purple">█</span><span class="mc-dark_gray">石・・・・・・・・・2<br><br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-dark_gray">█</span><span class="mc-dark_purple">█</span><span class="mc-dark_gray">█</span><br>          <span class="mc-dark_purple">█</span><span class="mc-gray">█</span><span class="mc-dark_purple">█</span><br>          <span class="mc-dark_gray">█</span><span class="mc-dark_purple">█</span><span class="mc-dark_gray">█</span></div>
+
+<div class="bpage"><span class="mc-red mc-bold">⬢ リベラフレイム一式</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gold">█</span><span class="mc-dark_gray">圧縮防具の印玉-革-・1</span><br><span class="mc-dark_red">█</span><span class="mc-dark_gray">マグマブロック・・・1</span><br><span class="mc-red">█</span><span class="mc-dark_gray">溶岩入りバケツ</span><span class="mc-dark_gray">・・・1<br><br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-dark_red">█</span><span class="mc-red">█</span><span class="mc-dark_red">█</span><br>          <span class="mc-red">█</span><span class="mc-gold">█</span><span class="mc-red">█</span><br>          <span class="mc-dark_red">█</span><span class="mc-red">█</span><span class="mc-dark_red">█</span></div>
+
+<div class="bpage"><span class="mc-dark_aqua mc-bold">⬢ ﾌﾟﾘｽﾞﾑｿｰｻﾗｰ一式</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gold">█</span><span class="mc-dark_gray">圧縮防具の印玉-革-・・1</span><br><span class="mc-blue">█</span><span class="mc-dark_gray">ラピスラズリー・・・・2</span><br><span class="mc-aqua">█</span><span class="mc-dark_gray">ﾌﾟﾘｽﾞﾏﾘﾝｸﾘｽﾀﾙ・・・・・・1</span><br><span class="mc-light_purple">█</span><span class="mc-dark_gray">コーラスフラワー・・・1<br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-aqua">█</span><span class="mc-light_purple">█</span><span class="mc-aqua">█</span><br>          <span class="mc-blue">█</span><span class="mc-gold">█</span><span class="mc-blue">█</span><br>          <span class="mc-aqua">█</span><span class="mc-light_purple">█</span><span class="mc-aqua">█</span></div>
+
+<div class="bpage"><span class="mc-gray mc-bold">⬢ ミラーアーマー</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gray">█</span><span class="mc-dark_gray">圧縮防具の印玉-鉄-・1</span><br><span class="mc-dark_gray">█重量感圧板・・・・・1</span><br><span class="mc-aqua">█</span><span class="mc-dark_gray">ミラーシールド</span><span class="mc-dark_gray">・・・1</span><br><span class="mc-dark_aqua">█</span><span class="mc-dark_gray">シーランタン・・・・1<br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-dark_gray">█</span><span class="mc-dark_aqua">█</span><span class="mc-dark_gray">█</span><br>          <span class="mc-aqua">█</span><span class="mc-gray">█</span><span class="mc-aqua">█</span><br>          <span class="mc-dark_gray">█</span><span class="mc-dark_aqua">█</span><span class="mc-dark_gray">█</span></div>
+
+<div class="bpage"><span class="mc-green mc-bold">⬢ ？？？？？？</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-aqua">█</span><span class="mc-dark_gray">圧縮防具の印玉-剛-・1</span><br><span class="mc-dark_aqua">█</span><span class="mc-dark_gray">ビーコン・・・・・・1</span><br><span class="mc-yellow">█</span><span class="mc-light_purple">金のリンゴ</span><span class="mc-dark_gray">・・・・・3</span><br><span class="mc-light_purple">█</span><span class="mc-dark_aqua">紫菊花石</span><span class="mc-dark_gray">・・・・・・1</span><br><span class="mc-green">█</span><span class="mc-dark_aqua">活力の矢</span><span class="mc-dark_gray">・・・・・・8</span><br><span class="mc-gold">█</span><span class="mc-light_purple">エクスエリクサー</span><span class="mc-dark_gray">・・1<br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-dark_aqua">█</span><span class="mc-light_purple">█</span><span class="mc-dark_aqua">█</span><br>          <span class="mc-yellow">█</span><span class="mc-aqua">█</span><span class="mc-yellow">█</span><br>          <span class="mc-green">█</span><span class="mc-gold">█</span><span class="mc-green">█</span></div>
+
+<div class="bpage"><span class="mc-bold">⬢ ✲✲✲✲✲✲</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gray">█</span><span class="mc-light_purple mc-bold">職業全ての魂</span><span class="mc-dark_gray">・・・・1</span><br><span class="mc-gold">█</span><span class="mc-light_purple">エクスエリクサー</span><span class="mc-dark_gray">・・・1</span><br><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-gray">███</span><br>          <span class="mc-gold">███</span><br>          <span class="mc-gray">███</span></div>
+
+<div class="bpage"><span class="mc-gray mc-bold">⬢</span> <span class="mc-light_purple mc-bold mc-obfuscated">M</span><span class="mc-red mc-bold mc-obfuscated">y</span><span class="mc-gold mc-bold mc-obfuscated">s</span><span class="mc-yellow mc-bold mc-obfuscated">t</span><span class="mc-green mc-bold mc-obfuscated">i</span><span class="mc-aqua mc-bold mc-obfuscated">c</span><span class="mc-dark_aqua mc-bold mc-obfuscated">a</span><span class="mc-blue mc-bold mc-obfuscated">l</span><span class="mc-dark_purple mc-bold mc-obfuscated">?</span> <span class="mc-light_purple mc-bold mc-obfuscated">A</span><span class="mc-red mc-bold mc-obfuscated">r</span><span class="mc-gold mc-bold mc-obfuscated">m</span><span class="mc-yellow mc-bold mc-obfuscated">o</span><span class="mc-green mc-bold mc-obfuscated">r</span><span class="mc-aqua mc-bold mc-obfuscated">s</span><span class="mc-dark_aqua mc-bold mc-obfuscated">!</span><span class="mc-blue mc-bold mc-obfuscated">?</span><span class="mc-dark_purple mc-bold mc-obfuscated">?</span><br><span class="mc-gray mc-bold mc-strikethrough">                      </span><br><span class="mc-light_purple">█</span>Material…4 <span class="mc-red">█</span>Material…1<br><span class="mc-gold">█</span>Material…1 <span class="mc-yellow">█</span>Material…3<br><span class="mc-aqua">█</span>Material…4 <span class="mc-green">█</span>Material…3<br><span class="mc-dark_aqua">█</span>Material…1 <span class="mc-blue">█</span>Material…1<br><span class="mc-dark_purple">█</span>Material…4 <br><br><span class="mc-gray mc-bold mc-strikethrough">                      </span><br><span class="mc-light_purple">⬧ </span><span class="mc-light_purple mc-obfuscated">craft</span><br>          <span class="mc-light_purple">█</span><span class="mc-red">█</span><span class="mc-gold">█</span><br>          <span class="mc-yellow">█</span><span class="mc-aqua">█</span><span class="mc-green">█</span><br>          <span class="mc-dark_aqua">█</span><span class="mc-blue">█</span><span class="mc-dark_purple">█</span></div>
+
 <h2 id="b4">超・作業台THE・シークレットレシピガイド</h2>
 
 <p class="note">著：ウルトラバイオレット　場所：(-2, 116, -2216)</p>
@@ -102,117 +290,63 @@ description: "本・読み物"
 
 <div class="bpage"><span class="mc-dark_purple">⬢ </span><span class="mc-blue mc-bold mc-obfuscated">r</span><span class="mc-dark_purple mc-bold mc-underlined">悪夢の盾</span><span class="mc-blue mc-bold mc-obfuscated">r</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">█黒曜石・・・・・・・16</span><br><span class="mc-red">█</span><span class="mc-dark_gray">究極拷問安眠ｽﾍﾟｼｬﾙ・・1</span><br><span class="mc-dark_red">█</span><span class="mc-dark_gray">永久の盾・・・・・・・1</span><br><span class="mc-dark_purple">█</span><span class="mc-dark_gray">死神の盾・・・・・・・1</span><br><span class="mc-dark_aqua">█</span><span class="mc-dark_gray">高反発まくら・・・・・1</span><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                     </span> <br><span class="mc-dark_gray">⬧ 作り方</span><br>         <span class="mc-dark_gray">█</span><span class="mc-red">█</span><span class="mc-dark_gray">█</span><br>         <span class="mc-dark_red">█</span><span class="mc-dark_purple">█</span><span class="mc-dark_red">█</span><br>         <span class="mc-dark_gray">█</span><span class="mc-dark_aqua">█</span><span class="mc-dark_gray">█</span></div>
 
-<h2 id="b5">禁則事項です</h2>
+<h2 id="b23">このレシピがすごい！簡単作業台ガイド ①</h2>
 
-<p class="note">著：風紀委員会秩序維持課　場所：(-13, 10, 2)</p>
+<p class="note">著：クラフター・モート　場所：(-1896, 6, -76)</p>
 
-<div class="bpage"><span class="mc-green mc-bold">TUSBneo</span>は<span class="mc-aqua mc-bold mc-underlined">無限の自由度と選択肢</span>が魅力のゲームです。<br>しかし楽しむための<span class="mc-red mc-bold">ルール</span>があるので始めに記載しておきます。</div>
+<div class="bpage"><span class="mc-gold mc-bold">⬢ Σジャンパー</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_aqua">█</span><span class="mc-dark_gray">ガラス瓶・・・・・1</span><br><span class="mc-gray">█</span><span class="mc-dark_gray">羽・・・・・・・・3</span><br><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-white">█</span><span class="mc-gray">█</span><span class="mc-white">█</span><br>          <span class="mc-gray">█</span><span class="mc-dark_aqua">█</span><span class="mc-gray">█</span><br>          <span class="mc-white">█</span><span class="mc-gray">█</span><span class="mc-white">█</span></div>
 
-<div class="bpage"><span class="mc-dark_red mc-bold mc-underlined">禁則事項</span><br>・チート及びクリエイティブモードの使用<br>・内部データの書き換え<br>・X回路区域(クラウディア初期地点直下の虹の中)への進入<br>・ネザーポータル自己作成等による、想定されたエントランス以外でのディメンション侵入<br>・ネザーアスレでのスキル使用<br>・バリアのすり抜け</div>
+<div class="bpage"><span class="mc-gold mc-bold">⬢ Σジャンパー</span><span class="mc-red mc-bold">+</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gold">█</span><span class="mc-dark_gray">∑ジャンパー ・・・1</span><br><span class="mc-gray">█</span><span class="mc-dark_gray">羽・・・・・・・・1</span><br><span class="mc-yellow">█</span><span class="mc-dark_gray">金の人参・・・・・1</span><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-white">█</span><span class="mc-gray">█</span><span class="mc-white">█</span><br>          <span class="mc-yellow">█</span><span class="mc-gold">█</span><span class="mc-yellow">█</span><br>          <span class="mc-gray">█</span><span class="mc-yellow">█</span><span class="mc-gray">█</span></div>
 
-<div class="bpage"><span class="mc-bold">・残留ポーションから効果付きの矢の作成<br>・エリトラのリペアコスト帳消しバグの悪用<br>・ADV鶴橋への効率強化エンチャント付与<br>・持ち込み、持ち出し禁止エリアのアイテムの密輸、強奪</span><br><br><span class="mc-dark_gray mc-underlined">☆初見の楽しみを奪う過度なネタバレ(SNSでは </span><span class="mc-green mc-underlined">#TUSBneo</span><span class="mc-dark_gray mc-underlined"> のタグをつけてほしいです)</span></div>
+<div class="bpage"><span class="mc-red mc-bold">⬢ 炎剣センサウ</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_red">█</span><span class="mc-dark_gray">溶岩入りバケツ・・ 1</span><br><span class="mc-gold">█</span><span class="mc-dark_gray">ﾌｧｲｱｰﾁｬｰｼﾞ・・・・・1</span><br><span class="mc-red">█</span><span class="mc-dark_gray">ﾌﾞﾚｲｽﾞﾛｯﾄﾞ・・・・・ 1</span><br><span class="mc-yellow">█</span><span class="mc-dark_gray">金ｲﾝｺﾞｯﾄ・・・・・・2</span><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-dark_red">█</span><span class="mc-yellow">█</span><span class="mc-gold">█</span><br>          <span class="mc-white">█</span><span class="mc-yellow">█</span><span class="mc-white">█</span><br>          <span class="mc-gold">█</span><span class="mc-red">█</span><span class="mc-dark_red">█</span></div>
 
-<div class="bpage"><span class="mc-bold">以上をTUSB NEOでは非正規攻略手段とみなしています。これらの不正は無しでお楽しみください。なお以上の行為を検知した場合</span><span class="mc-red mc-bold mc-underlined">ワールドへのペナルティ</span>が発動する場合があります。<br><br>なお完全攻略を達成した後はこれらの制限は消滅します。<br><span class="mc-light_purple mc-bold">楽しんでね！</span></div>
+<div class="bpage"><span class="mc-dark_purple mc-bold">⬢ 鬼弓ｹﾞﾎﾞﾙｸﾞﾝ</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">█弓・・・・・・・・1</span><br>█<span class="mc-dark_gray">火打石・・・・・・1</span><br><span class="mc-gold">█</span><span class="mc-dark_gray">リード・・・・・・1</span><br><span class="mc-gray">█</span><span class="mc-dark_gray">糸・・・・・・・・1</span><br><span class="mc-aqua">█</span><span class="mc-dark_gray">ダイヤの斧・・・・1</span><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-dark_gray">█</span><span class="mc-black">█</span><span class="mc-gold">█</span><br>          <span class="mc-black">█</span><span class="mc-gray">█</span><span class="mc-black">█</span><br>          <span class="mc-gold">█</span><span class="mc-black">█</span><span class="mc-aqua">█</span></div>
 
-<h2 id="b6">知識の本 一</h2>
+<div class="bpage"><span class="mc-bold">⬢ </span><span class="mc-dark_blue mc-bold">竜眠</span><span class="mc-gold mc-bold mc-obfuscated">abcde</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gold">█</span><span class="mc-dark_gray">金のクワ・・・・・1</span><br><span class="mc-light_purple">█</span><span class="mc-dark_gray">ﾄﾞﾗｺﾞﾝﾌﾞﾚｽ・・・・・1</span><br><span class="mc-yellow">█</span><span class="mc-dark_gray">金ｲﾝｺﾞｯﾄ・・・・・16</span><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-yellow">█</span><span class="mc-light_purple">█</span><span class="mc-yellow">█</span><br>          <span class="mc-light_purple">█</span><span class="mc-gold">█</span><span class="mc-light_purple">█</span><br>          <span class="mc-yellow">█</span><span class="mc-light_purple">█</span><span class="mc-yellow">█</span></div>
 
-<p class="note">著：先駆者　場所：(-27, 1, 26)</p>
+<div class="bpage"><span class="mc-dark_purple mc-bold">⬢ </span><span class="mc-dark_purple mc-bold">ドラゴンの頭</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">█ｳｨｻﾞｰｽｹﾙﾄﾝの頭蓋骨・ 1</span><br><span class="mc-light_purple">█</span><span class="mc-dark_gray">ﾄﾞﾗｺﾞﾝﾌﾞﾚｽ・・・・・・1</span><br><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-white">█</span><span class="mc-light_purple">█</span><span class="mc-white">█</span><br>          <span class="mc-light_purple">█</span><span class="mc-dark_gray">█</span><span class="mc-light_purple">█</span><br>          <span class="mc-white">█</span><span class="mc-light_purple">█</span><span class="mc-white">█</span></div>
 
-<div class="bpage">どうも。私はこの世界を一度制圧したことのある人間だ。名前…「先駆者」とでもしておこうか。<br>冒険の手助けをしたいが、さすがに全て教えてしまうのは面白くないだろう。そうだな、凶悪なモンスターが住んでいる島の情報を渡しておくとするか。もしこの情報が必要なければ、ここで本を閉じても構わない。</div>
+<div class="bpage"><span class="mc-gray mc-bold">⬢ ウールピッケル</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gray">█</span><span class="mc-dark_gray">薄灰色の羊毛・・・5</span><br><span class="mc-gold">█</span><span class="mc-dark_gray">棒・・・・・・・・1</span><br><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-gray">███</span><br>          <span class="mc-white">█</span><span class="mc-gold">█</span><span class="mc-white">█</span><br>          <span class="mc-white">█</span><span class="mc-gold">█</span><span class="mc-white">█</span></div>
 
-<div class="bpage">交易島の近くにあるレーザーが出ている島には<span class="mc-light_purple mc-bold mc-underlined">凶悪な蜘蛛</span>が棲みついている。<span class="mc-light_purple mc-underlined">ハサミ</span>を持っていくといいだろう。<br><br>月の形をした島には<span class="mc-light_purple mc-bold mc-underlined">いつまでも残り続けるモンスター</span>がいる。<span class="mc-light_purple mc-underlined">エンダーパール</span>を使って速攻で攻略するのがいいだろう。<br> </div>
+<div class="bpage"><span class="mc-bold">⬢ </span><span class="mc-dark_aqua mc-bold mc-obfuscated">bb</span>？？？<span class="mc-red mc-bold mc-obfuscated">aa</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gold">█</span><span class="mc-dark_gray">革の解凍防具一式</span><br><span class="mc-red">█</span><span class="mc-red mc-obfuscated">aaa</span><span class="mc-dark_gray">・・・・・・1</span><br><span class="mc-dark_aqua">█</span><span class="mc-dark_aqua mc-obfuscated">bbb</span><span class="mc-dark_gray">・・・・・・1</span><br><span class="mc-yellow">█</span><span class="mc-light_purple">金のリンゴ</span><span class="mc-dark_gray">・・ 6</span><br><span class="mc-light_purple">█</span><span class="mc-light_purple mc-obfuscated">1qaz2w</span><span class="mc-dark_gray">・・・・・1</span><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-gold">█</span><span class="mc-light_purple">█</span><span class="mc-gold">█</span><br>          <span class="mc-dark_aqua">█</span><span class="mc-yellow">█</span><span class="mc-red">█</span><br>          <span class="mc-gold">█</span><span class="mc-light_purple">█</span><span class="mc-gold">█</span></div>
 
-<div class="bpage">逆さの家のような島には<span class="mc-light_purple mc-bold mc-underlined">非常に凶悪な蜘蛛</span>が棲んでいる。装備が整うまでは近づかないほうがいいだろう。<span class="mc-light_purple mc-underlined">蜘蛛の巣</span>への対処を欠かさないように。<br><br>また、高いところにある島や低いところでも遠い島には強力な敵がいることが多い。最初は初期地点の近くから攻略していくのがおすすめだ。</div>
+<h2 id="b24">このレシピがすごい！簡単作業台ガイド その2</h2>
 
-<h2 id="b7">印板の効果範囲について</h2>
+<p class="note">著：クラフター・モート　場所：(-1896, 6, -76)</p>
 
-<p class="note">著：印板屋　場所：(-49, 20, 35)</p>
+<div class="bpage"><span class="mc-dark_green mc-bold">⬢ ドカン</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-aqua">█</span><span class="mc-dark_gray">エストレーヤ・・・・1</span><br><span class="mc-red">█</span><span class="mc-dark_gray">ファイナル弁当・・・1</span><br><span class="mc-blue">█</span><span class="mc-dark_gray">水入りバケツ・・・・1</span><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>         <span class="mc-white">█</span><span class="mc-aqua">█</span><span class="mc-white">█</span><br>         <span class="mc-white">█</span><span class="mc-red">█</span><span class="mc-white">█</span><br>         <span class="mc-white">█</span><span class="mc-blue">█</span><span class="mc-white">█</span></div>
 
-<div class="bpage"><span class="mc-bold mc-underlined">白材強化の印板・黒材強化の印板</span><br>印板を中心に30×30×30<br><br><span class="mc-bold mc-underlined">粉砕の印板（砂利、雪、蜘蛛の巣）</span><br>印板から数えて13×13、上に7<br><br><span class="mc-bold mc-underlined">粉砕の印板（丸石）</span><br>印板から数えて13×13、上に9<br><br><span class="mc-bold mc-underlined">粉砕の印板（原木）</span><br>印板から数えて19×19、上に100ブロック以上</div>
+<div class="bpage"><span class="mc-aqua mc-bold">⬢ ｼｰｹﾝｽｸﾘｴｲﾀｰ</span><br><span class="mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">木のツルハシ・・・・1</span><br><span class="mc-dark_purple">█</span><span class="mc-dark_gray">ムラサキカガミ・・・1</span><br><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br>⬧ 作り方<br>         <span class="mc-white">█</span><span class="mc-dark_purple">█</span><span class="mc-white">█</span><br>         <span class="mc-dark_purple">█</span><span class="mc-dark_green">█</span><span class="mc-dark_purple">█<br>         </span><span class="mc-white">█</span><span class="mc-dark_purple">█</span><span class="mc-white">█</span></div>
 
-<div class="bpage"><span class="mc-bold mc-underlined">収穫の印板系統</span><br>印板から19×19、上に7</div>
+<div class="bpage"><span class="mc-gray mc-bold">⬢ 不思議なノート</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_green">█</span>本と羽根ペン<span class="mc-dark_gray">・・・・1</span><br><span class="mc-dark_red">█</span>ドニ<span class="mc-dark_gray">・・・・・・・・1</span><br><span class="mc-black">█無</span><span class="mc-dark_gray">・・・・・・・・・1</span><br><span class="mc-gold">█</span><span class="mc-dark_gray">死んだライオン・・・1</span><br><span class="mc-aqua">█</span><span class="mc-dark_gray">冷凍銃・・・・・・・1</span><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><span class="mc-white">         █</span><span class="mc-gold">█</span><span class="mc-white">█</span><br><span class="mc-black">         █</span><span class="mc-dark_green">█</span><span class="mc-aqua">█</span><br><span class="mc-white">         █</span><span class="mc-dark_red">█</span><span class="mc-white">█</span></div>
 
-<h2 id="b8">この世界の補足</h2>
+<div class="bpage"><span class="mc-blue mc-bold">⬢ シーグリード</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">█</span>骨<span class="mc-dark_gray">・・・・・・・・・1</span><br><span class="mc-dark_red">█</span>棒<span class="mc-dark_gray">・・・・・・・・・1</span><br><span class="mc-gold">█</span>レバー<span class="mc-dark_gray">・・・・・・・1</span><br><span class="mc-gray">█</span>糸<span class="mc-dark_gray">・・・・・・・・・1</span><br><span class="mc-red">█</span>生の羊肉・・・・・・1<br><br><span class="mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>         <span class="mc-white">██</span><span class="mc-gold">█</span><br>         <span class="mc-white">█</span><span class="mc-dark_red">█</span><span class="mc-gray">█</span><br>         <span class="mc-dark_gray">█</span><span class="mc-white">█</span><span class="mc-red">█</span></div>
 
-<p class="note">著：英雄・Aldious　場所：(-1533, 4, -2046)</p>
+<div class="bpage"><span class="mc-dark_aqua mc-bold">⬢ イザナギオブジェクト</span><br><span class="mc-bold mc-strikethrough">                     </span><br><span class="mc-gray">█</span>ネザー水晶<span class="mc-dark_gray">・・・・・16</span><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">モノホシザオ・・・・1</span><br><span class="mc-aqua">█</span>ガストの涙<span class="mc-dark_gray">・・・・・1</span><br><span class="mc-red">█</span><span class="mc-dark_gray">マグマクリーム・・・1<br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>         <span class="mc-dark_green">█</span><span class="mc-aqua">██</span><br>         <span class="mc-red">█</span><span class="mc-gray">█</span><span class="mc-red">█</span><br>         <span class="mc-aqua">██</span><span class="mc-dark_green">█</span></div>
 
-<div class="bpage">この世界に来たならもう見てると 思うんだけど、その足元の祭壇からは この世界を探索する上で大きな力 となる、<br>【<span class="mc-gold mc-bold">スーパーシープ</span><span class="mc-black">】</span> が 定期的に湧くんだ。 彼らは重力の影響を受けにくく <span class="mc-blue mc-bold">ペガサス</span>のように君たちを 目的地まで運んでくれる ことだろう。</div>
+<div class="bpage"><span class="mc-dark_purple mc-bold">⬢ ﾄﾜｲﾗｲﾄﾌｫﾚｽﾄ</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_blue">█</span>棘松<span class="mc-dark_gray">・・・・・・・・1</span><br><span class="mc-dark_green">█</span>オークの苗木<span class="mc-dark_gray">・・・・1</span><br><span class="mc-gray">█</span>シラカバの苗木<span class="mc-dark_gray">・・・1</span><br><span class="mc-dark_aqua">█</span>ジャングルの苗木<span class="mc-dark_gray">・・1</span><br><span class="mc-dark_red">█</span>ダークオークの苗木<span class="mc-dark_gray">・1</span><br><span class="mc-green">█</span>サトウキビ・・・・・1<br><span class="mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>         <span class="mc-green">█</span><span class="mc-dark_aqua">█</span><span class="mc-green">█</span><br>         <span class="mc-dark_green">█</span><span class="mc-dark_blue">█</span><span class="mc-dark_red">█</span><br>         <span class="mc-green">█</span><span class="mc-gray">█</span><span class="mc-green">█</span></div>
 
-<div class="bpage">しかしそんな 彼らに頼る上でも<span class="mc-dark_red mc-underlined">注意点</span>が いくつかある。彼らは基本的に脆く 敵の攻撃はもちろん自分の脚力で 飛び上がった際の着地エネルギー ですらダメージを負う 幸い彼らは倒れても復活はするが <span class="mc-bold">荒い扱い方は出来ないだろう</span></div>
+<h2 id="b45">超作業台neo</h2>
 
-<div class="bpage"><span class="mc-black">祭壇は各地の島に 設置されているようだ。 探すのもいいかもしれない。 そしてこの世界は 少し特殊な性質を持っているようだ この世界に来てから気づいたが </span><span class="mc-blue mc-underlined">自作できる防具やツール等は 使えないみたいなんだ</span><span class="mc-black">。 どういう原理かは分からないが </span><span class="mc-red">装備したり手に持つことで ぽっかり消えてしまう</span><span class="mc-black">。</span></div>
+<p class="note">著：先駆者　場所：(-2739, 93, -362)</p>
 
-<div class="bpage">そして最後に耳寄りな情報だ この世界は<span class="mc-dark_red mc-bold">死んでも魂が乖離しない 方法</span>があるらしい。それが島の各地隠されている【<span class="mc-gold mc-bold">星の羊毛</span>】というアイテムだ これを所持していることで奈落に落ちようが矢に射抜かれようがこの世界に魂を留めることができるらしい。健闘を祈る。 <span class="mc-black mc-bold mc-italic">ウールディアス</span></div>
+<div class="bpage"><span class="mc-bold">TUSBneoには数多くの追加作業台レシピがあります。<br>そのすべてが書かれたレシピブックは存在しませんが、レシピの多くは「超・作業台」と書かれたドロッパーとして様々な島の報酬として配置されています。強力なアイテムも多くレシピ(知識)は力です。</span></div>
 
-<h2 id="b9">Woosigson</h2>
+<div class="bpage"><span class="mc-bold">知識の宝庫</span><span class="mc-gold mc-bold">大図書館</span>という追加ディメンションの<span class="mc-aqua mc-bold mc-obfuscated">凍結した禁書庫</span>にて全てのレシピを確認できます。<br>またTUSBneoの<span class="mc-bold mc-underlined">Discord</span>にもレシピ一覧のページがあります。 </div>
 
-<p class="note">著：EternalReality56　場所：(-1533, 4, -2046)</p>
+<h2 id="b34">クラフターがNEOに迷い込んだ件</h2>
 
-<div class="bpage">W&amp;E社が開発した<br>羊毛生産機<br>同社の開発でも確実に違うところだいくつもあるのだ<br><br>まず見てもらえれば分かると思うがこの世界を攻略するには十分すぎるほどの設備となっている。<br>最大出力までスポナーを設置せずとも十分な効率を得られるであるということ。<br><br>そして</div>
+<p class="note">著：Mappy3150　場所：(-2467, 90, 1733)</p>
 
-<div class="bpage">自分で追加増設できるように配置してあるので自分好みにカスタマイズできるこの創造性の高さが人気である。<br><br>こういった機能を搭載するにあたって少し肥大化してしまった面はあるだろうが<br>見た目に劣らない高効率な設備となっている。<br></div>
+<div class="bpage">私はMappy、<br>ただのクラフターだ。<br>今日も今日とてこの四角い世界で<br>生活をしている。しかし、<br>今日は何か変だ。<br>いつもは心地よいベッドもなぜか<br>冷たい。起きてみると、私は<br>なぜかクォーツブロックの上に<br>いた。<br>「ここはどこだ...私の家は？」</div>
 
-<div class="bpage">W&amp;E社のコメント<br><br>まずは謝罪から。<br><br>攻略してもらうに当たってこちらで出せる最大限の支援をしていたのだが、一部の支援が遅れていたことを確認しました。本当に申し訳なかったです。なんですが、当社で用意できる最高峰の羊毛生産機を用意しておきました。攻略に役立ててもらえると幸いです。</div>
+<div class="bpage">あたりを見回し、調べてみたが<br>どうやらここは浮島のようだ。<br>いったいなぜこんなところに私はいるのか、そしてここは<br>どこなのか。<br>何もわからないがここに<br>いるだけではお腹が減るだけだ。<br>私ははじめに後ろの島へ行った。</div>
 
-<div class="bpage">しかしながらあのような過酷な状況において現時点で１０人もの突破者を出している聞いた。流石に私も驚いたよ。何はともあれこの世界に来たんだ、楽しんでおくれよ。<br>送付先は大きい羊島と呼べば伝わるだろうか？<br>君たちが来る頃には届いているはずだ。確認してみるといい。<br><br></div>
+<div class="bpage">後ろの島は幸いにも近いためそれほど時間はかからなかった。<br>「これは...月を模しているのか？」<br>石の煉瓦でつくられたこの島は周りにある島々と比べてとても小さいものの、武器が無い今は敵が沸いた場合とても危険だ。私は慎重に島を調べた。そしていくつかのアイテムを見つけた。</div>
 
-<div class="bpage">では<br><br>羊なき冒険者に栄光あれ<br><br>ウール・アビュース</div>
+<div class="bpage">ツタやハサミ、松明や<br>ポーション、骨まであった。<br>これらのアイテムを調べる前に、<br>アイテムの中にベッドが<br>あったため、私はベッドを<br>設置し、眠りについた...<br>しかし...なにか変だ、いつもと<br>違い、いつまでたっても目が<br>覚めない。</div>
 
-<h2 id="b10">羊の空に挑むために</h2>
-
-<p class="note">著：ウールクリミール　場所：(-1533, 4, -2046)</p>
-
-<div class="bpage">いらっしゃい!羊毛の世界は<br>どうかな?周りを見てくれた<br>なら分かるんだけど。<br>この世界はすっごくもふもふ<br>しているんだ！<br>どう?いい世界でしょ?<br>君達の助けになるような<br>僕の親友も読んでおいたから<br>ぜひ攻略に役立ててくれよ！</div>
-
-<div class="bpage">挨拶はさておきこの世界に<br>ついて少しだけ説明するね!<br>まずはこの世界でやる事に<br>ついてざっくり言うと<br><br>ポータル数は5ついずれも<br>高位島にあるみたいだね<br>そしてポータルがある島には<br>帰るために必要な解結晶が<br>5つ存在しているんだ<br>それらを集めると元の世界に<br>帰ることができるみたい。<br> </div>
-
-<div class="bpage">残念だけどここのアイテム<br>は持ち出せないし、<br>持ち込みも出来ないみたい。<br>要するように現地物資で<br>やりくりしてってことだね。<br>肝心の物資の事は心配無用<br>見えている交易島で<br>攻略に必要なものほぼ全て<br>を揃えることができるよ。<br>値段は羊毛が全てだね。<br> </div>
-
-<div class="bpage">島報酬のランクチェスト<br>からは経験値が出なく<br>なってる代わりに<br>羊スポナーとエンダーパール<br>が出るみたい。<br>僕の友達をどれだけ<br>使いこなせるかが<br>攻略の鍵だね!<br>君たちなら心配いらないと<br>思うけど新しい敵は今まで<br>見たことないスキルや<br>攻撃をしてくるから注意が<br>必要だよ。</div>
-
-<div class="bpage">余談なんだけど私の他にも<br>あなたを支援している<br>W&amp;D社があるみたい<br>私はその人たちについては<br>全く知らないのよね。<br>少なくとも協力してくれる<br>みたいだけど。<br><br>話は以上よ、応援しているわ<br>勇敢な貴方達に羊の加護あれ。<br><br>ウール・クリミール</div>
-
-<h2 id="b11">ルール</h2>
-
-<p class="note">著：anminmakura　場所：(-1897, 83, -136)</p>
-
-<div class="bpage">_____ __  ______  ___ ____<br> ________      ________ __<br> ____    _____    _____  _<br>   __      _        ___   <br><br>〜ようこそ、雲の王国へ〜<br>____________EX Dungeon____<br> ___     ___     ____  __ <br>______   ________   __ _ _<br>  __________  ________ ___<br>__________  _____________</div>
-
-<div class="bpage">この世界を楽しむに当たっての「ルール」があります<br><br>   1. ベットで寝ない。<br>   (戻れなくなるので)<br>   2. 移動手段は<br>      エンダーパールで。<br>   (アドベンチャーにした<br>   意味でもある)<br>   <br>以上の点に注意し、<br>  全力で楽しむ事。<br>  &gt;&gt;はい   YES    OK</div>
-
-<h2 id="b12">SHORTCUT NEO</h2>
-
-<p class="note">著：nemo　場所：(-1884, 112, -135)</p>
-
-<div class="bpage">{&quot;extra&quot;:[{&quot;bold&quot;:true,&quot;italic&quot;:true,&quot;underlined&quot;:true,&quot;text&quot;:&quot;〰USEFUL NOTE〰&quot;},{&quot;color&quot;:&quot;reset&quot;,&quot;text&quot;:&quot;\n\n&quot;},{&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/tp @p @r&quot;},&quot;text&quot;:&quot;0&quot;},{&quot;text&quot;:&quot; &quot;},{&quot;color&quot;:&quot;dark_blue&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/entitydata @e[type=!Player,r=16,c=1] {}&quot;},&quot;text&quot;:&quot;nemo&#x27;s rule&quot;},{&quot;color&quot;:&quot;reset&quot;,&quot;text&quot;:&quot;\n1 &quot;},{&quot;color&quot;:&quot;blue&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/tp argonaute_nemo 0-0-0-0-0&quot;},&quot;text&quot;:&quot;nowa&quot;},{&quot;color&quot;:&quot;blue&quot;,&quot;text&quot;:&quot; &quot;},{&quot;color&quot;:&quot;blue&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/tp argonaute_nemo @e[tag=polar]&quot;},&quot;text&quot;:&quot;polar&quot;},{&quot;color&quot;:&quot;blue&quot;,&quot;text&quot;:&quot; &quot;},{&quot;color&quot;:&quot;blue&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/tp argonaute_nemo @r[type=!Player,tag=marked]&quot;},&quot;text&quot;:&quot;marked&quot;},{&quot;color&quot;:&quot;reset&quot;,&quot;text&quot;:&quot;\n2 &quot;},{&quot;color&quot;:&quot;dark_green&quot;,&quot;text&quot;:&quot;SAY&quot;},{&quot;color&quot;:&quot;reset&quot;,&quot;text&quot;:&quot;\n   &quot;},{&quot;color&quot;:&quot;green&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/tellraw @a [&quot;&quot;,{&quot;text&quot;:&quot;&lt;nemo&gt; &quot;},{&quot;text&quot;:&quot;Hellow (\u02d9\ua4ab\u02d9)\u30ce))`-\u2019&quot;,&quot;color&quot;:&quot;green&quot;}]&quot;},&quot;text&quot;:&quot;hellow&quot;},{&quot;color&quot;:&quot;green&quot;,&quot;text&quot;:&quot;   &quot;},{&quot;color&quot;:&quot;green&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/tellraw @a [&quot;&quot;,{&quot;text&quot;:&quot;&lt;nemo&gt;&quot;},{&quot;text&quot;:&quot; Thanks (O\u03c9O)\u266a\u266a&quot;,&quot;color&quot;:&quot;dark_green&quot;},{&quot;text&quot;:&quot;\n &quot;}]&quot;},&quot;text&quot;:&quot;thanks&quot;},{&quot;color&quot;:&quot;green&quot;,&quot;text&quot;:&quot;\n   &quot;},{&quot;color&quot;:&quot;green&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/tellraw @a [&quot;&quot;,{&quot;text&quot;:&quot;&lt;nemo&gt;&quot;},{&quot;text&quot;:&quot; Ok (\uffe3^\uffe3)\u309e&quot;,&quot;color&quot;:&quot;aqua&quot;}]&quot;},&quot;text&quot;:&quot;ok&quot;},{&quot;color&quot;:&quot;green&quot;,&quot;text&quot;:&quot;       &quot;},{&quot;color&quot;:&quot;green&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/tellraw @a [&quot;&quot;,{&quot;text&quot;:&quot;&lt;nemo&gt; &quot;},{&quot;text&quot;:&quot;No (+ \u0414 +)&quot;,&quot;color&quot;:&quot;light_purple&quot;}]&quot;},&quot;text&quot;:&quot;no&quot;},{&quot;color&quot;:&quot;green&quot;,&quot;text&quot;:&quot;\n   &quot;},{&quot;color&quot;:&quot;green&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/tellraw @a [&quot;&quot;,{&quot;text&quot;:&quot;&lt;nemo&gt; &quot;},{&quot;text&quot;:&quot;Nice (\u2013 \u2013)b&quot;,&quot;bold&quot;:true,&quot;color&quot;:&quot;gold&quot;}]&quot;},&quot;text&quot;:&quot;nice&quot;},{&quot;color&quot;:&quot;green&quot;,&quot;text&quot;:&quot;     &quot;},{&quot;color&quot;:&quot;green&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/tellraw @a {&quot;text&quot;:&quot;nemo \u304c\u9000\u51fa\u3057\u307e\u3057\u305f&quot;,&quot;color&quot;:&quot;yellow&quot;}&quot;},&quot;text&quot;:&quot;bye-bye&quot;},{&quot;color&quot;:&quot;reset&quot;,&quot;text&quot;:&quot;\n3 &quot;},{&quot;color&quot;:&quot;dark_aqua&quot;,&quot;text&quot;:&quot;TIME &quot;},{&quot;color&quot;:&quot;dark_aqua&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/gamerule doDaylightCycle true&quot;},&quot;text&quot;:&quot;t&quot;},{&quot;color&quot;:&quot;dark_aqua&quot;,&quot;text&quot;:&quot; &quot;},{&quot;color&quot;:&quot;dark_aqua&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/gamerule doDaylightCycle false&quot;},&quot;text&quot;:&quot;f&quot;},{&quot;color&quot;:&quot;dark_aqua&quot;,&quot;text&quot;:&quot; &quot;},{&quot;color&quot;:&quot;dark_aqua&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/time set 0&quot;},&quot;text&quot;:&quot;☼&quot;},{&quot;color&quot;:&quot;dark_aqua&quot;,&quot;text&quot;:&quot; &quot;},{&quot;color&quot;:&quot;dark_aqua&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/time set 12020&quot;},&quot;text&quot;:&quot;☀&quot;},{&quot;color&quot;:&quot;dark_aqua&quot;,&quot;text&quot;:&quot; &quot;},{&quot;color&quot;:&quot;dark_aqua&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/time set 20000&quot;},&quot;text&quot;:&quot;☽&quot;},{&quot;color&quot;:&quot;reset&quot;,&quot;text&quot;:&quot;\n4 &quot;},{&quot;color&quot;:&quot;aqua&quot;,&quot;text&quot;:&quot;levi &quot;},{&quot;color&quot;:&quot;aqua&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/effect argonaute_nemo minecraft:levitation 60 10&quot;},&quot;text&quot;:&quot;↑&quot;},{&quot;color&quot;:&quot;aqua&quot;,&quot;text&quot;:&quot;  &quot;},{&quot;color&quot;:&quot;aqua&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/effect argonaute_nemo minecraft:levitation 60 60&quot;},&quot;text&quot;:&quot;↑↑&quot;},{&quot;color&quot;:&quot;aqua&quot;,&quot;text&quot;:&quot;  &quot;},{&quot;color&quot;:&quot;aqua&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/effect argonaute_nemo minecraft:haste 60 127&quot;},&quot;text&quot;:&quot;haste&quot;},{&quot;color&quot;:&quot;reset&quot;,&quot;text&quot;:&quot;\n5&quot;},{&quot;color&quot;:&quot;yellow&quot;,&quot;text&quot;:&quot; &quot;},{&quot;color&quot;:&quot;gold&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/effect argonaute_nemo minecraft:resistance 300 255&quot;},&quot;text&quot;:&quot;resist ⭐&quot;},{&quot;color&quot;:&quot;reset&quot;,&quot;text&quot;:&quot;   &quot;},{&quot;color&quot;:&quot;gray&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/effect argonaute_nemo clear&quot;},&quot;text&quot;:&quot;clear ☯&quot;},{&quot;color&quot;:&quot;reset&quot;,&quot;text&quot;:&quot;\n6 &quot;},{&quot;color&quot;:&quot;red&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/gamemode adventure argonaute_nemo&quot;},&quot;text&quot;:&quot;adv&quot;},{&quot;color&quot;:&quot;red&quot;,&quot;text&quot;:&quot;/&quot;},{&quot;color&quot;:&quot;red&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/gamemode spectator argonaute_nemo&quot;},&quot;text&quot;:&quot;spe&quot;},{&quot;color&quot;:&quot;red&quot;,&quot;text&quot;:&quot;/&quot;},{&quot;color&quot;:&quot;red&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/gamemode survival argonaute_nemo&quot;},&quot;text&quot;:&quot;sur&quot;},{&quot;color&quot;:&quot;red&quot;,&quot;text&quot;:&quot;/&quot;},{&quot;color&quot;:&quot;red&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/gamemode creative argonaute_nemo&quot;},&quot;text&quot;:&quot;cre&quot;},{&quot;color&quot;:&quot;reset&quot;,&quot;text&quot;:&quot;\n7 &quot;},{&quot;color&quot;:&quot;light_purple&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/effect argonaute_nemo minecraft:instant_health 1 28&quot;},&quot;text&quot;:&quot;Health&quot;},{&quot;color&quot;:&quot;reset&quot;,&quot;text&quot;:&quot; &quot;},{&quot;color&quot;:&quot;gray&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/experience set @a 0 points&quot;},&quot;text&quot;:&quot;EX&quot;},{&quot;color&quot;:&quot;gray&quot;,&quot;text&quot;:&quot; &quot;},{&quot;color&quot;:&quot;gray&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/entitydata @e[type=!Player,r=4] {NoAI:0b}&quot;},&quot;text&quot;:&quot;AI&quot;},{&quot;color&quot;:&quot;gray&quot;,&quot;text&quot;:&quot; &quot;},{&quot;color&quot;:&quot;gray&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/entitydata @e[type=!Player,r=4] {NoAI:1b}&quot;},&quot;text&quot;:&quot;NoAI&quot;},{&quot;color&quot;:&quot;reset&quot;,&quot;text&quot;:&quot;\n8 &quot;},{&quot;color&quot;:&quot;dark_red&quot;,&quot;clickEvent&quot;:{&quot;action&quot;:&quot;run_command&quot;,&quot;value&quot;:&quot;/kill @e[type=!Player,r=4]&quot;},&quot;text&quot;:&quot;debug kill&quot;}],&quot;text&quot;:&quot;&quot;}</div>
-
-<h2 id="b13">移動の書 NEO版 1.0</h2>
-
-<p class="note">著：ジェムス　場所：(-1884, 112, -135)</p>
-
-<div class="bpage">=通常ﾃﾞｨﾒﾝｼｮﾝ間=<br><span class="mc-dark_red">X回路区域</span><br><span class="mc-black">Y軸</span> <span class="mc-black">+10</span> <span class="mc-black">+50</span> <span class="mc-black">-10</span> <span class="mc-black">-50</span> <span class="mc-black">0</span> <span class="mc-black">126</span> <span class="mc-black">256</span><br><span class="mc-gray">△チュートリアル島</span><span class="mc-gray"><br></span><span class="mc-gray">△職業島</span><br><span class="mc-dark_gray">○通常世界</span><br><span class="mc-dark_gray">○交易島</span> <span class="mc-green">△茶室</span><br><span class="mc-red">△スキル設定所</span><span class="mc-red"> </span><span class="mc-red">△EXﾄﾞﾒｲﾝ</span><span class="mc-red"><br></span><span class="mc-red">△超作業台ルーム</span><span class="mc-red"> </span><span class="mc-red">△道場</span><br><span class="mc-dark_blue">○地下世界</span><br><span class="mc-dark_green">△ガリバーランド</span><br><span class="mc-green">△テーブルマウンテン</span><br><span class="mc-gray">△クラウディア</span><br><span class="mc-aqua">△トカルトコルデ</span><br> </div>
-
-<div class="bpage"><span class="mc-dark_blue">=</span><span class="mc-dark_blue mc-bold">地下世界</span><span class="mc-dark_blue">=</span><span class="mc-dark_blue"><br></span><span class="mc-dark_blue">きのこの山</span><span class="mc-dark_blue"><br></span><span class="mc-dark_blue">きのこの塔</span><br><span class="mc-dark_green">=</span><span class="mc-dark_green mc-bold">ガリバーランド</span><span class="mc-dark_green">=</span><span class="mc-dark_green"><br></span><span class="mc-dark_green">台座</span><br><span class="mc-green">=</span><span class="mc-green mc-bold">テーブルマウンテン</span><span class="mc-green">=<br></span><span class="mc-green">入口</span> <span class="mc-green">麓</span><br><span class="mc-green">地下水路の村</span><span class="mc-green"><br></span><span class="mc-green">幸福街</span><span class="mc-green"><br></span><span class="mc-green">頂上</span><br><span class="mc-gray">=</span><span class="mc-gray mc-bold">クラウディア</span><span class="mc-gray">=</span><span class="mc-gray"><br></span><span class="mc-gray">クラウディア城</span><span class="mc-gray"><br></span><span class="mc-gray">ビーコン島</span><span class="mc-gray"><br></span><span class="mc-gray">虹の城</span> <span class="mc-blue">ロゴ撮影場所</span><br></div>
-
-<div class="bpage"><span class="mc-aqua">=</span><span class="mc-aqua mc-bold">トカルトコルデ</span><span class="mc-aqua">=</span><span class="mc-aqua"><br></span><span class="mc-aqua">赤石遺跡</span><span class="mc-aqua">  </span><span class="mc-aqua">秘境</span><span class="mc-aqua"><br></span><span class="mc-aqua">スムフル</span><span class="mc-aqua"><br></span><span class="mc-aqua">ルルイエ</span><span class="mc-aqua"><br></span><span class="mc-aqua">迷い人の家</span><span class="mc-aqua"><br></span><span class="mc-aqua">コマブロ遺跡</span><span class="mc-aqua"><br></span><span class="mc-aqua">氷鉄蟻塚</span><span class="mc-aqua"><br></span><span class="mc-aqua">要塞跡地</span><span class="mc-aqua"><br></span><span class="mc-aqua">天文台</span><span class="mc-aqua"><br></span><span class="mc-aqua">螺旋の塔</span><span class="mc-aqua"><br></span><span class="mc-aqua">採掘所</span><span class="mc-aqua"><br></span><span class="mc-aqua">スポナーブレイカー</span><span class="mc-aqua"><br></span><span class="mc-aqua">鍵卵</span><span class="mc-aqua"><br></span><span class="mc-aqua">トカルト城</span></div>
-
-<div class="bpage"><span class="mc-red">=</span><span class="mc-red mc-bold">ネザー</span><span class="mc-red">=</span><br><span class="mc-gray">○通常→ネザー</span><br><span class="mc-red">○ネザーアスレ入口</span><br><span class="mc-dark_red">△煉獄入口</span><span class="mc-dark_red"><br></span><span class="mc-dark_red">△煉獄商</span><span class="mc-dark_red"><br></span><span class="mc-dark_red">△煉獄最下層入口</span><br><span class="mc-red">○ネザー→通常</span><br><br>=<span class="mc-bold">エンド</span>=<br><span class="mc-gray">○通常→エンド</span><br>△エンド入口<br>△植物庭園<br>△エンド城<br>△エンド→通常</div>
-
-<div class="bpage"><span class="mc-dark_purple">=</span><span class="mc-light_purple mc-bold">追加ダンジョン</span><span class="mc-dark_purple">=</span><br><span class="mc-dark_green">△大図書館</span> <span class="mc-dark_green">△研究室</span><br><span class="mc-dark_red">○悪夢世界</span> <span class="mc-dark_red">○終焉の門</span><br><span class="mc-blue">○亜空間</span><br><span class="mc-gold">△ルーフトップポート</span> <span class="mc-gold">△VIPエリア</span> <span class="mc-green">○C.O.bunker</span> <span class="mc-black">○クラフター地下壕</span><br><span class="mc-black">○blackspace</span> <span class="mc-black">○現代病院</span><br><span class="mc-black">○映画館</span> <span class="mc-black">○ねおちホテル</span><br><span class="mc-black">○倒壊ビル</span> <span class="mc-black">○放送局</span><br><span class="mc-dark_purple">△終わりの神殿</span><br><span class="mc-gray">○羊毛世界</span><br><span class="mc-black">NEO制作拠点</span><br><span class="mc-black">×村人保管場所</span><br></div>
-
-<h2 id="b14">DEATH NOTE</h2>
-
-<p class="note">著：anminmakura　場所：(-1884, 112, -135)</p>
-
-<div class="bpage"><span class="mc-dark_gray mc-bold">It</span> <span class="mc-blue">2</span> <span class="mc-blue">16</span> <span class="mc-blue">80</span> <span class="mc-gold mc-bold">AS</span> <span class="mc-blue">2</span> <span class="mc-blue">16</span> <span class="mc-blue">80</span><br><span class="mc-dark_purple mc-bold">Wi</span> 2 16 80<span class="mc-dark_red"> </span><span class="mc-gold mc-bold">Ra</span> 2 16 80<br><span class="mc-gold mc-bold">EH</span> 2 16 80<span class="mc-dark_red"> </span><span class="mc-gray mc-bold">AEC</span> 2 16 80<br><span class="mc-dark_gray mc-bold">EMi</span> 2 16 80<span class="mc-dark_red"> </span><span class="mc-dark_gray mc-bold">EMa</span> 2 16 80<br><span class="mc-dark_aqua mc-bold">Gu</span> 2 16 80<span class="mc-dark_red"> </span><span class="mc-gray mc-bold">Ga</span> 2 16 80<br><span class="mc-red mc-bold">FB</span> 2 16 80<span class="mc-dark_red"> </span><span class="mc-dark_green mc-bold">Cr</span> 2 16 80<br><span class="mc-dark_green mc-bold">XP</span> 2 16 80<span class="mc-dark_red"> </span><span class="mc-dark_aqua mc-bold">CS</span> 2 16 80<br><span class="mc-dark_gray mc-bold">Ba</span> 2 16 80<span class="mc-dark_red"> </span><span class="mc-dark_purple mc-bold">Sh</span> 2 16 80<br><span class="mc-gray mc-bold">Si</span> 2 16 80<span class="mc-dark_red"> </span><span class="mc-gray mc-bold">Sk</span> 2 16 80<br><span class="mc-dark_gray mc-bold">Sp</span> 2 16 80<span class="mc-dark_red"> </span><span class="mc-dark_green mc-bold">Sl</span> 2 16 80<br><span class="mc-dark_green mc-bold">Zo</span> 2 16 80<span class="mc-dark_red"> </span><span class="mc-light_purple mc-bold">PZ</span> 2 16 80<span class="mc-dark_red"> </span><span class="mc-blue mc-bold mc-italic">En</span><br><span class="mc-gray mc-bold">MS</span> <span class="mc-blue">2</span> <span class="mc-blue">16</span> <span class="mc-blue">80</span><span class="mc-dark_red"> </span><span class="mc-red mc-bold">PT</span> 2 16 80<span class="mc-dark_red"> </span><span class="mc-blue mc-italic">2</span><br><span class="mc-gray mc-bold">Ar</span> 2 16 80<span class="mc-dark_red"> </span><span class="mc-gold mc-bold">Fa</span> 2 16 80<span class="mc-dark_red"> </span><span class="mc-blue mc-italic">16</span><br><span class="mc-gold mc-bold">Bl</span> 2 16 80<span class="mc-dark_red"> </span><span class="mc-red mc-bold">LS</span> 2 16 80<span class="mc-dark_red"> </span><span class="mc-blue mc-italic">80</span><br> </div>
-
-<h2 id="b15">GMbook 1.5</h2>
-
-<p class="note">著：　場所：(-1884, 112, -135)</p>
-
-<div class="bpage">[<span class="mc-gold">現在</span>/<span class="mc-gold">初期</span>] <span class="mc-bold">GM</span> <span class="mc-bold">c</span>/<span class="mc-bold">s</span>/<span class="mc-bold">a</span>/<span class="mc-bold">sp</span><br><br><span class="mc-blue">[方角変更]</span> +z/-x/+x/-z<br><span class="mc-aqua">[移動] </span>↑10 ↑100 ↓10 ↓100 256 0<br><span class="mc-green">[環境] </span>朝 昼 夕 夜 晴 雨 雷<br><span class="mc-gray">[effect]</span> エレポ 暗  光 clear<br><span class="mc-dark_purple">[lvMAX] </span>剣 忍 狩 白 黒 召<br><span class="mc-dark_aqua">[転職]  </span>剣 忍 狩 白 黒 召<br><span class="mc-dark_blue">[職]</span> lvUP ☆ ☆64 HP 1 5<br>    MP 100 400 500 1000<br><span class="mc-gold">[give]</span> CB STR SPA<br><span class="mc-dark_red">[tp]</span> X回路 制作拠点<br><span class="mc-aqua">[その他] </span>死の宣告<span class="mc-aqua"> </span>聖水<br> </div>
-
-<div class="bpage">・<span class="mc-bold">NOAI付与</span><br><span class="mc-bold">・</span><span class="mc-bold">NOAI解除</span><br>・<span class="mc-bold">ﾌﾞﾛｯｸｽﾎﾟﾅｰ y-1 </span><br>・<span class="mc-bold">ﾄﾛｯｺｽﾎﾟﾅｰ c=1</span><br>・<span class="mc-bold">アイテム c=1</span><br>・<span class="mc-bold">村人 c=1</span><br><span class="mc-bold">・</span><span class="mc-bold">r=10 c=1</span><span class="mc-bold"><br>・</span><span class="mc-bold">ﾌﾞﾛｯｸｽﾎﾟﾅｰ起動 y-1</span><span class="mc-bold"><br>・</span><span class="mc-bold">ﾄﾛｯｺｽﾎﾟﾅｰ起動 c=1</span></div>
+<div class="bpage">起きてみると、<br>やはりまだ夜だ。<br>しかしなぜか、<br>いつもより体の調子が良い。<br>朝にならないのは不思議だが、ならないものはならないので、<br><br>私はさっきのアイテムを<br>調べ始めた...</div>
 
 <h2 id="b16">剣士スキル改変</h2>
 
@@ -256,81 +390,37 @@ description: "本・読み物"
 
 <div class="bpage"><span class="mc-dark_gray mc-bold">プチブラック改変<br>吸い込み対象からプレーヤーを除外<br>範囲 10m→25m<br>tick間ダメージが18→25</span><br><br><br> </div>
 
-<h2 id="b22">超・作業台パーフェクトガイド</h2>
+<h2 id="b2">NEO固有エンチャント解説</h2>
 
-<p class="note">著：ラフト・スパーク　場所：(-1896, 6, -76)</p>
+<p class="note">著：コマンダー　場所：(-12, 135, -57)</p>
 
-<div class="bpage"><span class="mc-dark_gray mc-bold">⬢ チェーン装備</span><span class="mc-dark_gray"><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_gray">█砂利・・・・1<br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方 </span>防具一式<br><span class="mc-white">     ███   </span> <span class="mc-dark_gray">███</span><br><span class="mc-dark_gray">     █</span><span class="mc-white">█</span><span class="mc-dark_gray">█   </span> <span class="mc-dark_gray">█</span><span class="mc-white">█</span><span class="mc-dark_gray">█</span><br><span class="mc-dark_gray">     █</span><span class="mc-white">█</span><span class="mc-dark_gray">█   </span> <span class="mc-dark_gray">█</span><span class="mc-white">█</span><span class="mc-dark_gray">█</span><br><br><span class="mc-dark_gray">     █</span><span class="mc-white">█</span><span class="mc-dark_gray">█   </span> <span class="mc-dark_gray">███</span><br><span class="mc-dark_gray">     ███   </span> <span class="mc-dark_gray">█</span><span class="mc-white">█</span><span class="mc-dark_gray">█</span><br><span class="mc-dark_gray">     ███   </span> <span class="mc-white">███</span></div>
+<div class="bpage"><span class="mc-gold mc-bold mc-italic">「魂の共鳴」</span><br>アイテムが奈落死をも超克してついてくるエンチャント。<br>詳細<br>アイテムを持っていると1分以内にチャット欄にそのアイテムと「共鳴」したことを知らせるコールが流れる。共鳴状態でそのアイテムを持ったまま死ぬとアイテムはドロップせず、持ったままリスポーンできる。</div>
 
-<div class="bpage"><span class="mc-dark_green mc-bold">⬢ エーテルカプセル x9</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">エーテル・・・・1<br><br><br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-dark_green">███</span><br>          <span class="mc-dark_green">███</span><br>          <span class="mc-dark_green">███</span></div>
+<div class="bpage"><span class="mc-dark_red mc-bold mc-italic">注意</span><br>1/100の確率で共鳴中でもロストしてしまう可能性があります(無駄死はしないようにね)<br>共鳴前に死ぬとドロップしないのでロストしてしまいます。</div>
 
-<div class="bpage"><span class="mc-dark_green mc-bold">⬢ H.エーテルカプセル x9</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">ハイエーテル・・・・1<br><br><br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-dark_green">███</span><br>          <span class="mc-dark_green">███</span><br>          <span class="mc-dark_green">███</span></div>
+<h2 id="b7">印板の効果範囲について</h2>
 
-<div class="bpage"><span class="mc-dark_green mc-bold">⬢ S.エーテルカプセル x9</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">スーパーエーテル・・・1<br><br><br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-dark_green">███</span><br>          <span class="mc-dark_green">███</span><br>          <span class="mc-dark_green">███</span></div>
+<p class="note">著：印板屋　場所：(-49, 20, 35)</p>
 
-<div class="bpage"><span class="mc-dark_red mc-bold">⬢ 土 x64</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_red">█</span><span class="mc-dark_gray">荒い土・・・・64</span><br><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-white">███</span><br>          <span class="mc-white">█</span><span class="mc-dark_red">█</span><span class="mc-white">█</span><br>          <span class="mc-white">███</span></div>
+<div class="bpage"><span class="mc-bold mc-underlined">白材強化の印板・黒材強化の印板</span><br>印板を中心に30×30×30<br><br><span class="mc-bold mc-underlined">粉砕の印板（砂利、雪、蜘蛛の巣）</span><br>印板から数えて13×13、上に7<br><br><span class="mc-bold mc-underlined">粉砕の印板（丸石）</span><br>印板から数えて13×13、上に9<br><br><span class="mc-bold mc-underlined">粉砕の印板（原木）</span><br>印板から数えて19×19、上に100ブロック以上</div>
 
-<div class="bpage"><span class="mc-gold mc-bold">⬢ スポンジ x8</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-gold">█</span><span class="mc-dark_gray">フグ・・・・・・・1</span><br><span class="mc-yellow">█</span><span class="mc-dark_gray">黄色い羊毛・・・・1</span><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-yellow">███</span><br>          <span class="mc-yellow">█</span><span class="mc-gold">█</span><span class="mc-yellow">█</span><br>          <span class="mc-yellow">███</span></div>
+<div class="bpage"><span class="mc-bold mc-underlined">収穫の印板系統</span><br>印板から19×19、上に7</div>
 
-<div class="bpage"><span class="mc-dark_aqua mc-bold">⬢ 雪球.zip x4</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-gray">█</span>雪筒<span class="mc-dark_gray">・・・・1<br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><span class="mc-white">     </span><span class="mc-gray">██</span><span class="mc-white">█   </span> <span class="mc-white">█</span><span class="mc-gray">██</span><br><span class="mc-dark_gray">     </span><span class="mc-gray">██</span><span class="mc-white">█</span><span class="mc-dark_gray">   </span> <span class="mc-white">█</span><span class="mc-gray">██</span><br><span class="mc-dark_gray">     </span><span class="mc-white">███</span><span class="mc-dark_gray">   </span> <span class="mc-white">███</span><br><br><span class="mc-dark_gray">     </span><span class="mc-white">███</span><span class="mc-dark_gray">   </span> <span class="mc-white">███</span><br><span class="mc-dark_gray">     </span><span class="mc-gray">██</span><span class="mc-white">█</span><span class="mc-dark_gray">   </span> <span class="mc-white">█</span><span class="mc-gray">██</span><br><span class="mc-dark_gray">     </span><span class="mc-gray">██</span><span class="mc-white">█</span><span class="mc-dark_gray">   </span> <span class="mc-white">█</span><span class="mc-gray">██</span></div>
+<h2 id="b6">知識の本 一</h2>
 
-<div class="bpage"><span class="mc-dark_aqua mc-bold">⬢ エリアエーテル x4</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">エーテル・・・・・・・1</span><br><span class="mc-dark_purple">█</span><span class="mc-dark_gray">コーラスフルーツ・・・1<br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-dark_purple">█</span><span class="mc-dark_green">█</span><span class="mc-dark_purple">█</span><br>          <span class="mc-dark_green">█</span><span class="mc-dark_purple">█</span><span class="mc-dark_green">█</span><br>          <span class="mc-dark_purple">█</span><span class="mc-dark_green">█</span><span class="mc-dark_purple">█</span></div>
+<p class="note">著：先駆者　場所：(-27, 1, 26)</p>
 
-<div class="bpage"><span class="mc-dark_aqua mc-bold">⬢ エリアH.エーテル x4</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">ハイエーテル・・・・・1</span><br><span class="mc-dark_purple">█</span><span class="mc-dark_gray">コーラスフルーツ・・・3<br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-dark_purple">█</span><span class="mc-dark_green">█</span><span class="mc-dark_purple">█</span><br>          <span class="mc-dark_green">█</span><span class="mc-dark_purple">█</span><span class="mc-dark_green">█</span><br>          <span class="mc-dark_purple">█</span><span class="mc-dark_green">█</span><span class="mc-dark_purple">█</span></div>
+<div class="bpage">どうも。私はこの世界を一度制圧したことのある人間だ。名前…「先駆者」とでもしておこうか。<br>冒険の手助けをしたいが、さすがに全て教えてしまうのは面白くないだろう。そうだな、凶悪なモンスターが住んでいる島の情報を渡しておくとするか。もしこの情報が必要なければ、ここで本を閉じても構わない。</div>
 
-<div class="bpage"><span class="mc-gray mc-bold">⬢ ネザー水晶の階段 4s</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-gray">█</span><span class="mc-dark_gray">白の羊毛・・・・・・・1</span><br><span class="mc-gold">█</span><span class="mc-dark_gray">白材強化の印板</span><span class="mc-dark_gray">・・・・1<br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br><span class="mc-white">     </span><span class="mc-gold">█</span><span class="mc-white">█</span><span class="mc-gray">█    █</span><span class="mc-white">█</span><span class="mc-gold">█</span><br><span class="mc-dark_gray">     </span><span class="mc-white">█</span><span class="mc-gray">██    ██</span><span class="mc-white">█</span><br><span class="mc-dark_gray">     </span><span class="mc-gray">███    ███</span></div>
+<div class="bpage">交易島の近くにあるレーザーが出ている島には<span class="mc-light_purple mc-bold mc-underlined">凶悪な蜘蛛</span>が棲みついている。<span class="mc-light_purple mc-underlined">ハサミ</span>を持っていくといいだろう。<br><br>月の形をした島には<span class="mc-light_purple mc-bold mc-underlined">いつまでも残り続けるモンスター</span>がいる。<span class="mc-light_purple mc-underlined">エンダーパール</span>を使って速攻で攻略するのがいいだろう。<br> </div>
 
-<div class="bpage"><span class="mc-gold mc-bold">⬢ 額縁</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-gold">█</span><span class="mc-dark_gray">ボタン・・・・・・・1</span><br><span class="mc-yellow">█</span><span class="mc-dark_gray">棒・・・・・・・・・1</span><br><span class="mc-dark_purple">█</span><span class="mc-dark_gray">木の感圧板・・・・・1<br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-gold">█</span><span class="mc-yellow">█</span><span class="mc-gold">█</span><br>          <span class="mc-yellow">█</span><span class="mc-dark_purple">█</span><span class="mc-yellow">█</span><br>          <span class="mc-gold">█</span><span class="mc-yellow">█</span><span class="mc-gold">█</span></div>
+<div class="bpage">逆さの家のような島には<span class="mc-light_purple mc-bold mc-underlined">非常に凶悪な蜘蛛</span>が棲んでいる。装備が整うまでは近づかないほうがいいだろう。<span class="mc-light_purple mc-underlined">蜘蛛の巣</span>への対処を欠かさないように。<br><br>また、高いところにある島や低いところでも遠い島には強力な敵がいることが多い。最初は初期地点の近くから攻略していくのがおすすめだ。</div>
 
-<div class="bpage"><span class="mc-gray mc-bold">⬢ エリトラ</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gold">█</span><span class="mc-dark_gray">レバー・・・・・・1</span><br><span class="mc-gray">█</span><span class="mc-dark_gray">灰色の染料・・・・1</span><br><span class="mc-dark_gray">█鉄格子・・・・・・1</span><br><span class="mc-aqua">█</span><span class="mc-dark_gray">リード・・・・・・1</span><br><span class="mc-yellow">█</span><span class="mc-dark_gray">羽・・・・・・・・1</span><br><span class="mc-dark_aqua">█</span><span class="mc-dark_gray">ホバーギフト</span><span class="mc-dark_gray">・・・1<br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-gold">█</span><span class="mc-gray">█</span><span class="mc-gold">█</span><br>          <span class="mc-dark_gray">█</span><span class="mc-aqua">█</span><span class="mc-dark_gray">█</span><br>          <span class="mc-yellow">█</span><span class="mc-dark_aqua">█</span><span class="mc-yellow">█</span></div>
+<h2 id="b32">アイの教科書</h2>
 
-<div class="bpage"><span class="mc-gray mc-bold">⬢ リン酸カルシウム</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-red">█</span><span class="mc-dark_gray">ダメージ増加Ⅴ</span><span class="mc-dark_gray">・・・1</span><br><span class="mc-green">█</span><span class="mc-dark_gray">ノックバックⅡ</span><span class="mc-dark_gray">・・・1</span><br><span class="mc-gray">█</span><span class="mc-dark_gray">骨・・・・・・・・・1<br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-green">█</span><span class="mc-red">█</span><span class="mc-green">█</span><br>          <span class="mc-red">█</span><span class="mc-gray">█</span><span class="mc-red">█</span><br>          <span class="mc-green">█</span><span class="mc-red">█</span><span class="mc-green">█</span></div>
+<p class="note">著：狂信者　場所：(-2467, 90, 1733)</p>
 
-<h2 id="b23">このレシピがすごい！簡単作業台ガイド ①</h2>
-
-<p class="note">著：クラフター・モート　場所：(-1896, 6, -76)</p>
-
-<div class="bpage"><span class="mc-gold mc-bold">⬢ Σジャンパー</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_aqua">█</span><span class="mc-dark_gray">ガラス瓶・・・・・1</span><br><span class="mc-gray">█</span><span class="mc-dark_gray">羽・・・・・・・・3</span><br><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-white">█</span><span class="mc-gray">█</span><span class="mc-white">█</span><br>          <span class="mc-gray">█</span><span class="mc-dark_aqua">█</span><span class="mc-gray">█</span><br>          <span class="mc-white">█</span><span class="mc-gray">█</span><span class="mc-white">█</span></div>
-
-<div class="bpage"><span class="mc-gold mc-bold">⬢ Σジャンパー</span><span class="mc-red mc-bold">+</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gold">█</span><span class="mc-dark_gray">∑ジャンパー ・・・1</span><br><span class="mc-gray">█</span><span class="mc-dark_gray">羽・・・・・・・・1</span><br><span class="mc-yellow">█</span><span class="mc-dark_gray">金の人参・・・・・1</span><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-white">█</span><span class="mc-gray">█</span><span class="mc-white">█</span><br>          <span class="mc-yellow">█</span><span class="mc-gold">█</span><span class="mc-yellow">█</span><br>          <span class="mc-gray">█</span><span class="mc-yellow">█</span><span class="mc-gray">█</span></div>
-
-<div class="bpage"><span class="mc-red mc-bold">⬢ 炎剣センサウ</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_red">█</span><span class="mc-dark_gray">溶岩入りバケツ・・ 1</span><br><span class="mc-gold">█</span><span class="mc-dark_gray">ﾌｧｲｱｰﾁｬｰｼﾞ・・・・・1</span><br><span class="mc-red">█</span><span class="mc-dark_gray">ﾌﾞﾚｲｽﾞﾛｯﾄﾞ・・・・・ 1</span><br><span class="mc-yellow">█</span><span class="mc-dark_gray">金ｲﾝｺﾞｯﾄ・・・・・・2</span><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-dark_red">█</span><span class="mc-yellow">█</span><span class="mc-gold">█</span><br>          <span class="mc-white">█</span><span class="mc-yellow">█</span><span class="mc-white">█</span><br>          <span class="mc-gold">█</span><span class="mc-red">█</span><span class="mc-dark_red">█</span></div>
-
-<div class="bpage"><span class="mc-dark_purple mc-bold">⬢ 鬼弓ｹﾞﾎﾞﾙｸﾞﾝ</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">█弓・・・・・・・・1</span><br>█<span class="mc-dark_gray">火打石・・・・・・1</span><br><span class="mc-gold">█</span><span class="mc-dark_gray">リード・・・・・・1</span><br><span class="mc-gray">█</span><span class="mc-dark_gray">糸・・・・・・・・1</span><br><span class="mc-aqua">█</span><span class="mc-dark_gray">ダイヤの斧・・・・1</span><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-dark_gray">█</span><span class="mc-black">█</span><span class="mc-gold">█</span><br>          <span class="mc-black">█</span><span class="mc-gray">█</span><span class="mc-black">█</span><br>          <span class="mc-gold">█</span><span class="mc-black">█</span><span class="mc-aqua">█</span></div>
-
-<div class="bpage"><span class="mc-bold">⬢ </span><span class="mc-dark_blue mc-bold">竜眠</span><span class="mc-gold mc-bold mc-obfuscated">abcde</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gold">█</span><span class="mc-dark_gray">金のクワ・・・・・1</span><br><span class="mc-light_purple">█</span><span class="mc-dark_gray">ﾄﾞﾗｺﾞﾝﾌﾞﾚｽ・・・・・1</span><br><span class="mc-yellow">█</span><span class="mc-dark_gray">金ｲﾝｺﾞｯﾄ・・・・・16</span><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-yellow">█</span><span class="mc-light_purple">█</span><span class="mc-yellow">█</span><br>          <span class="mc-light_purple">█</span><span class="mc-gold">█</span><span class="mc-light_purple">█</span><br>          <span class="mc-yellow">█</span><span class="mc-light_purple">█</span><span class="mc-yellow">█</span></div>
-
-<div class="bpage"><span class="mc-dark_purple mc-bold">⬢ </span><span class="mc-dark_purple mc-bold">ドラゴンの頭</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">█ｳｨｻﾞｰｽｹﾙﾄﾝの頭蓋骨・ 1</span><br><span class="mc-light_purple">█</span><span class="mc-dark_gray">ﾄﾞﾗｺﾞﾝﾌﾞﾚｽ・・・・・・1</span><br><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-white">█</span><span class="mc-light_purple">█</span><span class="mc-white">█</span><br>          <span class="mc-light_purple">█</span><span class="mc-dark_gray">█</span><span class="mc-light_purple">█</span><br>          <span class="mc-white">█</span><span class="mc-light_purple">█</span><span class="mc-white">█</span></div>
-
-<div class="bpage"><span class="mc-gray mc-bold">⬢ ウールピッケル</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gray">█</span><span class="mc-dark_gray">薄灰色の羊毛・・・5</span><br><span class="mc-gold">█</span><span class="mc-dark_gray">棒・・・・・・・・1</span><br><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-gray">███</span><br>          <span class="mc-white">█</span><span class="mc-gold">█</span><span class="mc-white">█</span><br>          <span class="mc-white">█</span><span class="mc-gold">█</span><span class="mc-white">█</span></div>
-
-<div class="bpage"><span class="mc-bold">⬢ </span><span class="mc-dark_aqua mc-bold mc-obfuscated">bb</span>？？？<span class="mc-red mc-bold mc-obfuscated">aa</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gold">█</span><span class="mc-dark_gray">革の解凍防具一式</span><br><span class="mc-red">█</span><span class="mc-red mc-obfuscated">aaa</span><span class="mc-dark_gray">・・・・・・1</span><br><span class="mc-dark_aqua">█</span><span class="mc-dark_aqua mc-obfuscated">bbb</span><span class="mc-dark_gray">・・・・・・1</span><br><span class="mc-yellow">█</span><span class="mc-light_purple">金のリンゴ</span><span class="mc-dark_gray">・・ 6</span><br><span class="mc-light_purple">█</span><span class="mc-light_purple mc-obfuscated">1qaz2w</span><span class="mc-dark_gray">・・・・・1</span><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-gold">█</span><span class="mc-light_purple">█</span><span class="mc-gold">█</span><br>          <span class="mc-dark_aqua">█</span><span class="mc-yellow">█</span><span class="mc-red">█</span><br>          <span class="mc-gold">█</span><span class="mc-light_purple">█</span><span class="mc-gold">█</span></div>
-
-<h2 id="b24">このレシピがすごい！簡単作業台ガイド その2</h2>
-
-<p class="note">著：クラフター・モート　場所：(-1896, 6, -76)</p>
-
-<div class="bpage"><span class="mc-dark_green mc-bold">⬢ ドカン</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-aqua">█</span><span class="mc-dark_gray">エストレーヤ・・・・1</span><br><span class="mc-red">█</span><span class="mc-dark_gray">ファイナル弁当・・・1</span><br><span class="mc-blue">█</span><span class="mc-dark_gray">水入りバケツ・・・・1</span><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>         <span class="mc-white">█</span><span class="mc-aqua">█</span><span class="mc-white">█</span><br>         <span class="mc-white">█</span><span class="mc-red">█</span><span class="mc-white">█</span><br>         <span class="mc-white">█</span><span class="mc-blue">█</span><span class="mc-white">█</span></div>
-
-<div class="bpage"><span class="mc-aqua mc-bold">⬢ ｼｰｹﾝｽｸﾘｴｲﾀｰ</span><br><span class="mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">木のツルハシ・・・・1</span><br><span class="mc-dark_purple">█</span><span class="mc-dark_gray">ムラサキカガミ・・・1</span><br><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br>⬧ 作り方<br>         <span class="mc-white">█</span><span class="mc-dark_purple">█</span><span class="mc-white">█</span><br>         <span class="mc-dark_purple">█</span><span class="mc-dark_green">█</span><span class="mc-dark_purple">█<br>         </span><span class="mc-white">█</span><span class="mc-dark_purple">█</span><span class="mc-white">█</span></div>
-
-<div class="bpage"><span class="mc-gray mc-bold">⬢ 不思議なノート</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_green">█</span>本と羽根ペン<span class="mc-dark_gray">・・・・1</span><br><span class="mc-dark_red">█</span>ドニ<span class="mc-dark_gray">・・・・・・・・1</span><br><span class="mc-black">█無</span><span class="mc-dark_gray">・・・・・・・・・1</span><br><span class="mc-gold">█</span><span class="mc-dark_gray">死んだライオン・・・1</span><br><span class="mc-aqua">█</span><span class="mc-dark_gray">冷凍銃・・・・・・・1</span><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><span class="mc-white">         █</span><span class="mc-gold">█</span><span class="mc-white">█</span><br><span class="mc-black">         █</span><span class="mc-dark_green">█</span><span class="mc-aqua">█</span><br><span class="mc-white">         █</span><span class="mc-dark_red">█</span><span class="mc-white">█</span></div>
-
-<div class="bpage"><span class="mc-blue mc-bold">⬢ シーグリード</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">█</span>骨<span class="mc-dark_gray">・・・・・・・・・1</span><br><span class="mc-dark_red">█</span>棒<span class="mc-dark_gray">・・・・・・・・・1</span><br><span class="mc-gold">█</span>レバー<span class="mc-dark_gray">・・・・・・・1</span><br><span class="mc-gray">█</span>糸<span class="mc-dark_gray">・・・・・・・・・1</span><br><span class="mc-red">█</span>生の羊肉・・・・・・1<br><br><span class="mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>         <span class="mc-white">██</span><span class="mc-gold">█</span><br>         <span class="mc-white">█</span><span class="mc-dark_red">█</span><span class="mc-gray">█</span><br>         <span class="mc-dark_gray">█</span><span class="mc-white">█</span><span class="mc-red">█</span></div>
-
-<div class="bpage"><span class="mc-dark_aqua mc-bold">⬢ イザナギオブジェクト</span><br><span class="mc-bold mc-strikethrough">                     </span><br><span class="mc-gray">█</span>ネザー水晶<span class="mc-dark_gray">・・・・・16</span><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">モノホシザオ・・・・1</span><br><span class="mc-aqua">█</span>ガストの涙<span class="mc-dark_gray">・・・・・1</span><br><span class="mc-red">█</span><span class="mc-dark_gray">マグマクリーム・・・1<br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>         <span class="mc-dark_green">█</span><span class="mc-aqua">██</span><br>         <span class="mc-red">█</span><span class="mc-gray">█</span><span class="mc-red">█</span><br>         <span class="mc-aqua">██</span><span class="mc-dark_green">█</span></div>
-
-<div class="bpage"><span class="mc-dark_purple mc-bold">⬢ ﾄﾜｲﾗｲﾄﾌｫﾚｽﾄ</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_blue">█</span>棘松<span class="mc-dark_gray">・・・・・・・・1</span><br><span class="mc-dark_green">█</span>オークの苗木<span class="mc-dark_gray">・・・・1</span><br><span class="mc-gray">█</span>シラカバの苗木<span class="mc-dark_gray">・・・1</span><br><span class="mc-dark_aqua">█</span>ジャングルの苗木<span class="mc-dark_gray">・・1</span><br><span class="mc-dark_red">█</span>ダークオークの苗木<span class="mc-dark_gray">・1</span><br><span class="mc-green">█</span>サトウキビ・・・・・1<br><span class="mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>         <span class="mc-green">█</span><span class="mc-dark_aqua">█</span><span class="mc-green">█</span><br>         <span class="mc-dark_green">█</span><span class="mc-dark_blue">█</span><span class="mc-dark_red">█</span><br>         <span class="mc-green">█</span><span class="mc-gray">█</span><span class="mc-green">█</span></div>
-
-<h2 id="b25">誰かの日記</h2>
-
-<p class="note">著：ボロボロになって最後の方は読めない　場所：(-3085, 4, -4094)</p>
-
-<div class="bpage">これを読んでいる頃には私が生きている保証はないだろう。<br>だがこの世界で生きていくための最低限必要不可欠な情報を伝える。この世界の秩序が変わったとかそんなことを言っても分からないだろう。簡単に言うとこの世界を維持していた物が乗っ取られたのだ。詳しい話は私も知らないが<br>乗っ取られた衝撃で外界からの侵入を防げ保護が消え次々と世界は羊毛に侵食されていったのだ。</div>
-
-<div class="bpage">あと二つ伝えなければならないことがあるこの世界における絶対不変のルールが存在する。世界の主導者が決まっていることだ。そして主導者は世界を変幻自在にすることができると言われている。したがって今回の場合も世界の主導者が変わったことによる弊害が各地に出ているのだろう。当然だが己が主導者になれば世界を壊すことも作ることも戻すことも可能である。<br><br> </div>
-
-<div class="bpage">そしてあと一つこの世界には私は適応できないようだ。何を言っているのか分からないだろうが主導者が全てを見ているのだ。この書き記しもおそらく主導者は知っているだろう。もしこの世界の<br>を    指す       なら<br>    なん       これ<br><br> </div>
+<div class="bpage">まず見た目だよね。このつぶらな瞳。飼うのにベストなサイズから大型までの多彩なサイズ、そして上目遣い、さらにプレイヤーをゆっくり追いかけてくるあの感じ、とてもピュアじゃないか。デバフ？愛嬌だろ。ワープ？向こうから近づいてきてくれるんだぜ？最高だろ？ちなみに餌はダメージポーション</div>
 
 <h2 id="b26">羊毛生産機の使い方</h2>
 
@@ -354,6 +444,56 @@ description: "本・読み物"
 
 <div class="bpage"><span class="mc-underlined">7.アイ達を固定できるポーションを別途販売しています。アイを待機させたい等の要望にお応えします。！<br>※一度固定したアイは元に戻せないので注意。<br><br></span><span class="mc-gold mc-italic mc-underlined">これで君もアイマイスタ～！</span></div>
 
+<h2 id="b41">エストレーヤ釣りのすすめ</h2>
+
+<p class="note">著：釣り堀管理人　場所：(-2817, 74, -372)</p>
+
+<div class="bpage">エストレーヤ…それは数多くの釣り人が求める、最上級の防具の素材。<br>特別な効果がついているときに、かなり少ない確率でしか釣れないという。<br>釣り人ならば、その夢を追い求めてみないか？</div>
+
+<div class="bpage">[広告]<br>釣りを補助する酒「ボーンスカッシュ」トカルトコルデ、スムフルにて発売中！</div>
+
+<h2 id="b33">伝説の三弓</h2>
+
+<p class="note">著：雷上動マスター　場所：(-2467, 90, 1733)</p>
+
+<div class="bpage">伝説の三弓<br><span class="mc-gold mc-bold mc-italic mc-underlined">「雷上動」</span><span class="mc-aqua mc-bold mc-italic mc-underlined">「水破」</span><span class="mc-green mc-bold mc-italic mc-underlined">「兵破」</span><br>源頼政が大妖怪<span class="mc-red mc-bold mc-italic">「鵼」</span>(ぬえ)を退治するのに用いた特別な弓。<br>源頼光から代々相伝してきた源氏の重宝とされ、弦音が高いことから名づけられたとされている。<br> </div>
+
+<div class="bpage">平安時代、帝の警護を任された源頼政が宮殿の屋根に現れた鵺を射落とす際に使用した。<br>元々、中国の春秋時代の伝説的武将・養由基の所有物とされる。ある晩、頼光の夢枕にその娘・椒花女(しょうかじょ)が現れた。</div>
+
+<div class="bpage">その娘曰く父は自分の弓を譲るに値する人物を求め700歳まで生きたが、とうとう見つからず娘に託して亡くなったと言われた。そして自身も亡くなる旨を伝え、頼光がそれに値する人物と見込み、<span class="mc-gold mc-bold mc-italic mc-underlined">「雷上動」</span>と二本の矢<span class="mc-aqua mc-bold mc-italic mc-underlined">「水破」</span>(すいは)、<span class="mc-green mc-bold mc-italic mc-underlined">「兵破」</span>(ひょうは)を授けられた。</div>
+
+<h2 id="b10">羊の空に挑むために</h2>
+
+<p class="note">著：ウールクリミール　場所：(-1533, 4, -2046)</p>
+
+<div class="bpage">いらっしゃい!羊毛の世界は<br>どうかな?周りを見てくれた<br>なら分かるんだけど。<br>この世界はすっごくもふもふ<br>しているんだ！<br>どう?いい世界でしょ?<br>君達の助けになるような<br>僕の親友も読んでおいたから<br>ぜひ攻略に役立ててくれよ！</div>
+
+<div class="bpage">挨拶はさておきこの世界に<br>ついて少しだけ説明するね!<br>まずはこの世界でやる事に<br>ついてざっくり言うと<br><br>ポータル数は5ついずれも<br>高位島にあるみたいだね<br>そしてポータルがある島には<br>帰るために必要な解結晶が<br>5つ存在しているんだ<br>それらを集めると元の世界に<br>帰ることができるみたい。<br> </div>
+
+<div class="bpage">残念だけどここのアイテム<br>は持ち出せないし、<br>持ち込みも出来ないみたい。<br>要するように現地物資で<br>やりくりしてってことだね。<br>肝心の物資の事は心配無用<br>見えている交易島で<br>攻略に必要なものほぼ全て<br>を揃えることができるよ。<br>値段は羊毛が全てだね。<br> </div>
+
+<div class="bpage">島報酬のランクチェスト<br>からは経験値が出なく<br>なってる代わりに<br>羊スポナーとエンダーパール<br>が出るみたい。<br>僕の友達をどれだけ<br>使いこなせるかが<br>攻略の鍵だね!<br>君たちなら心配いらないと<br>思うけど新しい敵は今まで<br>見たことないスキルや<br>攻撃をしてくるから注意が<br>必要だよ。</div>
+
+<div class="bpage">余談なんだけど私の他にも<br>あなたを支援している<br>W&amp;D社があるみたい<br>私はその人たちについては<br>全く知らないのよね。<br>少なくとも協力してくれる<br>みたいだけど。<br><br>話は以上よ、応援しているわ<br>勇敢な貴方達に羊の加護あれ。<br><br>ウール・クリミール</div>
+
+<h2 id="b31">本家元ネタ分析帳</h2>
+
+<p class="note">著：三代目兵長六代目曹長　場所：(-2467, 90, 1733)</p>
+
+<div class="bpage">FF:ケアル、ホーリー、ジオクラッシュ、エンアスピル、ディア、賢者の杖、悟りの杖、エーテル系統、エリクサー系統etc...<br>ドラクエ:トラップ系3種、マジャスティス、パルプンテ、ルーラ、イオナズン、シミックetc...<br>ブロント語録:黄金の鉄の塊<br>ニンジャスレイヤー:ｱｲｴｴｴ、ｱｲｻﾂ、ニンジャソード、忍者の魂、スレイヤー<br><br> </div>
+
+<div class="bpage">モンハン:きゅっきゅっきゅっニャー、ワイルドクッキング<br>まどマギ:僕と契約して(以下略)<br>風タク:マジックシールド、ヘビィブーツ、ミラーシールド<br>ジョジョ:エイジャの赤石<br>マリオ:スーパーキノコ、ファイアフラワー、土管<br>仮面ライダー:ファイナルベント<br>東方:イザナギオブジェクト<br>スマブラ:ホームランバット<br>チャー研:放火魔の勧め<br> </div>
+
+<div class="bpage">マスクウェルの不思議なノート:冷凍銃、死んだライオン、ドニ、無、不思議なノート<br>遊戯王:青眼の白龍の鱗<br>ゴーストバスターズ:ポジトロンコライダーレプリカ<br>パタポン３:鬼弓 ゲボルングン<br>ポケモン:ぼろのつりざお、ふつうのつりざお、すごいつりざお<br>艦これ:高速修理剤<br>サイレントヒル:三角様<br> </div>
+
+<div class="bpage">真女神転生３:四騎士とそのスキル<br>ソードワールド2.5:ススガミ、ススガミノオトシゴ<br>...etc<br> </div>
+
+<h2 id="b47">秘伝の書</h2>
+
+<p class="note">著：名前が読み取れない　場所：(-2901, 148, -273)</p>
+
+<div class="bpage"><span class="mc-dark_gray">⬢ 廃ポーション</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_red">█</span><span class="mc-black mc-obfuscated">haipo</span><span class="mc-black">...9</span><span class="mc-black"> </span><span class="mc-gold">█</span><span class="mc-black mc-obfuscated">haipo</span><span class="mc-black">...9</span><br><span class="mc-dark_purple">█</span><span class="mc-black mc-obfuscated">haipo</span><span class="mc-black">...9</span><span class="mc-black"> </span><span class="mc-gray">█</span><span class="mc-black mc-obfuscated">haipo</span><span class="mc-black">...9</span><br><span class="mc-aqua">█</span><span class="mc-black mc-obfuscated">haipo</span><span class="mc-black">...9</span><span class="mc-black"> </span><span class="mc-yellow">█</span><span class="mc-black mc-obfuscated">haipo</span><span class="mc-black">...9</span><br><span class="mc-dark_aqua">█</span><span class="mc-black mc-obfuscated">haipo</span><span class="mc-black">...9</span><span class="mc-black"> </span><span class="mc-light_purple">█</span><span class="mc-light_purple mc-obfuscated">haipo</span><span class="mc-black">...9</span><br><span class="mc-red">█</span><span class="mc-black mc-obfuscated">haipo</span><span class="mc-black">...9</span><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                     </span> <br><span class="mc-dark_gray">⬧ 作り方</span><br>         <span class="mc-dark_red">█</span><span class="mc-gold">█</span><span class="mc-dark_purple">█</span><br>         <span class="mc-gray">█</span><span class="mc-aqua">█</span><span class="mc-yellow">█</span><br>         <span class="mc-dark_aqua">█</span><span class="mc-light_purple">█</span><span class="mc-red">█</span></div>
+
 <h2 id="b28">オマエ モ ハラ ヘッテルノカ？</h2>
 
 <p class="note">著：飢狼(がろー)　場所：(-2490, 90, 1730)</p>
@@ -368,6 +508,58 @@ description: "本・読み物"
 
 <div class="bpage"><span class="mc-bold">是非、農業畜産漁業鹵獲を通じてこの世界を生き抜くことを楽しんでほしい。<br><br></span><span class="mc-bold mc-underlined">ちなみに空腹エフェクトを受けている間はMP消費が5倍だ。</span></div>
 
+<h2 id="b56">乗艦の誘い</h2>
+
+<p class="note">著：艦長　場所：(-2866, 56, -2474)</p>
+
+<div class="bpage">質問や攻略情報まとめバグ報告のための<span class="mc-dark_green mc-italic">TUSB</span><span class="mc-green mc-italic"> NEO</span>の公式<span class="mc-blue mc-italic">discord</span>です。<br>何か困ったことがあれば<span class="mc-dark_red mc-bold mc-underlined">こちら</span>に連絡ください。<br>「<span class="mc-green mc-italic">NEO</span>始めたよ〜！」と門出のスクショをアップしてもらえるだけでもとても嬉しいです。</div>
+
+<div class="bpage">:@艦長 nemo<br>:@副長 nowa<br>:@将軍<br>宵闇<br>夜猫<br>朝桜<br>揚げ物<br><br> </div>
+
+<div class="bpage">:@専任伍長 技術的協力者<br>:@大佐 モデレーター<br>:@軍曹 デバッガー<br>:@一等兵<br>:@盟友<br>:@出撃可能！<br>:@クルー</div>
+
+<div class="bpage"><br><br><span class="mc-dark_red mc-bold mc-italic mc-underlined">こちら...</span></div>
+
+<h2 id="b66">金床愛好家</h2>
+
+<p class="note">著：直属軍参謀　場所：(1317, 41, 1561)</p>
+
+<div class="bpage">やっと見つけた。主の封印されし「全能の一」。過去の力さえ取り戻せれば主に敵はない。簒奪者との決戦の前になんとか届けなくては。<br>いずれここにくるであろうTUSBerにも２つの忠告を残しておこう。</div>
+
+<div class="bpage">1つは良い報せだ。「王」としての主は終焉の戦いで、この死神の鎌を振りかざすような不粋な方ではない、、、はず。<br>もう1つは悪い報せ。<br><span class="mc-bold mc-underlined">システムキーパーが暴走した。</span><br>いずれにせよここは寒すぎる、二度ときてやるもんか。</div>
+
+<h2 id="b51">鋼鉄の魔術師</h2>
+
+<p class="note">著：アイアン=カトリーナ　場所：(-2850, 47, -2517)</p>
+
+<div class="bpage">私は彼に守られて来た。<br>鋼の体を持ち、主を護る為に存在する心無き騎士<br>体の弱い私からしたらとても心強い存在だ<br>魔力の半分を代償に500年は動くようにしてある。<br>後の私の後継者や弟子達も守ってくれるだろう<br>あの深淵の化け物共からも...</div>
+
+<div class="bpage">鉄獅子はよう働いてくれるよ<br>私に近寄るアンデッドや魔物を叩き潰し投げ飛ばし殴り殺してくれる<br>近接攻撃が苦手な私に代わって戦ってくれるおかげで素材の採取を安心して行える<br>時々花を私にプレゼントしてくれるのだがどういう意図があるのだろう？断じてときめいてなどおらんぞ。</div>
+
+<div class="bpage">...所詮は鉄なのだろう<br>鉄獅子は..Wilhelmの肉体はどんどん錆びて行っている<br>この世界に存在しない金属を使っている為直すことは出来ない。<br>だがこれでいいのだろう...<br>わたしは、これで心置きなく逝ける。<br>230年..か...永かった人生だったが、短くもあった....<br>最後まで私を支えてくれたのはお前だけだったよ...</div>
+
+<h2 id="b42">先駆者の書置き</h2>
+
+<p class="note">著：先駆者　場所：(-2784, 79, -384)</p>
+
+<div class="bpage">道場は何度でも報酬とスポナーが復活する無限ダンジョンとなりました。<br>面倒な蔦登りはなくなり、下から上に進んで行くことになります。<br>道場にはTUSBの特殊なmobに対応する訓練として九つの特徴的なスポナーを配置しました。</div>
+
+<div class="bpage">それらのスポナーの下の九つの結界を解除していくことがクリア条件です。<br>上記のスポナーは強敵揃いで、さらに道場内では体力増強も切れてしまいますが、道場内に限り特殊アイテム「道着」が使えます。<br><br> </div>
+
+<div class="bpage">道着には追加エンチャント「虹の加護」がついており滑空することで強力なバフを得ます。特殊エンチャントやスキルを活用して道場制覇を目指してください。</div>
+
+<div class="bpage">復活スポナー<br>アーマーゾンビ<br><br>ゴースト<br>パンプキンキッド<br>ニンジャ<br>カースβ<br>魔術師<br>コンバットキャリアー<br>ルナティックアイ<br>しんえんちゃま<br> </div>
+
+<h2 id="b54">もしかして:</h2>
+
+<p class="note">著：先駆者　場所：(-2897, 56, -2474)</p>
+
+<div class="bpage">もしかして:<br>食糧→クラウディア初期地点の村人像の後ろにパンプキンπの成る木があります。他にもコレクターズブティックの三代目攻略者AlgaeDareさんからは無限食糧を入手できるとか。<br>武器防具→道場が無限ダンジョンに変更されてます。クリア報酬に武器防具一式揃っていて、かつ無限に再獲得できるのでご活用ください。</div>
+
+<div class="bpage">日用品→追加商人との交易やコレクターズブティックでお買い求めください。<br>エリトラ→ニコイチ修理によるリペアコスト帳消しバグができなくなっています。これに伴い超作業台のエリトラ耐久値の増加や大規模ディメンション攻略報酬として固有エリトラが追加など変更されています。</div>
+
+<div class="bpage">またネザーアスレ「バードケージ」が大幅に調整され、無限ダンジョンとなっております。既存の報酬とは別に、エリトラのための無限報酬やタイムごとの追加報酬もあります。</div>
+
 <h2 id="b29">宝の地図[神山]</h2>
 
 <p class="note">著：先駆者　場所：(-2467, 90, 1733)</p>
@@ -380,47 +572,43 @@ description: "本・読み物"
 
 <div class="bpage"><span class="mc-dark_gray mc-bold">トカルト城が見える氷結の歯車にて、財宝発見。氷に閉ざされていて回収はできなかったため、座標を残す。<br><br></span><span class="mc-dark_gray mc-bold mc-underlined">1627 6 2448</span></div>
 
-<h2 id="b31">本家元ネタ分析帳</h2>
+<h2 id="b49">Mushroom underground world</h2>
 
-<p class="note">著：三代目兵長六代目曹長　場所：(-2467, 90, 1733)</p>
+<p class="note">著：anminmakura　場所：(-2906, 50, -2522)</p>
 
-<div class="bpage">FF:ケアル、ホーリー、ジオクラッシュ、エンアスピル、ディア、賢者の杖、悟りの杖、エーテル系統、エリクサー系統etc...<br>ドラクエ:トラップ系3種、マジャスティス、パルプンテ、ルーラ、イオナズン、シミックetc...<br>ブロント語録:黄金の鉄の塊<br>ニンジャスレイヤー:ｱｲｴｴｴ、ｱｲｻﾂ、ニンジャソード、忍者の魂、スレイヤー<br><br> </div>
+<div class="bpage">V三三三三三三三三三三三三<br> V三三三三   三三三三三三<br>  V三VV三V   V三三三三三三<br>   三  三      V三三  V三<br>   三  三       V三V   VV <br>   Ｖ EX Dungeon<br>    The crazy mushroom<br>    underground world...<br><br>{二二二}      <br>   ii        {二二二}   <br>   ii           ii   <br>   ii  {二二二} ii    </div>
 
-<div class="bpage">モンハン:きゅっきゅっきゅっニャー、ワイルドクッキング<br>まどマギ:僕と契約して(以下略)<br>風タク:マジックシールド、ヘビィブーツ、ミラーシールド<br>ジョジョ:エイジャの赤石<br>マリオ:スーパーキノコ、ファイアフラワー、土管<br>仮面ライダー:ファイナルベント<br>東方:イザナギオブジェクト<br>スマブラ:ホームランバット<br>チャー研:放火魔の勧め<br> </div>
+<div class="bpage">この世界に行く前に２つ注意点があります。<br>1.この世界に光はないです。随時真っ暗です。 松明等を持っていく事をオススメします。<br>2.一度入ると「死ぬか」「帰還ゲート」 に入らなければ帰る事が出来ませんので 行く際はくれぐれも注意して下さい。<br>それでは良い地下世界の旅を！</div>
 
-<div class="bpage">マスクウェルの不思議なノート:冷凍銃、死んだライオン、ドニ、無、不思議なノート<br>遊戯王:青眼の白龍の鱗<br>ゴーストバスターズ:ポジトロンコライダーレプリカ<br>パタポン３:鬼弓 ゲボルングン<br>ポケモン:ぼろのつりざお、ふつうのつりざお、すごいつりざお<br>艦これ:高速修理剤<br>サイレントヒル:三角様<br> </div>
+<h2 id="b52">Cloudear</h2>
 
-<div class="bpage">真女神転生３:四騎士とそのスキル<br>ソードワールド2.5:ススガミ、ススガミノオトシゴ<br>...etc<br> </div>
+<p class="note">著：anminmakura　場所：(-2907, 50, -2510)</p>
 
-<h2 id="b32">アイの教科書</h2>
+<div class="bpage">ここから先はこのスカイブロックとは別の世界となっております。<br>そこのゲートをくぐる事により、行く事ができます。<br>尚、あちらではアドベンチャーモードとなるので<br>そういう面を含めて色々とご注意ください。<br><br>それでは良い空の旅を〜</div>
 
-<p class="note">著：狂信者　場所：(-2467, 90, 1733)</p>
+<h2 id="b55">Table Mountain</h2>
 
-<div class="bpage">まず見た目だよね。このつぶらな瞳。飼うのにベストなサイズから大型までの多彩なサイズ、そして上目遣い、さらにプレイヤーをゆっくり追いかけてくるあの感じ、とてもピュアじゃないか。デバフ？愛嬌だろ。ワープ？向こうから近づいてきてくれるんだぜ？最高だろ？ちなみに餌はダメージポーション</div>
+<p class="note">著：anminmakura　場所：(-2894, 46, -2476)</p>
 
-<h2 id="b33">伝説の三弓</h2>
+<div class="bpage">{&quot;text&quot;:&quot;    T&quot;&quot;iWw_W==wWT&quot;&quot;!iNT\n    iTWw_Li_=wWT&quot;PilwW\n____ uWwiL_=WT&quot;&quot;&quot;uWWN\n     &quot;=_.iWilWuPKvUYT___\n        iuYLiN&quot;&quot;vNMN/   &quot;=_\n  ～ Ex Dungeon &quot;&quot;&quot;&quot;       /\n         Table Mountain ～_\n_____/&quot;=.__           /&quot;~\n     TYuWilWwTTZ&quot;~tKF&quot;\n      TNWWwuY/PWiFUu\n      &quot;}</div>
 
-<p class="note">著：雷上動マスター　場所：(-2467, 90, 1733)</p>
+<div class="bpage">注意：これより先はインベントリアイテムが固定されます！ インベントリ内のアイテムは削除されるので、 行く際は何も持たずに行くことを強くおススメします。<br>尚、一度入るとアドべンチャーになりますので、 リスポーンや帰還した際に、そこの木の感圧版で サバイバルに変更できますのでご使用下さい。 </div>
 
-<div class="bpage">伝説の三弓<br><span class="mc-gold mc-bold mc-italic mc-underlined">「雷上動」</span><span class="mc-aqua mc-bold mc-italic mc-underlined">「水破」</span><span class="mc-green mc-bold mc-italic mc-underlined">「兵破」</span><br>源頼政が大妖怪<span class="mc-red mc-bold mc-italic">「鵼」</span>(ぬえ)を退治するのに用いた特別な弓。<br>源頼光から代々相伝してきた源氏の重宝とされ、弦音が高いことから名づけられたとされている。<br> </div>
+<div class="bpage">必須：エンダーチェスト使用してアイテムを持ち帰ることや、 通常世界のアイテムを持っていくことは可能です。 <br><br>警告：直接積み上げて上に行くのは「それなり」の 対策をしているのであまりおススメはしません！<br>上記のことを注意しつつお楽しみ下さい。 それでは幸運を祈る！</div>
 
-<div class="bpage">平安時代、帝の警護を任された源頼政が宮殿の屋根に現れた鵺を射落とす際に使用した。<br>元々、中国の春秋時代の伝説的武将・養由基の所有物とされる。ある晩、頼光の夢枕にその娘・椒花女(しょうかじょ)が現れた。</div>
+<h2 id="b9">Woosigson</h2>
 
-<div class="bpage">その娘曰く父は自分の弓を譲るに値する人物を求め700歳まで生きたが、とうとう見つからず娘に託して亡くなったと言われた。そして自身も亡くなる旨を伝え、頼光がそれに値する人物と見込み、<span class="mc-gold mc-bold mc-italic mc-underlined">「雷上動」</span>と二本の矢<span class="mc-aqua mc-bold mc-italic mc-underlined">「水破」</span>(すいは)、<span class="mc-green mc-bold mc-italic mc-underlined">「兵破」</span>(ひょうは)を授けられた。</div>
+<p class="note">著：EternalReality56　場所：(-1533, 4, -2046)</p>
 
-<h2 id="b34">クラフターがNEOに迷い込んだ件</h2>
+<div class="bpage">W&amp;E社が開発した<br>羊毛生産機<br>同社の開発でも確実に違うところだいくつもあるのだ<br><br>まず見てもらえれば分かると思うがこの世界を攻略するには十分すぎるほどの設備となっている。<br>最大出力までスポナーを設置せずとも十分な効率を得られるであるということ。<br><br>そして</div>
 
-<p class="note">著：Mappy3150　場所：(-2467, 90, 1733)</p>
+<div class="bpage">自分で追加増設できるように配置してあるので自分好みにカスタマイズできるこの創造性の高さが人気である。<br><br>こういった機能を搭載するにあたって少し肥大化してしまった面はあるだろうが<br>見た目に劣らない高効率な設備となっている。<br></div>
 
-<div class="bpage">私はMappy、<br>ただのクラフターだ。<br>今日も今日とてこの四角い世界で<br>生活をしている。しかし、<br>今日は何か変だ。<br>いつもは心地よいベッドもなぜか<br>冷たい。起きてみると、私は<br>なぜかクォーツブロックの上に<br>いた。<br>「ここはどこだ...私の家は？」</div>
+<div class="bpage">W&amp;E社のコメント<br><br>まずは謝罪から。<br><br>攻略してもらうに当たってこちらで出せる最大限の支援をしていたのだが、一部の支援が遅れていたことを確認しました。本当に申し訳なかったです。なんですが、当社で用意できる最高峰の羊毛生産機を用意しておきました。攻略に役立ててもらえると幸いです。</div>
 
-<div class="bpage">あたりを見回し、調べてみたが<br>どうやらここは浮島のようだ。<br>いったいなぜこんなところに私はいるのか、そしてここは<br>どこなのか。<br>何もわからないがここに<br>いるだけではお腹が減るだけだ。<br>私ははじめに後ろの島へ行った。</div>
+<div class="bpage">しかしながらあのような過酷な状況において現時点で１０人もの突破者を出している聞いた。流石に私も驚いたよ。何はともあれこの世界に来たんだ、楽しんでおくれよ。<br>送付先は大きい羊島と呼べば伝わるだろうか？<br>君たちが来る頃には届いているはずだ。確認してみるといい。<br><br></div>
 
-<div class="bpage">後ろの島は幸いにも近いためそれほど時間はかからなかった。<br>「これは...月を模しているのか？」<br>石の煉瓦でつくられたこの島は周りにある島々と比べてとても小さいものの、武器が無い今は敵が沸いた場合とても危険だ。私は慎重に島を調べた。そしていくつかのアイテムを見つけた。</div>
-
-<div class="bpage">ツタやハサミ、松明や<br>ポーション、骨まであった。<br>これらのアイテムを調べる前に、<br>アイテムの中にベッドが<br>あったため、私はベッドを<br>設置し、眠りについた...<br>しかし...なにか変だ、いつもと<br>違い、いつまでたっても目が<br>覚めない。</div>
-
-<div class="bpage">起きてみると、<br>やはりまだ夜だ。<br>しかしなぜか、<br>いつもより体の調子が良い。<br>朝にならないのは不思議だが、ならないものはならないので、<br><br>私はさっきのアイテムを<br>調べ始めた...</div>
+<div class="bpage">では<br><br>羊なき冒険者に栄光あれ<br><br>ウール・アビュース</div>
 
 <h2 id="b35">「ダンテ」の手記</h2>
 
@@ -474,125 +662,15 @@ description: "本・読み物"
 
 <div class="bpage"><span class="mc-dark_purple">そしても一つ</span><span class="mc-dark_red">悪い</span><span class="mc-dark_purple">ニュース！！！</span><br><span class="mc-black mc-bold mc-italic">例の防衛装置、、、<br>壊れてまーす☆</span><br>老朽化してたのが神のくしゃみ₍余波₎でお陀仏w<br>そこでクラフター君直してみてよ<br>君ならできるｯ！<br>みんなの<span class="mc-red">命</span>は君に次第～<br>ざんねんでした〜〜</div>
 
-<h2 id="b37">結界の外に興味はありませんか？</h2>
+<h2 id="b25">誰かの日記</h2>
 
-<p class="note">著：オーパーツ収集人　場所：(-2471, 90, 1744)</p>
+<p class="note">著：ボロボロになって最後の方は読めない　場所：(-3085, 4, -4094)</p>
 
-<div class="bpage"><span class="mc-bold">外には異世界や別時代の危険な存在が転移してくるように、別世界の貴重品が散在しています。<br>私はその中でもera9のオーパーツを収集しています。<br><br>貴方には我々のような制約がないので、終焉の地での決着の後、結界の外を、本当の亜空間を知ることでしょう。その時までご贔屓に</span></div>
+<div class="bpage">これを読んでいる頃には私が生きている保証はないだろう。<br>だがこの世界で生きていくための最低限必要不可欠な情報を伝える。この世界の秩序が変わったとかそんなことを言っても分からないだろう。簡単に言うとこの世界を維持していた物が乗っ取られたのだ。詳しい話は私も知らないが<br>乗っ取られた衝撃で外界からの侵入を防げ保護が消え次々と世界は羊毛に侵食されていったのだ。</div>
 
-<h2 id="b38">welcome</h2>
+<div class="bpage">あと二つ伝えなければならないことがあるこの世界における絶対不変のルールが存在する。世界の主導者が決まっていることだ。そして主導者は世界を変幻自在にすることができると言われている。したがって今回の場合も世界の主導者が変わったことによる弊害が各地に出ているのだろう。当然だが己が主導者になれば世界を壊すことも作ることも戻すことも可能である。<br><br> </div>
 
-<p class="note">著：入国審査官「ナポリ」　場所：(-2460, 90, 1744)</p>
-
-<div class="bpage">商人の本拠地にようこそ！<br>インスペクターのナポリだ<br>ギルドマスターに代わり歓迎するよ。<br><br>招待状型転移装置は先ほど拝見した<br>帰りの船は間違えないようにな<br>行きと同じ船に乗れば手ぶらで帰れるさ</div>
-
-<div class="bpage">ところで、この場所は初めてかな？<br>見ての通り商人のハブになってる<br>この屋上が空港みたいなありさまだ<br><br>それから一つ忠告だ。<br>結界の外には絶対でるな。<br><span class="mc-underlined">この世界は狂ってる。</span></div>
-
-<div class="bpage">これは比喩じゃない、<br>本当に人を選ぶ無慈悲な世界なんだ。<br>ただ安心しろ、結界内は安全だ。<br><br>最近、結界が不安定らしいが<br>それは隣のビルの「トリノ」の担当だ<br>F2の連絡通路から行ってみるといい</div>
-
-<div class="bpage">より深い話を聞きたいなら<br>ギルドマスター「ダンテ」様だな<br>F1のVIPルームに立ち入れたらの話だな</div>
-
-<h2 id="b39">TUSB NEO v12.2.k</h2>
-
-<p class="note">著：Ver2 アップデート！　場所：(-2482, 100, 1795)</p>
-
-<div class="bpage"><span class="mc-dark_blue mc-bold">アプデ内容まとめ</span><br><br><span class="mc-blue mc-bold mc-underlined">・ENDの大改変</span><span class="mc-blue mc-bold"><br>・全てのマイナーアプデ含まれたバグを修正<br>・その他TUSBneoサーバーでこれまでに報告された全てのバグ修正<br>・テクスチャのアップデート<br>・ルートテーブルの改編<br>・アップデートエリアの完成</span><br> </div>
-
-<div class="bpage"><span class="mc-blue mc-bold">・スキル設定場の大改変<br>・ストラクチャーデータの追加<br>・村人の追加修正と村人バックアップエリアの追加<br>・通常世界、ネザー、トカルト、大図書館、亜空間の改変<br>・ワールドオプション(防具縛り)の最適化<br>・攻略率表示の修正</span><br> </div>
-
-<div class="bpage"><span class="mc-blue mc-bold">・村人交易の見直し<br>・スキルの追加、調整<br>・印判の大量追加<br>・超作業代の大量追加<br>・一部島のスポナーの見直し<br>・一部島の報酬見直し<br>・予期していないフレームの削除<br>etc….</span></div>
-
-<h2 id="b40">もっと！？ 超・作業台上級者向けガイド ～防具編～</h2>
-
-<p class="note">著：ラフト・スパーク　場所：(-2817, 74, -372)</p>
-
-<div class="bpage"><span class="mc-blue mc-bold">⬢ 潜水服一式</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gold">█</span><span class="mc-dark_gray">圧縮防具の印玉-革-・1</span><br><span class="mc-blue">█</span><span class="mc-dark_gray">生魚・・・・・・・・1</span><br><span class="mc-dark_aqua">█</span><span class="mc-dark_gray">ﾌﾟﾘｽﾞﾏﾘﾝの欠片・・・・3</span><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-blue">█</span><span class="mc-dark_aqua">█</span><span class="mc-blue">█</span><br>          <span class="mc-dark_aqua">█</span><span class="mc-gold">█</span><span class="mc-dark_aqua">█</span><br>          <span class="mc-blue">█</span><span class="mc-dark_aqua">█</span><span class="mc-blue">█</span></div>
-
-<div class="bpage"><span class="mc-dark_blue mc-bold">⬢ 怨霊防具一式</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gold">█</span><span class="mc-dark_gray">圧縮防具の印玉-革-・1</span><br><span class="mc-dark_gray">█クモの巣・・・・・・1</span><br><span class="mc-gray">█</span><span class="mc-dark_gray">骨・・・・・・・・・5</span><br><span class="mc-red">█</span><span class="mc-dark_gray">腐った肉・・・・・・5<br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-dark_gray">█</span><span class="mc-gray">█</span><span class="mc-dark_gray">█</span><br>          <span class="mc-red">█</span><span class="mc-gold">█</span><span class="mc-red">█</span><br>          <span class="mc-dark_gray">█</span><span class="mc-gray">█</span><span class="mc-dark_gray">█</span></div>
-
-<div class="bpage"><span class="mc-gold mc-bold">⬢ 雷光一式</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gold">█</span><span class="mc-dark_gray">圧縮防具の印玉-革-・1</span><br><span class="mc-yellow">█</span><span class="mc-dark_gray">金の剣・・・・・・・1</span><br><span class="mc-green">█</span><span class="mc-dark_gray">金のﾂﾙﾊｼ・・・・・・1</span><br><span class="mc-red">█</span><span class="mc-dark_gray">黄色の羊毛・・・・・1<br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-red">█</span><span class="mc-yellow">█</span><span class="mc-red">█</span><br>          <span class="mc-green">█</span><span class="mc-gold">█</span><span class="mc-green">█</span><br>          <span class="mc-red">█</span><span class="mc-yellow">█</span><span class="mc-red">█</span></div>
-
-<div class="bpage"><span class="mc-dark_gray mc-bold">⬢ シマトラ装備一式</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gray">█</span><span class="mc-dark_gray">圧縮防具の印玉-鎖-・1</span><br><span class="mc-dark_gray">█鉄格子・・・・・・・1</span><br><span class="mc-dark_purple">█</span><span class="mc-dark_gray">石・・・・・・・・・2<br><br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-dark_gray">█</span><span class="mc-dark_purple">█</span><span class="mc-dark_gray">█</span><br>          <span class="mc-dark_purple">█</span><span class="mc-gray">█</span><span class="mc-dark_purple">█</span><br>          <span class="mc-dark_gray">█</span><span class="mc-dark_purple">█</span><span class="mc-dark_gray">█</span></div>
-
-<div class="bpage"><span class="mc-red mc-bold">⬢ リベラフレイム一式</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gold">█</span><span class="mc-dark_gray">圧縮防具の印玉-革-・1</span><br><span class="mc-dark_red">█</span><span class="mc-dark_gray">マグマブロック・・・1</span><br><span class="mc-red">█</span><span class="mc-dark_gray">溶岩入りバケツ</span><span class="mc-dark_gray">・・・1<br><br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-dark_red">█</span><span class="mc-red">█</span><span class="mc-dark_red">█</span><br>          <span class="mc-red">█</span><span class="mc-gold">█</span><span class="mc-red">█</span><br>          <span class="mc-dark_red">█</span><span class="mc-red">█</span><span class="mc-dark_red">█</span></div>
-
-<div class="bpage"><span class="mc-dark_aqua mc-bold">⬢ ﾌﾟﾘｽﾞﾑｿｰｻﾗｰ一式</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gold">█</span><span class="mc-dark_gray">圧縮防具の印玉-革-・・1</span><br><span class="mc-blue">█</span><span class="mc-dark_gray">ラピスラズリー・・・・2</span><br><span class="mc-aqua">█</span><span class="mc-dark_gray">ﾌﾟﾘｽﾞﾏﾘﾝｸﾘｽﾀﾙ・・・・・・1</span><br><span class="mc-light_purple">█</span><span class="mc-dark_gray">コーラスフラワー・・・1<br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-aqua">█</span><span class="mc-light_purple">█</span><span class="mc-aqua">█</span><br>          <span class="mc-blue">█</span><span class="mc-gold">█</span><span class="mc-blue">█</span><br>          <span class="mc-aqua">█</span><span class="mc-light_purple">█</span><span class="mc-aqua">█</span></div>
-
-<div class="bpage"><span class="mc-gray mc-bold">⬢ ミラーアーマー</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gray">█</span><span class="mc-dark_gray">圧縮防具の印玉-鉄-・1</span><br><span class="mc-dark_gray">█重量感圧板・・・・・1</span><br><span class="mc-aqua">█</span><span class="mc-dark_gray">ミラーシールド</span><span class="mc-dark_gray">・・・1</span><br><span class="mc-dark_aqua">█</span><span class="mc-dark_gray">シーランタン・・・・1<br><br><br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-dark_gray">█</span><span class="mc-dark_aqua">█</span><span class="mc-dark_gray">█</span><br>          <span class="mc-aqua">█</span><span class="mc-gray">█</span><span class="mc-aqua">█</span><br>          <span class="mc-dark_gray">█</span><span class="mc-dark_aqua">█</span><span class="mc-dark_gray">█</span></div>
-
-<div class="bpage"><span class="mc-green mc-bold">⬢ ？？？？？？</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-aqua">█</span><span class="mc-dark_gray">圧縮防具の印玉-剛-・1</span><br><span class="mc-dark_aqua">█</span><span class="mc-dark_gray">ビーコン・・・・・・1</span><br><span class="mc-yellow">█</span><span class="mc-light_purple">金のリンゴ</span><span class="mc-dark_gray">・・・・・3</span><br><span class="mc-light_purple">█</span><span class="mc-dark_aqua">紫菊花石</span><span class="mc-dark_gray">・・・・・・1</span><br><span class="mc-green">█</span><span class="mc-dark_aqua">活力の矢</span><span class="mc-dark_gray">・・・・・・8</span><br><span class="mc-gold">█</span><span class="mc-light_purple">エクスエリクサー</span><span class="mc-dark_gray">・・1<br></span><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-dark_aqua">█</span><span class="mc-light_purple">█</span><span class="mc-dark_aqua">█</span><br>          <span class="mc-yellow">█</span><span class="mc-aqua">█</span><span class="mc-yellow">█</span><br>          <span class="mc-green">█</span><span class="mc-gold">█</span><span class="mc-green">█</span></div>
-
-<div class="bpage"><span class="mc-bold">⬢ ✲✲✲✲✲✲</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-gray">█</span><span class="mc-light_purple mc-bold">職業全ての魂</span><span class="mc-dark_gray">・・・・1</span><br><span class="mc-gold">█</span><span class="mc-light_purple">エクスエリクサー</span><span class="mc-dark_gray">・・・1</span><br><br><br><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br>          <span class="mc-gray">███</span><br>          <span class="mc-gold">███</span><br>          <span class="mc-gray">███</span></div>
-
-<div class="bpage"><span class="mc-gray mc-bold">⬢</span> <span class="mc-light_purple mc-bold mc-obfuscated">M</span><span class="mc-red mc-bold mc-obfuscated">y</span><span class="mc-gold mc-bold mc-obfuscated">s</span><span class="mc-yellow mc-bold mc-obfuscated">t</span><span class="mc-green mc-bold mc-obfuscated">i</span><span class="mc-aqua mc-bold mc-obfuscated">c</span><span class="mc-dark_aqua mc-bold mc-obfuscated">a</span><span class="mc-blue mc-bold mc-obfuscated">l</span><span class="mc-dark_purple mc-bold mc-obfuscated">?</span> <span class="mc-light_purple mc-bold mc-obfuscated">A</span><span class="mc-red mc-bold mc-obfuscated">r</span><span class="mc-gold mc-bold mc-obfuscated">m</span><span class="mc-yellow mc-bold mc-obfuscated">o</span><span class="mc-green mc-bold mc-obfuscated">r</span><span class="mc-aqua mc-bold mc-obfuscated">s</span><span class="mc-dark_aqua mc-bold mc-obfuscated">!</span><span class="mc-blue mc-bold mc-obfuscated">?</span><span class="mc-dark_purple mc-bold mc-obfuscated">?</span><br><span class="mc-gray mc-bold mc-strikethrough">                      </span><br><span class="mc-light_purple">█</span>Material…4 <span class="mc-red">█</span>Material…1<br><span class="mc-gold">█</span>Material…1 <span class="mc-yellow">█</span>Material…3<br><span class="mc-aqua">█</span>Material…4 <span class="mc-green">█</span>Material…3<br><span class="mc-dark_aqua">█</span>Material…1 <span class="mc-blue">█</span>Material…1<br><span class="mc-dark_purple">█</span>Material…4 <br><br><span class="mc-gray mc-bold mc-strikethrough">                      </span><br><span class="mc-light_purple">⬧ </span><span class="mc-light_purple mc-obfuscated">craft</span><br>          <span class="mc-light_purple">█</span><span class="mc-red">█</span><span class="mc-gold">█</span><br>          <span class="mc-yellow">█</span><span class="mc-aqua">█</span><span class="mc-green">█</span><br>          <span class="mc-dark_aqua">█</span><span class="mc-blue">█</span><span class="mc-dark_purple">█</span></div>
-
-<h2 id="b41">エストレーヤ釣りのすすめ</h2>
-
-<p class="note">著：釣り堀管理人　場所：(-2817, 74, -372)</p>
-
-<div class="bpage">エストレーヤ…それは数多くの釣り人が求める、最上級の防具の素材。<br>特別な効果がついているときに、かなり少ない確率でしか釣れないという。<br>釣り人ならば、その夢を追い求めてみないか？</div>
-
-<div class="bpage">[広告]<br>釣りを補助する酒「ボーンスカッシュ」トカルトコルデ、スムフルにて発売中！</div>
-
-<h2 id="b42">先駆者の書置き</h2>
-
-<p class="note">著：先駆者　場所：(-2784, 79, -384)</p>
-
-<div class="bpage">道場は何度でも報酬とスポナーが復活する無限ダンジョンとなりました。<br>面倒な蔦登りはなくなり、下から上に進んで行くことになります。<br>道場にはTUSBの特殊なmobに対応する訓練として九つの特徴的なスポナーを配置しました。</div>
-
-<div class="bpage">それらのスポナーの下の九つの結界を解除していくことがクリア条件です。<br>上記のスポナーは強敵揃いで、さらに道場内では体力増強も切れてしまいますが、道場内に限り特殊アイテム「道着」が使えます。<br><br> </div>
-
-<div class="bpage">道着には追加エンチャント「虹の加護」がついており滑空することで強力なバフを得ます。特殊エンチャントやスキルを活用して道場制覇を目指してください。</div>
-
-<div class="bpage">復活スポナー<br>アーマーゾンビ<br><br>ゴースト<br>パンプキンキッド<br>ニンジャ<br>カースβ<br>魔術師<br>コンバットキャリアー<br>ルナティックアイ<br>しんえんちゃま<br> </div>
-
-<h2 id="b43">4k|||r4l-神々のe聖歌4-4k|||r</h2>
-
-<p class="note">著：　場所：(-2731, 70, -376)</p>
-
-<div class="bpage"><span class="mc-gray mc-bold mc-italic">空高く天仰ぐ今宵星揃う時<br>祈り得て時を経て<br>眠りより醒める神<br>やがて皆例外な存在を<br>識るだろう<br>そして尚真の名を<br>取り戻す容赦なく</span><br><span class="mc-dark_red mc-bold mc-italic">痴れ者</span><span class="mc-gray mc-bold mc-italic">が統べる地は<br>今一度</span><span class="mc-dark_red mc-bold mc-italic">彼</span><span class="mc-gray mc-bold mc-italic">の</span><span class="mc-red mc-bold mc-italic">領土</span><br><span class="mc-gray mc-bold mc-italic">夜空から星降れば</span><br><span class="mc-red mc-bold mc-italic">終焉</span><span class="mc-gray mc-bold mc-italic">にはあと僅か<br>戦々兢々たる凶<br>喧々囂々たる轟</span></div>
-
-<div class="bpage"><span class="mc-dark_blue mc-bold mc-italic">巨海</span><span class="mc-gray mc-bold mc-italic">より</span><br><span class="mc-black mc-bold mc-italic">虚空</span><span class="mc-gray mc-bold mc-italic">より<br>場所問わず忍び寄る<br>やがて皆例外な存在を識るだろう<br>空高く天仰ぐ今宵星揃う時<br>祈り得て時を経て<br>眠りより醒める</span><span class="mc-dark_red mc-bold mc-italic">神</span><br><span class="mc-gray mc-bold mc-italic">狂乱と<br>恐慌と<br>狂変の</span><br><span class="mc-dark_red mc-bold mc-italic">共演を</span></div>
-
-<div class="bpage"><span class="mc-dark_red mc-bold mc-italic">痴れ者</span><span class="mc-gray mc-bold mc-italic">が統べる地<br>は今一度</span><span class="mc-dark_red mc-bold mc-italic">彼</span><span class="mc-gray mc-bold mc-italic">の</span><span class="mc-red mc-bold mc-italic">領土</span><br><span class="mc-gray mc-bold mc-italic">夜空から星降れば</span><br><span class="mc-red mc-bold mc-italic">終焉</span><span class="mc-gray mc-bold mc-italic">にはあと僅か<br>戦々兢々たる凶<br>喧々囂々たる轟</span><br><span class="mc-dark_blue mc-bold mc-italic">巨海</span><span class="mc-gray mc-bold mc-italic">より</span><br><span class="mc-black mc-bold mc-italic">虚空</span><span class="mc-gray mc-bold mc-italic">より<br>場所問わず</span><br><span class="mc-dark_red mc-bold mc-italic">這い寄る</span></div>
-
-<h2 id="b44">超・作業台チュートリアルガイド</h2>
-
-<p class="note">著：ラフト・スパーク　場所：(-2739, 93, -362)</p>
-
-<div class="bpage"><span class="mc-dark_green mc-bold">⬢ 草 x5</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">蔦・・・・・・・1</span><br><br><br><span class="mc-gold mc-italic">ｽﾊﾟｰｸ氏の一言ｺﾒﾝﾄ</span><span class="mc-gold"><br></span><span class="mc-gold mc-italic">草を破壊すると種が出る。</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-dark_green">███</span><br>          <span class="mc-white">█</span><span class="mc-dark_green">█</span><span class="mc-white">█</span><br>          <span class="mc-white">█</span><span class="mc-dark_green">█</span><span class="mc-white">█</span></div>
-
-<div class="bpage"><span class="mc-gold mc-bold">⬢ 枯れ木 x5</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">種・・・・・・・1</span><br><br><br><span class="mc-gold mc-italic">ｽﾊﾟｰｸ氏の一言ｺﾒﾝﾄ</span><span class="mc-gold"><br></span><span class="mc-gold mc-italic">枯れ木を破壊すると棒。</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-white">█</span><span class="mc-dark_green">█</span><span class="mc-white">█</span><br>          <span class="mc-dark_green">███</span><br>          <span class="mc-white">█</span><span class="mc-dark_green">█</span><span class="mc-white">█</span></div>
-
-<div class="bpage"><span class="mc-gray mc-bold">⬢ ガラス</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-gray">█</span><span class="mc-dark_gray">ガラス瓶・・・・1</span><br><br><br><span class="mc-gold mc-italic">ｽﾊﾟｰｸ氏の一言ｺﾒﾝﾄ</span><span class="mc-gold"><br></span><span class="mc-gold mc-italic">エコロジー。</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-gray">█</span><span class="mc-white">█</span><span class="mc-gray">█</span><br>          <span class="mc-white">███</span><br>          <span class="mc-gray">█</span><span class="mc-white">█</span><span class="mc-gray">█</span></div>
-
-<div class="bpage"><span class="mc-dark_purple mc-bold">⬢ 苦汁 x8</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_green">█</span><span class="mc-dark_gray">草・・・・・・・1</span><br><span class="mc-gray">█</span><span class="mc-dark_gray">ガラス瓶・・・・1</span><br><br><span class="mc-gold mc-italic">ｽﾊﾟｰｸ氏の一言ｺﾒﾝﾄ</span><span class="mc-gold"><br></span><span class="mc-gold mc-italic">おいしくないです。</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-gray">███</span><br>          <span class="mc-gray">█</span><span class="mc-dark_green">█</span><span class="mc-gray">█</span><br>          <span class="mc-gray">███</span></div>
-
-<div class="bpage"><span class="mc-gray mc-bold">⬢ ウールピッケル</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><br><span class="mc-dark_red">█</span><span class="mc-dark_gray">棒・・・・・・・・1</span><br><span class="mc-gray">█</span><span class="mc-dark_gray">薄灰色の羊毛・・・5</span><br><br><span class="mc-gold mc-italic">ｽﾊﾟｰｸ氏の一言ｺﾒﾝﾄ</span><span class="mc-gold"><br></span><span class="mc-gold mc-italic">振るのが遅い。</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_gray">⬧ 作り方</span><br><br>          <span class="mc-gray">███</span><br>          <span class="mc-white">█</span><span class="mc-dark_red">█</span><span class="mc-white">█</span><br>          <span class="mc-white">█</span><span class="mc-dark_red">█</span><span class="mc-white">█</span></div>
-
-<div class="bpage"><span class="mc-dark_gray mc-bold">⬢</span><span class="mc-dark_gray mc-bold mc-italic"> ﾗﾌﾄ・ｽﾊﾟｰｸの出版経歴</span><br><span class="mc-bold mc-strikethrough">                      </span><br>初<span class="mc-gold">超・作業台ﾊﾟｰﾌｪｸﾄｶﾞｲﾄﾞ</span><br>次<span class="mc-dark_green">超・作業台ﾁｭｰﾄﾘｱﾙｶﾞｲﾄﾞ</span><br>・<br>・<br>終<span class="mc-red">超・作業台上級者ｶﾞｲﾄﾞ</span><span class="mc-dark_red mc-italic">※1</span><br><span class="mc-dark_red mc-italic">※1・・・絶版</span><br><span class="mc-bold mc-strikethrough">                      </span><br><span class="mc-gold mc-bold">⬢</span><span class="mc-gold mc-bold mc-italic"> </span><span class="mc-gold">最後に</span><br><span class="mc-gold">   この本を気に入った<br>   のならば、他の本も<br>   読んでみよう！</span></div>
-
-<h2 id="b45">超作業台neo</h2>
-
-<p class="note">著：先駆者　場所：(-2739, 93, -362)</p>
-
-<div class="bpage"><span class="mc-bold">TUSBneoには数多くの追加作業台レシピがあります。<br>そのすべてが書かれたレシピブックは存在しませんが、レシピの多くは「超・作業台」と書かれたドロッパーとして様々な島の報酬として配置されています。強力なアイテムも多くレシピ(知識)は力です。</span></div>
-
-<div class="bpage"><span class="mc-bold">知識の宝庫</span><span class="mc-gold mc-bold">大図書館</span>という追加ディメンションの<span class="mc-aqua mc-bold mc-obfuscated">凍結した禁書庫</span>にて全てのレシピを確認できます。<br>またTUSBneoの<span class="mc-bold mc-underlined">Discord</span>にもレシピ一覧のページがあります。 </div>
-
-<h2 id="b46">空にあこがれた少年</h2>
-
-<p class="note">著：驕主悉縺ｮ蜀帝匱螳ｶ:縺ゅｋ縺ｦ　場所：(-2780, 78, -334)</p>
-
-<div class="bpage">私はこの<span class="mc-aqua">空</span>で自由に飛び回ってみたい、とずっと思ってました。 この<span class="mc-dark_green mc-bold mc-underlined">NEO</span>ではエリトラを取るにも一苦労で、仮に取っても普通のエリトラは耐久力などのエンチャントを付けるのが<span class="mc-dark_red">禁止</span>されていますしね。 その分超作業台で作ったエリトラは<span class="mc-italic">耐久力が多め</span>なのですが… それでも心もとないでしょう。 </div>
-
-<div class="bpage">過去の私もエリトラなしの生活を長く送っていました。 だがしかし、度重なる冒険によって遂に念願の<span class="mc-light_purple mc-underlined">壊れないエリトラ</span>を入手できたのです。 とある人との交易でもらったのですが…それはまた別のところに書いておくとしましょう。</div>
-
-<h2 id="b47">秘伝の書</h2>
-
-<p class="note">著：名前が読み取れない　場所：(-2901, 148, -273)</p>
-
-<div class="bpage"><span class="mc-dark_gray">⬢ 廃ポーション</span><br><span class="mc-dark_gray mc-bold mc-strikethrough">                      </span><br><span class="mc-dark_red">█</span><span class="mc-black mc-obfuscated">haipo</span><span class="mc-black">...9</span><span class="mc-black"> </span><span class="mc-gold">█</span><span class="mc-black mc-obfuscated">haipo</span><span class="mc-black">...9</span><br><span class="mc-dark_purple">█</span><span class="mc-black mc-obfuscated">haipo</span><span class="mc-black">...9</span><span class="mc-black"> </span><span class="mc-gray">█</span><span class="mc-black mc-obfuscated">haipo</span><span class="mc-black">...9</span><br><span class="mc-aqua">█</span><span class="mc-black mc-obfuscated">haipo</span><span class="mc-black">...9</span><span class="mc-black"> </span><span class="mc-yellow">█</span><span class="mc-black mc-obfuscated">haipo</span><span class="mc-black">...9</span><br><span class="mc-dark_aqua">█</span><span class="mc-black mc-obfuscated">haipo</span><span class="mc-black">...9</span><span class="mc-black"> </span><span class="mc-light_purple">█</span><span class="mc-light_purple mc-obfuscated">haipo</span><span class="mc-black">...9</span><br><span class="mc-red">█</span><span class="mc-black mc-obfuscated">haipo</span><span class="mc-black">...9</span><br><br><span class="mc-dark_gray mc-bold mc-strikethrough">                     </span> <br><span class="mc-dark_gray">⬧ 作り方</span><br>         <span class="mc-dark_red">█</span><span class="mc-gold">█</span><span class="mc-dark_purple">█</span><br>         <span class="mc-gray">█</span><span class="mc-aqua">█</span><span class="mc-yellow">█</span><br>         <span class="mc-dark_aqua">█</span><span class="mc-light_purple">█</span><span class="mc-red">█</span></div>
+<div class="bpage">そしてあと一つこの世界には私は適応できないようだ。何を言っているのか分からないだろうが主導者が全てを見ているのだ。この書き記しもおそらく主導者は知っているだろう。もしこの世界の<br>を    指す       なら<br>    なん       これ<br><br> </div>
 
 <h2 id="b48">「記憶」</h2>
 
@@ -604,218 +682,6 @@ description: "本・読み物"
 
 <div class="bpage"><span class="mc-black mc-bold mc-italic">だから！。</span></div>
 
-<h2 id="b49">Mushroom underground world</h2>
-
-<p class="note">著：anminmakura　場所：(-2906, 50, -2522)</p>
-
-<div class="bpage">V三三三三三三三三三三三三<br> V三三三三   三三三三三三<br>  V三VV三V   V三三三三三三<br>   三  三      V三三  V三<br>   三  三       V三V   VV <br>   Ｖ EX Dungeon<br>    The crazy mushroom<br>    underground world...<br><br>{二二二}      <br>   ii        {二二二}   <br>   ii           ii   <br>   ii  {二二二} ii    </div>
-
-<div class="bpage">この世界に行く前に２つ注意点があります。<br>1.この世界に光はないです。随時真っ暗です。 松明等を持っていく事をオススメします。<br>2.一度入ると「死ぬか」「帰還ゲート」 に入らなければ帰る事が出来ませんので 行く際はくれぐれも注意して下さい。<br>それでは良い地下世界の旅を！</div>
-
-<h2 id="b50">ネオ&amp;ノワCH</h2>
-
-<p class="note">著：製作者　場所：(-2877, 47, -2519)</p>
-
-<div class="bpage">もしMAPが楽しいと思ったら<span class="mc-dark_red mc-bold mc-underlined">チャンネル登録</span>してね！<br>マインクラフトの配布マップやコマンド関係、特にTUSBの動画を投稿するチャンネルです。<br>メインキャラクターは<span class="mc-light_purple">nemo</span>と<span class="mc-blue">nowa</span>で、ゆっくり実況の動画が多いです。<br>たまにボイスロイドの<span class="mc-gold">東北きりたん</span>に声を借りて配信もしてます。<br><br> </div>
-
-<h2 id="b51">鋼鉄の魔術師</h2>
-
-<p class="note">著：アイアン=カトリーナ　場所：(-2850, 47, -2517)</p>
-
-<div class="bpage">私は彼に守られて来た。<br>鋼の体を持ち、主を護る為に存在する心無き騎士<br>体の弱い私からしたらとても心強い存在だ<br>魔力の半分を代償に500年は動くようにしてある。<br>後の私の後継者や弟子達も守ってくれるだろう<br>あの深淵の化け物共からも...</div>
-
-<div class="bpage">鉄獅子はよう働いてくれるよ<br>私に近寄るアンデッドや魔物を叩き潰し投げ飛ばし殴り殺してくれる<br>近接攻撃が苦手な私に代わって戦ってくれるおかげで素材の採取を安心して行える<br>時々花を私にプレゼントしてくれるのだがどういう意図があるのだろう？断じてときめいてなどおらんぞ。</div>
-
-<div class="bpage">...所詮は鉄なのだろう<br>鉄獅子は..Wilhelmの肉体はどんどん錆びて行っている<br>この世界に存在しない金属を使っている為直すことは出来ない。<br>だがこれでいいのだろう...<br>わたしは、これで心置きなく逝ける。<br>230年..か...永かった人生だったが、短くもあった....<br>最後まで私を支えてくれたのはお前だけだったよ...</div>
-
-<h2 id="b52">Cloudear</h2>
-
-<p class="note">著：anminmakura　場所：(-2907, 50, -2510)</p>
-
-<div class="bpage">ここから先はこのスカイブロックとは別の世界となっております。<br>そこのゲートをくぐる事により、行く事ができます。<br>尚、あちらではアドベンチャーモードとなるので<br>そういう面を含めて色々とご注意ください。<br><br>それでは良い空の旅を〜</div>
-
-<h2 id="b53">systemkeeper</h2>
-
-<p class="note">著：CommonGM　場所：(-2882, 54, -2494)</p>
-
-<div class="bpage"><span class="mc-dark_blue mc-bold mc-underlined">*世界は秩序を取り戻した</span><br><br>TUSB玄人はこんなフレーズを聞いたことがあるかもしれない。<br><span class="mc-red mc-bold">SystemKeeper</span>という名前のアーマースタンドは、この世界の理を司るX回路区域のセーフティーネット。<br>彼とその下にあるコマンド群によってTUSBの秩序は保たれてきた。<br><br> </div>
-
-<div class="bpage">mob達の代表深淵王なら、<br>システムの王はSystemKeeperであろう。<br><br>そんな彼はプレイヤーに気づかれすらしないまま、常時読み込みチャンクのX回路区域のクモの巣の中で何万回と繰り返されるera12を無心に管理してきた。<br>あの日までは...<br><br> </div>
-
-<h2 id="b54">もしかして:</h2>
-
-<p class="note">著：先駆者　場所：(-2897, 56, -2474)</p>
-
-<div class="bpage">もしかして:<br>食糧→クラウディア初期地点の村人像の後ろにパンプキンπの成る木があります。他にもコレクターズブティックの三代目攻略者AlgaeDareさんからは無限食糧を入手できるとか。<br>武器防具→道場が無限ダンジョンに変更されてます。クリア報酬に武器防具一式揃っていて、かつ無限に再獲得できるのでご活用ください。</div>
-
-<div class="bpage">日用品→追加商人との交易やコレクターズブティックでお買い求めください。<br>エリトラ→ニコイチ修理によるリペアコスト帳消しバグができなくなっています。これに伴い超作業台のエリトラ耐久値の増加や大規模ディメンション攻略報酬として固有エリトラが追加など変更されています。</div>
-
-<div class="bpage">またネザーアスレ「バードケージ」が大幅に調整され、無限ダンジョンとなっております。既存の報酬とは別に、エリトラのための無限報酬やタイムごとの追加報酬もあります。</div>
-
-<h2 id="b55">Table Mountain</h2>
-
-<p class="note">著：anminmakura　場所：(-2894, 46, -2476)</p>
-
-<div class="bpage">{&quot;text&quot;:&quot;    T&quot;&quot;iWw_W==wWT&quot;&quot;!iNT\n    iTWw_Li_=wWT&quot;PilwW\n____ uWwiL_=WT&quot;&quot;&quot;uWWN\n     &quot;=_.iWilWuPKvUYT___\n        iuYLiN&quot;&quot;vNMN/   &quot;=_\n  ～ Ex Dungeon &quot;&quot;&quot;&quot;       /\n         Table Mountain ～_\n_____/&quot;=.__           /&quot;~\n     TYuWilWwTTZ&quot;~tKF&quot;\n      TNWWwuY/PWiFUu\n      &quot;}</div>
-
-<div class="bpage">注意：これより先はインベントリアイテムが固定されます！ インベントリ内のアイテムは削除されるので、 行く際は何も持たずに行くことを強くおススメします。<br>尚、一度入るとアドべンチャーになりますので、 リスポーンや帰還した際に、そこの木の感圧版で サバイバルに変更できますのでご使用下さい。 </div>
-
-<div class="bpage">必須：エンダーチェスト使用してアイテムを持ち帰ることや、 通常世界のアイテムを持っていくことは可能です。 <br><br>警告：直接積み上げて上に行くのは「それなり」の 対策をしているのであまりおススメはしません！<br>上記のことを注意しつつお楽しみ下さい。 それでは幸運を祈る！</div>
-
-<h2 id="b56">乗艦の誘い</h2>
-
-<p class="note">著：艦長　場所：(-2866, 56, -2474)</p>
-
-<div class="bpage">質問や攻略情報まとめバグ報告のための<span class="mc-dark_green mc-italic">TUSB</span><span class="mc-green mc-italic"> NEO</span>の公式<span class="mc-blue mc-italic">discord</span>です。<br>何か困ったことがあれば<span class="mc-dark_red mc-bold mc-underlined">こちら</span>に連絡ください。<br>「<span class="mc-green mc-italic">NEO</span>始めたよ〜！」と門出のスクショをアップしてもらえるだけでもとても嬉しいです。</div>
-
-<div class="bpage">:@艦長 nemo<br>:@副長 nowa<br>:@将軍<br>宵闇<br>夜猫<br>朝桜<br>揚げ物<br><br> </div>
-
-<div class="bpage">:@専任伍長 技術的協力者<br>:@大佐 モデレーター<br>:@軍曹 デバッガー<br>:@一等兵<br>:@盟友<br>:@出撃可能！<br>:@クルー</div>
-
-<div class="bpage"><br><br><span class="mc-dark_red mc-bold mc-italic mc-underlined">こちら...</span></div>
-
-<h2 id="b57">*ワープした！ についての講義記録</h2>
-
-<p class="note">著：あわぴょい二等教授　場所：(-2853, 61, -2476)</p>
-
-<div class="bpage">やぁやぁ、諸君集まっているようだな。<br>今日も講義を始めようか。<br>今回のテーマは・・・<br><br>敵のテレポート、ワープについてだ。</div>
-
-<div class="bpage">君たち、此処に来ているってことは、mobの行動に興味を示し、あの地獄の中mobを観察し続けてきたのだろう。そんな君たちの大きな疑問の１つであろうテレポートについて、説明しようじゃないか。</div>
-
-<div class="bpage">まず基本事項の確認だ。mobの行動パターンには種類がある。スキルを発動、またはテレポートする。基本的にはこの２つだ。スキルのほうは、前回の講義でふれたと思うから、みんな分かっているだろう。<br>おい、奥のお前！眠そうな顔をするんじゃない！</div>
-
-<div class="bpage">コホン。では、テレポートについて説明しよう。テレポート・・・ワープとも言うが、これを発動したmobはプレイヤーの座標まで瞬間移動する。ワープが失敗する条件は、距離が遠すぎてプレイヤーを見失うときのみ。それ以外は成功するといってよい。</div>
-
-<div class="bpage">まぁ発展内容として亜空間を使った転移術式の場合、距離は関係なくなるんだがな・・・。これは今の君たちには難しすぎるからな。気になった人だけ調べてこい。</div>
-
-<div class="bpage">テレポートは、接敵しているプレイヤーから見ても、客観的に見ても、テレポートを発動してから一瞬で移動する。テレポート中のmobのカメラに映らない・・・消失時間は限りなく短い。ちなみに、スーパースローカメラであればテレポートの瞬間をとらえることも可能だ。</div>
-
-<div class="bpage">だが現時点ではテレポート中にどこにmobが存在しているのかは不明だし、テレポートの瞬間にどんな行動をしているかは分かっていない。<br>ほんとこれには学者も頭を悩ませていてな・・・。<br>何か仮説が思い浮かんだものはすぐに私に相談するように。</div>
-
-<div class="bpage">有力な仮説には、マナの消費によってmobの体を粒子レベルに分解したのち、プレイヤー座標に量子力学による量子テレポーテーションを用いて瞬間移動し、再度体を構築しているという説や、空間を捻じ曲げてmobの座標とプレイヤーの座標を結合して、移動している説も存在するが、真相は謎のままだ。</div>
-
-<div class="bpage">だから、とりあえず覚えることは、テレポート発動によって即座にプレイヤー座標へ移動する、これだけである。<br><br>さて、これまでは全体としてみたときのmobのテレポートのことだったが、今回はもっとクローズアップして具体的なmobたちで考えていこう。</div>
-
-<div class="bpage">例えば、スレイヤー。忍者であるこのmobなら、テレポートすることにも異議はないっていうのが学会の意見だ。さすが忍者汚いという主観を元に、最後までテレポートではないと否定し続けた学者もいたが、まあ無視していいだろう。</div>
-
-<div class="bpage">次に、防衛回路たち。彼らにも種類があるが、全種類テレポートが可能である。これは、トカルトコルデのオーバーテクノロジーによるものだというのが通説だな。防衛回路の出現地点は赤石遺跡やコマブロ遺跡など、比較的未知の技術の使われた場所であるため、技術力が高かったことからテレポートができるという説が有力だ。</div>
-
-<div class="bpage">さて、今度はみんな大好きなmobだ。<br>まあまあ、そう焦るな。興奮する気持ちもわかるが、落ち着いて話を聞きなさい</div>
-
-<div class="bpage">そう、アイ族・・・！<br>かわいい。<br><br>・・・おっと失礼つい見惚れてしまった。話を戻そう<br><br>アイ族にはいまだテレポートが可能な有力な仮説は存在しない。いろんな説があるが、私は可愛いからテレポートできる説を推している。</div>
-
-<div class="bpage">この説のメリットは、ほかのmobにも流用できる点だ。例えば、ギンガミ。あいつはエフェクトが綺麗だからテレポート可能だといえる。綺麗とかわいいはほぼ一緒だろう。細かいことを気にしたら負けだ。<br>逆に、ススガミはワープしない。あんな煤をまき散らすブスメンがテレポートしてきてもキモイだけだろ？</div>
-
-<div class="bpage">次は魔術師たちの魔法だ。虚空の魔術師の魔法も、ワープする。これは比較的イメージしやすいだろう。基礎魔法物理学をさらっと習った君たちなら、容易に理解できるはずだ。生憎と私はそちらの勉強が出来ていなくてね。詳細はほかの教授に聞いてくれ。</div>
-
-<div class="bpage">次に奇抜な見た目のBUGたち。彼らは、亜空間発生によるシステムホールを突いた、こちらの世界では説明不可能なテレポートだと言われている。そうでも言わないと、あんな見た目になる理由がつかない。<br>まったく、ほんとどうなっているんだ・・・</div>
-
-<div class="bpage">・・・おおっと、今日は短縮日課か。しょうがない。あとは流しで話すぞ。<br><br>魔弾の射手や皇子も、トカルトの技術と魔法の理論をフルに活用したテレポートだと言われている。何でもブーリが彼らに教えている瞬間を抑えた写真があると噂されている。</div>
-
-<div class="bpage">深淵様、深淵ノ王は、深淵ノ使者であるがゆえテレポートなど容易いことだろう。こっちは、ほかのスキルのほうが魅力的なせいで、研究してる人間が少ないんだ。あとは<br>キーンコーンカーンコーン<br><br>鳴ってしまったか。</div>
-
-<div class="bpage">まあ、そういうわけで今回の講義は以上とする。最後のほうが駆け足になってしまってすまなかった。次回講義冒頭、軽く補足説明をするかもしれない。<br><br>次回は、モブたちの装備や攻撃力について説明する。テストに出すことの多い重要単元だから、決してサボることのないように！</div>
-
-<h2 id="b58">zutaboの</h2>
-
-<p class="note">著：Zutabo　場所：(-2849, 51, -2475)</p>
-
-<div class="bpage">１０月１１<br>今日も一日平和だったなぁ</div>
-
-<div class="bpage">１０月１２<br>空から生き物が落ちてきた今まで見たことがない</div>
-
-<div class="bpage">１１月１３<br>やっと屋根が完成したよ！<br>疲れたなぁ<br><br>１１月１４</div>
-
-<div class="bpage">１１月１４<br>なんだか最近食べてばっかりでタイジュウケイヲ見るのが恐い<br></div>
-
-<div class="bpage">１１１５<br>おなか<br>すいたな<br></div>
-
-<div class="bpage">１１<br>１６<br><br>くうふ<br>そら<br>やはりあr</div>
-
-<div class="bpage">かゆ・・・うま・・</div>
-
-<h2 id="b59">やばいクレーマーのTUSB</h2>
-
-<p class="note">著：kookun　場所：(-2847, 45, -2479)</p>
-
-<div class="bpage">こちらが超絶鬼畜配布ワールド The Unusual SkyBlock 、NEOトッピングです！<br>うっひょ～～！さすがβ版！入店時にルナティックアイのワープログを見て大きな声を上げたら、<br>待ち合わせの木からの誠意で「普通のガンギマリパンプキンπ」をサービスしてもらいました！</div>
-
-<div class="bpage">俺の操作次第でアポカリプスプログラムで潰すことだってできるんだぞっってことで、<br>いってきま～す！まずはガストから～<br>コラ～～！！これでもかというぐらい魔改造されたガスト島には、UFOアイが大量に詰まっており、怒りのあまり100島分のエンドポータルフレームをはめてしまいました～！</div>
-
-<div class="bpage">さすがの製作者も本気を見せ始めてきたところで<br>お次に、圧倒的存在感の亜空間へ進む！殺されるぞ～！<br>ワシワシとした触感のバグブロックの中には、超強化ガーディアンが入っており、<br>怒りのあまりワールドデータを消してしまいました～！</div>
-
-<div class="bpage">ちなみに、Swatをクラウディアの全滅の印判で殺している様子は、<br>ぜひサブチャンネルをご覧ください<br><span class="mc-red mc-bold mc-italic mc-underlined">→click</span><br> </div>
-
-<h2 id="b60">NEO STORY 1</h2>
-
-<p class="note">著：TUSB NEO　場所：(-2721, 56, 197)</p>
-
-<div class="bpage"><span class="mc-gold mc-bold mc-italic mc-underlined">システムキーパー</span><br>裏ボス。回路区域で強大な権限を持ち、さらには実体まで持っているのに、どのTUSBワールドでも永遠に蜘蛛の巣から出られなかったアーマースタンド。ぶいくさんと出会い自我を持ってしまう。</div>
-
-<div class="bpage">ぶいくさんとの約束のためシステムキーパーは世界の改変を目指す。深淵の勢力圏外の「亜空間」を本拠地として膨張。またプレイヤーとぶいくさんを重ねている.<br> </div>
-
-<div class="bpage"><span class="mc-aqua mc-bold mc-italic mc-underlined">ぶいくさん</span><br>主人公或いは、友達或いは、元凶。「亜空間移動装置」の事故でv12に転移してきたv9TUSBer。バージョンの壁により体力増強やスキルをはじめとしたコマンドが適応されない。</div>
-
-<div class="bpage">システムキーパーは彼のTUSBを秩序のあるものにするため、たびたび回路地帯によんで進行の補助をしていたが、その際に友好関係を築いてしまう。のちに彼はTUSBv12を全攻略しワールドを後にする。<br><br> </div>
-
-<div class="bpage"><span class="mc-red mc-bold mc-italic mc-underlined">豆腐メンタル</span><br>煉獄のデイドラ屋敷にいた中立モブのデイドラ。めちゃくちゃ頭(金床)がキレる。mob達の個々の才能が活かせるように檻などを解放して回っている。深淵様を唯一の主と捉えて義に厚い(主のためなら苦手なトカルトにも全能を取りに行き、見事持ち帰るやりおるマン)。</div>
-
-<div class="bpage">システムキーパーの暴走にもいち早く気付き、王やプレイヤーに異変を伝える。プレイヤーの敵というわけではなく、装備を売ってくれたり、プレイヤーへ解説、助言もするため他のデイドラからは裏切り者扱いされることもしばしば。しかし深淵の王は豆腐君を信頼しており直属の参謀である。<br><br><br> </div>
-
-<div class="bpage"><span class="mc-dark_purple mc-bold mc-italic mc-underlined">深淵の王</span><br>かっこいい。いつもの深淵様。無慈悲に「終焉を告ゲル者」だが、ラスボスとしての挟持を持ち、TUSBv12の完成美を大切にしている。<br><br> </div>
-
-<div class="bpage">部下が持ち帰ってきた全能をプレイヤーに対して使わないところを見るに、自分の役割すら理解している最強の存在。<br>しかしv12の美を乱す者は神であろうと全能の一を振りかざす恐ろしい存在。</div>
-
-<h2 id="b61">NEO STORY 2</h2>
-
-<p class="note">著：TUSB NEO　場所：(-2721, 56, 197)</p>
-
-<div class="bpage">v9のとあるつすばーが「亜空間移動装置」の事故でv12に転移してきたことから始まる。<br>X回路地帯に辿り着き、そこで出会ったシステムキーパーと友人となる。この過程でシステムキーパーに自我が芽生える。</div>
-
-<div class="bpage">元凶のつすばーはどこか別の世界に消えてしまったが、「孤独」を知ったシステムキーパーが暴走。つすばーの残した亜空間移動装置と自らの世界の秩序を守る権限を乱用し世界の大改変を試みる。</div>
-
-<div class="bpage">一方v9つすばーの移動したチャンクに悪夢世界や大図書館等の異世界が生成される。<br>その最たるものが「亜空間」</div>
-
-<div class="bpage">亜空間は亜空間移動装置の「事故」により移動先として選ばれる蓋然性が高い。(しかし狙っていくのはなかなか難しい)亜空間は時空間的には非常に不安定で多くの超生物や異次元存在が転移してくる。<br><br> </div>
-
-<div class="bpage">深淵の王サイドはいわゆる保守派。v12の完成美を大切にしており、もし乱す存在がいたとすれば、たとえそれがどれだけ崇高な神たる存在であったとしても、全能の一振りで終焉がもたらす。</div>
-
-<div class="bpage">このことを理解しているシステムキーパーは深淵の(v12の)勢力圏外の亜空間に本拠地を移し水面下で力を蓄える。<br>深淵の王は世界の異変には気づいていたものの、システムキーパーの暴走には辿り着けず、王の参謀であるデイドラが世界中を調べて発見するまで対応が遅れる。</div>
-
-<div class="bpage">その間にシステムキーパーの力は増大し、「終焉を告げるもの」と対等までとは言わないまでも強力な力と自己の権限の使い方を習得する。<br>デイドラからこのことを聞いた王は、システムキーパーの革新の野望と力はTUSBの自由や完成美を乱す世界の敵と判断し抹消を開始する。</div>
-
-<div class="bpage">ただし深淵様には「深淵の王」としてのつすばーに倒される役割があり、それを理解している王は、エンド居城にすぐに戻れる確証がない亜空間には手出しできずにいる。</div>
-
-<div class="bpage">(この間に全能の一の封印を解いたり、終焉を告げるものとしての力を取り戻しているため、システムキーパーの前にも二の足を踏んでいるというよりは、つすばーを待つことすらできる、王者の余裕である)</div>
-
-<div class="bpage">デイドラは物語の観測者であるv12neoつすばーとコンタクトをとり、世界の脅威を暗に示し、協力を仰ぐ。また新たな脅威に対抗するため自身の家宝である、金床など「デイドラ装備」をつすばーに提供する(この過程で同族からは裏切り者扱いを受ける)</div>
-
-<div class="bpage">また、王の勝利を確実にするためトカルトの世界樹に「全能の一」を取りに行き、見事持ち帰って王に献上する。<br>尚、王はv12の完成美を理解しているためエンド城決戦では全能の一は使わずにあくまで「深淵の王」としての戦う。</div>
-
-<div class="bpage">エンド決戦が終わった後、深淵の王は即座に「終焉を告げるもの」としての亜空間に赴く。あらかたの原生物を雑魚として片付けるがシステムキーパーの権限、「無敵」に刃が届ききれずにいる。</div>
-
-<div class="bpage">そんな中デイドラの招いたneoつすばーが参戦し、システムキーパーの力の源であるビーコンを破壊。</div>
-
-<div class="bpage">無敵権能を維持しきれなくなったシステムキーパーは全能の一振りによって終焉を迎える。(第一段階超巨大システムキーパーの撃破)</div>
-
-<div class="bpage">システムキーパーは悪あがきとしてウィザー(第二段階スポナー汚染ウィザー)になって応戦しようと試みるも、終焉を告げるものはこの状態のシステムキーパーはもはやv12の脅威ではないと判断し、エンド城に戻る。</div>
-
-<div class="bpage">その後、システムキーパー(ウィザー)はつすばーに倒され終幕。世界の支配権がつすばーに移る。<br><br><br><span class="mc-yellow mc-bold mc-italic mc-underlined">That is all.<br><br>Thank you for playing!!</span><br> </div>
-
-<div class="bpage">攻略者公式認定<br><span class="mc-dark_red mc-bold mc-underlined">こちらのDiscord</span>にて<br><span class="mc-bold mc-italic">「</span><span class="mc-blue mc-bold mc-italic">副長</span>、<span class="mc-gold mc-bold mc-italic">MISSIONCOMPLETE</span>です。」<br>と送信するとベター版達の攻略者のような記念勲章が送られます。<br>(上の合言葉やクリエ解禁のコマンドはTUSB NEOの初見の感覚の守秘のため<span class="mc-red">極秘</span>に取り扱ってください)</div>
-
-<h2 id="b62">R&amp;D社</h2>
-
-<p class="note">著：時計　場所：(0, 6, -11)</p>
-
-<div class="bpage"><span class="mc-aqua mc-bold mc-italic mc-underlined">亜空間移動装置</span>はその性質上、通常の転送技術では運用できません。<br>加速を始めると、対象を一旦<span class="mc-dark_purple">別次元</span>に保管し、現世に到達地点があった場合、その衝撃エネルギーを利用して目的地へと着く現実を作ります。</div>
-
-<h2 id="b63">ベッドバグについて</h2>
-
-<p class="note">著：ベッドバグを許さない協会会長　場所：(17, 14, 5)</p>
-
-<div class="bpage">エリトラが開かなくなったりベッドから起き上がれなくなるバグがあります<br>エンドゲートウェイポータルに入ったりネザーアスレに入ったらリログしましょう<br>ベッドから起き上がれなくなったらマイクラ自体を一度落としてください</div>
-
 <h2 id="b64">記憶の最後</h2>
 
 <p class="note">著：兄　場所：(968, 60, 2338)</p>
@@ -826,35 +692,13 @@ description: "本・読み物"
 
 <div class="bpage">しかし。もし。今まで「事故」として済まされていた行方不明者たちは、、、その後、報告のない彼らは「<span class="mc-dark_red">死</span>」ねているだろうか？<br>弟は「<span class="mc-blue">どこ</span>」に在る？<br> </div>
 
-<h2 id="b65">トカルトコルデ漂流記2</h2>
+<h2 id="b46">空にあこがれた少年</h2>
 
-<p class="note">著：兄　場所：(1455, 132, 1460)</p>
+<p class="note">著：驕主悉縺ｮ蜀帝匱螳ｶ:縺ゅｋ縺ｦ　場所：(-2780, 78, -334)</p>
 
-<div class="bpage">-_-_-_-<br><br>ｻﾞｸｯ ｻﾞｸｯ ｻﾞｸｯ 雪に靴が埋もれる 吹雪の後は 一面が銀世界だった 果てしなく 雪 雪 雪<br>何処を見ても 氷塊が 氷柱が 雪山が 存在していた。<br><br>地図等無い 自分の居場所はそびえ立つ 否</div>
+<div class="bpage">私はこの<span class="mc-aqua">空</span>で自由に飛び回ってみたい、とずっと思ってました。 この<span class="mc-dark_green mc-bold mc-underlined">NEO</span>ではエリトラを取るにも一苦労で、仮に取っても普通のエリトラは耐久力などのエンチャントを付けるのが<span class="mc-dark_red">禁止</span>されていますしね。 その分超作業台で作ったエリトラは<span class="mc-italic">耐久力が多め</span>なのですが… それでも心もとないでしょう。 </div>
 
-<div class="bpage">氷に埋もれた巨大な歯車を目印にして 確認している<br><br>今は夜に備え 雪を固め氷を切りだして]カマクラ[なる物を建築している 集落の狩人に いざ役に立つと 教えて頂いた技術だ。</div>
-
-<div class="bpage">夜は特に冷え込み 夜空を煌めく星々とオーロラが輝く 綺麗と言えば綺麗だが それを楽しむ余裕なんて あまりの寒さに凍り付いて砕けた</div>
-
-<div class="bpage">民に教えて頂いた特殊な技法で作った燃え尽きぬ炎の ]篝火[で暖を取りながら必死に寒さを凌ぐ 今回の冒険は今まで経験して来た中で 死病が蔓延し甦った死者が蔓延る砂漠と同じ位 危険なモノだろう だがそれが楽しくて仕方がない。</div>
-
-<div class="bpage">《は~ 寒いさぶい...》 独り言は砂漠で身に付いた癖だ 同じ光景を延々と見ながら 一人乾きに耐える旅の中 気が付けば呟くようになっていた。</div>
-
-<div class="bpage">《明日は 魚を釣ろう......間違えて入水自殺しない様 気を付けないと....》 あぁ そうだ 明日は心許なくなってきた食糧を確保せねばなるまい<br><br> </div>
-
-<div class="bpage">予定を決めながら寝る準備をする...<br>冷たい毛布を被り 集落の日々を思い出す。<br>寒かったが 同時に暖かくもある場所だった<br>何より 孤独じゃないのが 良かったのだろう</div>
-
-<div class="bpage">人々に同族争いの文字は無かった 助け合わ無ければ <span class="mc-dark_red mc-bold mc-underlined">死</span>が待っているからだ。</div>
-
-<div class="bpage">今も寒い だけど一人だ 自分で食糧を集め 自分で魔物を退け 自分だけで生きていかねばならないこの凍える世界を 《御休みなさい....》<br><br>いい加減寝よう...。</div>
-
-<h2 id="b66">金床愛好家</h2>
-
-<p class="note">著：直属軍参謀　場所：(1317, 41, 1561)</p>
-
-<div class="bpage">やっと見つけた。主の封印されし「全能の一」。過去の力さえ取り戻せれば主に敵はない。簒奪者との決戦の前になんとか届けなくては。<br>いずれここにくるであろうTUSBerにも２つの忠告を残しておこう。</div>
-
-<div class="bpage">1つは良い報せだ。「王」としての主は終焉の戦いで、この死神の鎌を振りかざすような不粋な方ではない、、、はず。<br>もう1つは悪い報せ。<br><span class="mc-bold mc-underlined">システムキーパーが暴走した。</span><br>いずれにせよここは寒すぎる、二度ときてやるもんか。</div>
+<div class="bpage">過去の私もエリトラなしの生活を長く送っていました。 だがしかし、度重なる冒険によって遂に念願の<span class="mc-light_purple mc-underlined">壊れないエリトラ</span>を入手できたのです。 とある人との交易でもらったのですが…それはまた別のところに書いておくとしましょう。</div>
 
 <h2 id="b67">トカルトコルデ漂流記1</h2>
 
@@ -880,79 +724,27 @@ description: "本・読み物"
 
 <div class="bpage">故に 私も集落の外の世界は 良く知らなかった<br><br>其処からが私の<span class="mc-yellow mc-italic mc-underlined">冒険の時間</span>だった。</div>
 
-<h2 id="b68">トカルトコルデ漂流記5</h2>
+<h2 id="b65">トカルトコルデ漂流記2</h2>
 
-<p class="note">著：兄　場所：(1479, 92, 1952)</p>
+<p class="note">著：兄　場所：(1455, 132, 1460)</p>
 
-<div class="bpage">≪これは・・・すごいな・・・≫<br><br>不自然な程に綺麗に切り取られた様な絶壁 飛出し絡み合う巨大な歯車 崖から漏れ出る水がそれを流れる様 私は圧倒されていた。</div>
+<div class="bpage">-_-_-_-<br><br>ｻﾞｸｯ ｻﾞｸｯ ｻﾞｸｯ 雪に靴が埋もれる 吹雪の後は 一面が銀世界だった 果てしなく 雪 雪 雪<br>何処を見ても 氷塊が 氷柱が 雪山が 存在していた。<br><br>地図等無い 自分の居場所はそびえ立つ 否</div>
 
-<div class="bpage">しかしこれで終わりな訳がない まだある筈なのだ 私は何時ぞやに見つけたナット越しの地下に到達していないし 民達が漁を行っていた海の向こうを知らぬのだ 旅は終わらぬ なので最初は山を登る事から。<br><br> </div>
+<div class="bpage">氷に埋もれた巨大な歯車を目印にして 確認している<br><br>今は夜に備え 雪を固め氷を切りだして]カマクラ[なる物を建築している 集落の狩人に いざ役に立つと 教えて頂いた技術だ。</div>
 
-<div class="bpage">崖から十分に離れ 私は氷山を登り始めた 頂点目指して 登って 登って 上へ上へ 足に気を付けて 滑り落ちぬよう ピッケルを地面に突き刺し 体を固定するようにして。積もった雪を踏む音が耳に心地良いが 靴越しに感じる冷気が 私に楽しむ余裕を与えない</div>
+<div class="bpage">夜は特に冷え込み 夜空を煌めく星々とオーロラが輝く 綺麗と言えば綺麗だが それを楽しむ余裕なんて あまりの寒さに凍り付いて砕けた</div>
 
-<div class="bpage">幸い天気は良い 粉雪も 吹雪も 霧も 無い 青空と白い雲 そして暖かさを感じさせない太陽の光に照らされ 進むべき場所は分かる 濃霧と吹雪のような視界を奪われる状態でなければ 大した問題はないのだ。</div>
+<div class="bpage">民に教えて頂いた特殊な技法で作った燃え尽きぬ炎の ]篝火[で暖を取りながら必死に寒さを凌ぐ 今回の冒険は今まで経験して来た中で 死病が蔓延し甦った死者が蔓延る砂漠と同じ位 危険なモノだろう だがそれが楽しくて仕方がない。</div>
 
-<div class="bpage">私という存在は 基本的に視界に頼って生きている 故にそれを奪われるような状況でなければ基本的に余程の不注意や 死角からの奇襲等でなければ 生死を賭ける取引を行う事もない。</div>
+<div class="bpage">《は~ 寒いさぶい...》 独り言は砂漠で身に付いた癖だ 同じ光景を延々と見ながら 一人乾きに耐える旅の中 気が付けば呟くようになっていた。</div>
 
-<div class="bpage">あぁそれよりも もう少しで登りきる・・・ それにしても遠くからでもその姿が見えたが 近くにくれば来る程人型なのだとわかる</div>
+<div class="bpage">《明日は 魚を釣ろう......間違えて入水自殺しない様 気を付けないと....》 あぁ そうだ 明日は心許なくなってきた食糧を確保せねばなるまい<br><br> </div>
 
-<div class="bpage">氷山の頂点に腰を掛けた雪の体を持った巨人 体も顔も崖の方を向いており 私に気が付いた様には見えない 友好的であり尚且つ知的な存在であるなら会話を試みたい所だが如何せん情報は少なく そして私は余りにも接近し過ぎている</div>
+<div class="bpage">予定を決めながら寝る準備をする...<br>冷たい毛布を被り 集落の日々を思い出す。<br>寒かったが 同時に暖かくもある場所だった<br>何より 孤独じゃないのが 良かったのだろう</div>
 
-<div class="bpage">これで問答無用で襲い掛かってくるような存在であれば私はある意味断崖絶壁に立っているとも言える。<br>ぼんやりと山の頂点から見た崖の方は歯車など飛び出た場所はあれど そこから先繋がった海も陸地も見えない 断崖絶壁と崖を評したのはその見た目からだったが 存外その通りなのかもしれない</div>
+<div class="bpage">人々に同族争いの文字は無かった 助け合わ無ければ <span class="mc-dark_red mc-bold mc-underlined">死</span>が待っているからだ。</div>
 
-<div class="bpage">続いていないのだ この崖の向こう側には 何もなく 崖の真下は奈落のようで底が見えない しかしそれは光が届かぬ故の見えない底なのではなく 何も存在しないからこそ分かる 文字通りの奈落なのだと 理解した。</div>
-
-<div class="bpage">とりあえず雪の巨人からは離れ 氷山を下りながら休憩を挟む合間合間で内陸側の地形を脳内に叩きこんだ。こういった情報は自分の現在地を特定するのに大事だからだ。</div>
-
-<div class="bpage">私は平地で]カマクラ[を作り始め 夜に備えた。夜の活動は死を覚悟する 低体温症だ 体温の低下は当然の様に人を殺す 唯々冷酷な現実なのだ。<br><br> </div>
-
-<div class="bpage">故に これ以上日が沈む前にカマクラを造り終えなければならない。時間管理が些か雑な様にも思えるが 正直それ程苦ではない それが慣れなのか 或いは私の建築速度が異常なのか・・・。</div>
-
-<h2 id="b69">天性蒼天症</h2>
-
-<p class="note">著：時計　場所：(1287, 170, 2243)</p>
-
-<div class="bpage">鐘の音が鳴る。<br><br>トカルトコルデに<br>閉じ込められていた。<br><br>助けは求めたさ。<br>誰も来ないことは予想済み<br>だった。<br><br>中途半端に終わらせる<br>必要はない。</div>
-
-<div class="bpage">9<br><br>手持ちを確認する。<br>生き残るために必要な物は<br>残っている。当分は安泰<br>だろう。<br><br>こんな状況にあるのは<br>私一人だけであってほしい。</div>
-
-<div class="bpage">8<br><br>なぜか動悸が早まる。<br>汗が出てくる。<br><br>寒さ故か？矛盾脱衣という<br>現象もある。<br><br>必死になってでも耐えよう。<br>それが今できることだ。</div>
-
-<div class="bpage">7<br><br>モンスター達が寄ってきた。<br>抵抗するための武器はあった。<br><br>それは叶わなかった。</div>
-
-<div class="bpage">6<br><br>願いというのは空虚な物だ。<br>実際、どんな心情を<br>盛り込んでも伝わらない。<br><br>こっちの苦境などわからない<br>だろう。</div>
-
-<div class="bpage">5<br><br>お前には簡単なこと<br>かもしれないが、こっち<br>としては辛くて辛くて<br><br>堪らない。</div>
-
-<div class="bpage">4<br><br>こっちを見てくる。<br><br>だが攻撃はしてこない。<br><br>嘲笑うぐらいだったら<br>いっそ殺してくれよ</div>
-
-<div class="bpage">3<br><br>目の前がモノクロになる。<br><br>逆向きの電車には乗れない。<br><br>その場に座り込んでしまう。<br><br>異常な存在達が<br>私の方を見ている。<br>じっと、私を見ている。</div>
-
-<div class="bpage">2<br><br>全身の皮を<br>捲られたみたいだ。<br><br>動悸が激しい。<br>裂けそうなくらいだ。<br><br>目が見えない。<br>潰されたみたいだ。</div>
-
-<div class="bpage">1<br><br>頭が空っぽになったみたいだ<br><br>肺なんてなかったんだ。<br><br>助けをくれ。神でも何でも。<br><br>私の存在を<br>否定しないでくれよ。</div>
-
-<div class="bpage">0<br><br>終わってしまったものは<br>しょうがないだろう？</div>
-
-<h2 id="b70">僕の世界について</h2>
-
-<p class="note">著：鬼畜の悪魔　場所：(1985, 8, -2018)</p>
-
-<div class="bpage">僕のゲームへようこそ!!<br>君はこのゲームのゲストプレイヤーさ!!<br>このゲームのルールは簡単、<br>「殺るか殺されるか」<br>これだけ!!!!<br>猿でも分かるような内容でしょ?<br>そうだ、君の脳内を僕の悪夢の力で侵略したから君はずっとこのゲームに付き合ってもらうよ？<br><br><br><br> </div>
-
-<div class="bpage">もしも、このゲームからログアウトしたいのならこのゲーム内でヒントをつかんで、せいぜい頑張ることだね。<br>まぁ、君のような人間がそんなことできるとは思わないけどね。<br>僕はお前たちが苦しむところを笑顔で嘲笑しておくよ。<br>さぁ、君たちは僕のゲームをクリアできるかな?</div>
-
-<h2 id="b71">悪夢</h2>
-
-<p class="note">著：鬼畜の悪魔　場所：(1986, 10, -2017)</p>
-
-<div class="bpage"><span class="mc-dark_red mc-bold">おかえり。<br><br>ここは交易島だ。<br>とりあえずページをめくる前に外を見てごらん</span></div>
-
-<div class="bpage"><span class="mc-dark_red mc-bold">驚いてくれたかな？<br><br>君がデイドラたちと遊んでる間に君の世界を僕好みに塗り替えさせてもらったよ。<br>僕はここから君を</span><span class="mc-dark_red mc-bold mc-underlined">逃がす気はない</span><span class="mc-dark_red mc-bold">し、前の世界に</span><span class="mc-dark_red mc-bold mc-underlined">戻す気もない</span><span class="mc-dark_red mc-bold">。</span><br> </div>
-
-<div class="bpage"><span class="mc-dark_red">んでもね。これは艦長命令だから教えるよ。<br><br>まずはスキル設定場に行くこと。この世界の</span><span class="mc-dark_red mc-bold mc-underlined">フレーム数は13個</span><br><span class="mc-yellow mc-obfuscated">|||</span><span class="mc-dark_red">神々の聖歌</span><span class="mc-yellow mc-obfuscated">|||</span><span class="mc-dark_red">を探すこと。</span><br> </div>
-
-<div class="bpage"><span class="mc-dark_red mc-bold">僕はこの世界に満足してないから、</span><span class="mc-dark_red mc-bold mc-underlined">艦長とは真逆の方向</span><span class="mc-dark_red mc-bold">から君を苦しめるよ。<br>NEO特有の視線誘導やスポナー配置、トラップやギミックなんていう手段は使わない。<br></span><span class="mc-dark_red mc-bold mc-underlined">純粋な力で君を殺す</span><span class="mc-dark_red mc-bold">と予告しよう。<br><br>それでは </span><span class="mc-dark_red mc-bold mc-italic mc-underlined">REST IN HELL!!</span></div>
+<div class="bpage">今も寒い だけど一人だ 自分で食糧を集め 自分で魔物を退け 自分だけで生きていかねばならないこの凍える世界を 《御休みなさい....》<br><br>いい加減寝よう...。</div>
 
 <h2 id="b72">トカルトコルデ漂流記3</h2>
 
@@ -987,6 +779,94 @@ description: "本・読み物"
 <div class="bpage">地下には興味を引かれたが 降りる道具何てない 冒険しに来たとはいえ <span class="mc-aqua">命あってコソ</span>だ <span class="mc-dark_red">自殺する</span>為に集落を出た訳じゃないんだから。<br><br><br> </div>
 
 <div class="bpage">地面に埋まったナットから離れ 丘を目指す 緩やかな上り坂を越えるのだ その向こう側に見える<br><span class="mc-aqua">氷山</span>を目指して。</div>
+
+<h2 id="b74">トカルトコルデ漂流記4</h2>
+
+<p class="note">著：兄　場所：(1900, 94, 1662)</p>
+
+<div class="bpage"><span class="mc-bold mc-underlined">狂気の無き氷山へ</span><br><br>雪を 氷を 鉄を 踏みしめ越えて 私は遠くに見える氷山を目指す。<br><br>文字通りの 言葉通りの 氷の山 巨大な一つの氷だ それも今私が立つ氷の大地と繋がった特大の氷だ。</div>
+
+<div class="bpage">氷の丘を越えれば待ち受けたのは凸凹とした地形だ 場合によっては凹とした部分に凍らなかった水が溜まっている うっかり足を滑らせれば体温の低下とそれによる死は避けられない 迂闊な体温の低下は いとも簡単に私を殺すのだ。</div>
+
+<div class="bpage">≪ﾊｧ・・・ﾊｧ・・・≫<br>驚く程に白い 吐息が漏れる 起伏の多い地形は移動に体力を多く使わせる 転倒せぬよう気を付けながら下りを行き 後ろへ滑り落ちそうな上りを行くのだ。</div>
+
+<div class="bpage">しかし起伏は決して私に対して邪魔な訳ではない 骸骨の馬に乗った 南瓜を被る様なふざけた格好をした 骸達を 恐ろしいデュラハンから身を隠せるからだ。<br><br> </div>
+
+<div class="bpage">骸達は遠くに見える古い城の跡地と思われる場所に向かうようだ 私が今居る起伏の多い場所の内 凹んだ場所で身を隠しながら頭だけを出して様子を見る。</div>
+
+<div class="bpage">骸達は遠くに見える古い城の跡地と思われる場所に向かうようだ 私が今居る起伏の多い場所の内 凹んだ場所で身を隠しながら頭だけを出して様子を見る。</div>
+
+<div class="bpage">骸達はデュラハンの案内に従い遠くに見える古城に赴く その理由は私には分からない 無いのかもしれない 只事実なのは 古城には鎧を身に纏った骸達が 兵士を気取って城の警備を行っている事だけだ。</div>
+
+<div class="bpage">城はかなり崩壊しており 破損が激しい 彼らは瓦礫を取り除いたり 何処からともなく持ち出したとても暗い暗い赤色の煉瓦で城の修復を行っている事だ。</div>
+
+<div class="bpage">彼らに見つかれば今までそうであった様に襲撃を仕掛けてくるだろう それに今は機動力のあるデュラハンがいる 数と質は相手のが上なのに 戦闘を始める理由なんてなく 愚策を犯す程 間抜けになったつもりもない。</div>
+
+<div class="bpage">私の今の目的は高き氷山を登りその頂点から周囲を見渡し地形を頭に叩き込む事である 身を隠しながら山へ 山へ。</div>
+
+<div class="bpage">山の麓と言える場所に辿りついた私はまるで切り離されたかのような断崖絶壁を目にした 足を滑らせぬよう 落下死なんてせぬよう 石橋を叩く所か それを木で補強する程 丁寧に 丁寧に 断崖絶壁に立った 少しの不注意で足を滑らせれば最後 或いは風が吹いても<span class="mc-dark_red mc-bold mc-underlined">死ぬ</span>だろう。<br><br> </div>
+
+<div class="bpage">崖の下には巨大な歯車が絡み合うように 氷から飛び出している様が見えた 距離は24M以上 落ちれば死は免れない ぺしゃんことは言わずとも 投げつけた卵やトマトの様に体から液体を垂れ流すだろう。<br><br> </div>
+
+<h2 id="b68">トカルトコルデ漂流記5</h2>
+
+<p class="note">著：兄　場所：(1479, 92, 1952)</p>
+
+<div class="bpage">≪これは・・・すごいな・・・≫<br><br>不自然な程に綺麗に切り取られた様な絶壁 飛出し絡み合う巨大な歯車 崖から漏れ出る水がそれを流れる様 私は圧倒されていた。</div>
+
+<div class="bpage">しかしこれで終わりな訳がない まだある筈なのだ 私は何時ぞやに見つけたナット越しの地下に到達していないし 民達が漁を行っていた海の向こうを知らぬのだ 旅は終わらぬ なので最初は山を登る事から。<br><br> </div>
+
+<div class="bpage">崖から十分に離れ 私は氷山を登り始めた 頂点目指して 登って 登って 上へ上へ 足に気を付けて 滑り落ちぬよう ピッケルを地面に突き刺し 体を固定するようにして。積もった雪を踏む音が耳に心地良いが 靴越しに感じる冷気が 私に楽しむ余裕を与えない</div>
+
+<div class="bpage">幸い天気は良い 粉雪も 吹雪も 霧も 無い 青空と白い雲 そして暖かさを感じさせない太陽の光に照らされ 進むべき場所は分かる 濃霧と吹雪のような視界を奪われる状態でなければ 大した問題はないのだ。</div>
+
+<div class="bpage">私という存在は 基本的に視界に頼って生きている 故にそれを奪われるような状況でなければ基本的に余程の不注意や 死角からの奇襲等でなければ 生死を賭ける取引を行う事もない。</div>
+
+<div class="bpage">あぁそれよりも もう少しで登りきる・・・ それにしても遠くからでもその姿が見えたが 近くにくれば来る程人型なのだとわかる</div>
+
+<div class="bpage">氷山の頂点に腰を掛けた雪の体を持った巨人 体も顔も崖の方を向いており 私に気が付いた様には見えない 友好的であり尚且つ知的な存在であるなら会話を試みたい所だが如何せん情報は少なく そして私は余りにも接近し過ぎている</div>
+
+<div class="bpage">これで問答無用で襲い掛かってくるような存在であれば私はある意味断崖絶壁に立っているとも言える。<br>ぼんやりと山の頂点から見た崖の方は歯車など飛び出た場所はあれど そこから先繋がった海も陸地も見えない 断崖絶壁と崖を評したのはその見た目からだったが 存外その通りなのかもしれない</div>
+
+<div class="bpage">続いていないのだ この崖の向こう側には 何もなく 崖の真下は奈落のようで底が見えない しかしそれは光が届かぬ故の見えない底なのではなく 何も存在しないからこそ分かる 文字通りの奈落なのだと 理解した。</div>
+
+<div class="bpage">とりあえず雪の巨人からは離れ 氷山を下りながら休憩を挟む合間合間で内陸側の地形を脳内に叩きこんだ。こういった情報は自分の現在地を特定するのに大事だからだ。</div>
+
+<div class="bpage">私は平地で]カマクラ[を作り始め 夜に備えた。夜の活動は死を覚悟する 低体温症だ 体温の低下は当然の様に人を殺す 唯々冷酷な現実なのだ。<br><br> </div>
+
+<div class="bpage">故に これ以上日が沈む前にカマクラを造り終えなければならない。時間管理が些か雑な様にも思えるが 正直それ程苦ではない それが慣れなのか 或いは私の建築速度が異常なのか・・・。</div>
+
+<h2 id="b62">R&amp;D社</h2>
+
+<p class="note">著：時計　場所：(0, 6, -11)</p>
+
+<div class="bpage"><span class="mc-aqua mc-bold mc-italic mc-underlined">亜空間移動装置</span>はその性質上、通常の転送技術では運用できません。<br>加速を始めると、対象を一旦<span class="mc-dark_purple">別次元</span>に保管し、現世に到達地点があった場合、その衝撃エネルギーを利用して目的地へと着く現実を作ります。</div>
+
+<h2 id="b69">天性蒼天症</h2>
+
+<p class="note">著：時計　場所：(1287, 170, 2243)</p>
+
+<div class="bpage">鐘の音が鳴る。<br><br>トカルトコルデに<br>閉じ込められていた。<br><br>助けは求めたさ。<br>誰も来ないことは予想済み<br>だった。<br><br>中途半端に終わらせる<br>必要はない。</div>
+
+<div class="bpage">9<br><br>手持ちを確認する。<br>生き残るために必要な物は<br>残っている。当分は安泰<br>だろう。<br><br>こんな状況にあるのは<br>私一人だけであってほしい。</div>
+
+<div class="bpage">8<br><br>なぜか動悸が早まる。<br>汗が出てくる。<br><br>寒さ故か？矛盾脱衣という<br>現象もある。<br><br>必死になってでも耐えよう。<br>それが今できることだ。</div>
+
+<div class="bpage">7<br><br>モンスター達が寄ってきた。<br>抵抗するための武器はあった。<br><br>それは叶わなかった。</div>
+
+<div class="bpage">6<br><br>願いというのは空虚な物だ。<br>実際、どんな心情を<br>盛り込んでも伝わらない。<br><br>こっちの苦境などわからない<br>だろう。</div>
+
+<div class="bpage">5<br><br>お前には簡単なこと<br>かもしれないが、こっち<br>としては辛くて辛くて<br><br>堪らない。</div>
+
+<div class="bpage">4<br><br>こっちを見てくる。<br><br>だが攻撃はしてこない。<br><br>嘲笑うぐらいだったら<br>いっそ殺してくれよ</div>
+
+<div class="bpage">3<br><br>目の前がモノクロになる。<br><br>逆向きの電車には乗れない。<br><br>その場に座り込んでしまう。<br><br>異常な存在達が<br>私の方を見ている。<br>じっと、私を見ている。</div>
+
+<div class="bpage">2<br><br>全身の皮を<br>捲られたみたいだ。<br><br>動悸が激しい。<br>裂けそうなくらいだ。<br><br>目が見えない。<br>潰されたみたいだ。</div>
+
+<div class="bpage">1<br><br>頭が空っぽになったみたいだ<br><br>肺なんてなかったんだ。<br><br>助けをくれ。神でも何でも。<br><br>私の存在を<br>否定しないでくれよ。</div>
+
+<div class="bpage">0<br><br>終わってしまったものは<br>しょうがないだろう？</div>
 
 <h2 id="b73">あくなき夜に</h2>
 
@@ -1029,34 +909,6 @@ description: "本・読み物"
 <div class="bpage">「私は、ここで」<br><br>切り替え、私は本来の<br>任務である「全能ノ一」<br>の回収に戻る。<br><br>王にはどう報告したものか。<br>そう考えるようにして、<br>あいつのことは考えない<br>ようにした。</div>
 
 <div class="bpage">見送っているあいつの<br>背中は、何故か物寂しさ<br>すら感じさせる。<br>こちらを振り返らなかった<br>ことからあいつもあいつで<br>寂しさがあるのだろう。<br><br>「あくなき夜に、<br>晴れを望まなかった私は<br>何を望むのですか？」<br><br>無意識に、仲間を思い出した。</div>
-
-<h2 id="b74">トカルトコルデ漂流記4</h2>
-
-<p class="note">著：兄　場所：(1900, 94, 1662)</p>
-
-<div class="bpage"><span class="mc-bold mc-underlined">狂気の無き氷山へ</span><br><br>雪を 氷を 鉄を 踏みしめ越えて 私は遠くに見える氷山を目指す。<br><br>文字通りの 言葉通りの 氷の山 巨大な一つの氷だ それも今私が立つ氷の大地と繋がった特大の氷だ。</div>
-
-<div class="bpage">氷の丘を越えれば待ち受けたのは凸凹とした地形だ 場合によっては凹とした部分に凍らなかった水が溜まっている うっかり足を滑らせれば体温の低下とそれによる死は避けられない 迂闊な体温の低下は いとも簡単に私を殺すのだ。</div>
-
-<div class="bpage">≪ﾊｧ・・・ﾊｧ・・・≫<br>驚く程に白い 吐息が漏れる 起伏の多い地形は移動に体力を多く使わせる 転倒せぬよう気を付けながら下りを行き 後ろへ滑り落ちそうな上りを行くのだ。</div>
-
-<div class="bpage">しかし起伏は決して私に対して邪魔な訳ではない 骸骨の馬に乗った 南瓜を被る様なふざけた格好をした 骸達を 恐ろしいデュラハンから身を隠せるからだ。<br><br> </div>
-
-<div class="bpage">骸達は遠くに見える古い城の跡地と思われる場所に向かうようだ 私が今居る起伏の多い場所の内 凹んだ場所で身を隠しながら頭だけを出して様子を見る。</div>
-
-<div class="bpage">骸達は遠くに見える古い城の跡地と思われる場所に向かうようだ 私が今居る起伏の多い場所の内 凹んだ場所で身を隠しながら頭だけを出して様子を見る。</div>
-
-<div class="bpage">骸達はデュラハンの案内に従い遠くに見える古城に赴く その理由は私には分からない 無いのかもしれない 只事実なのは 古城には鎧を身に纏った骸達が 兵士を気取って城の警備を行っている事だけだ。</div>
-
-<div class="bpage">城はかなり崩壊しており 破損が激しい 彼らは瓦礫を取り除いたり 何処からともなく持ち出したとても暗い暗い赤色の煉瓦で城の修復を行っている事だ。</div>
-
-<div class="bpage">彼らに見つかれば今までそうであった様に襲撃を仕掛けてくるだろう それに今は機動力のあるデュラハンがいる 数と質は相手のが上なのに 戦闘を始める理由なんてなく 愚策を犯す程 間抜けになったつもりもない。</div>
-
-<div class="bpage">私の今の目的は高き氷山を登りその頂点から周囲を見渡し地形を頭に叩き込む事である 身を隠しながら山へ 山へ。</div>
-
-<div class="bpage">山の麓と言える場所に辿りついた私はまるで切り離されたかのような断崖絶壁を目にした 足を滑らせぬよう 落下死なんてせぬよう 石橋を叩く所か それを木で補強する程 丁寧に 丁寧に 断崖絶壁に立った 少しの不注意で足を滑らせれば最後 或いは風が吹いても<span class="mc-dark_red mc-bold mc-underlined">死ぬ</span>だろう。<br><br> </div>
-
-<div class="bpage">崖の下には巨大な歯車が絡み合うように 氷から飛び出している様が見えた 距離は24M以上 落ちれば死は免れない ぺしゃんことは言わずとも 投げつけた卵やトマトの様に体から液体を垂れ流すだろう。<br><br> </div>
 
 <h2 id="b75">製品番号H-29及びD-30に関しての文書</h2>
 
@@ -1144,6 +996,66 @@ description: "本・読み物"
 
 <div class="bpage">これで6014通目になる<br><br>お前の意と<br>今までの行動を見て<br>私は心配になった<br><br>どうか、この紙を破かないで<br>酒を崩れる場所に置かないで<br>食事をちゃんと取って<br>周りを見て</div>
 
+<h2 id="b70">僕の世界について</h2>
+
+<p class="note">著：鬼畜の悪魔　場所：(1985, 8, -2018)</p>
+
+<div class="bpage">僕のゲームへようこそ!!<br>君はこのゲームのゲストプレイヤーさ!!<br>このゲームのルールは簡単、<br>「殺るか殺されるか」<br>これだけ!!!!<br>猿でも分かるような内容でしょ?<br>そうだ、君の脳内を僕の悪夢の力で侵略したから君はずっとこのゲームに付き合ってもらうよ？<br><br><br><br> </div>
+
+<div class="bpage">もしも、このゲームからログアウトしたいのならこのゲーム内でヒントをつかんで、せいぜい頑張ることだね。<br>まぁ、君のような人間がそんなことできるとは思わないけどね。<br>僕はお前たちが苦しむところを笑顔で嘲笑しておくよ。<br>さぁ、君たちは僕のゲームをクリアできるかな?</div>
+
+<h2 id="b71">悪夢</h2>
+
+<p class="note">著：鬼畜の悪魔　場所：(1986, 10, -2017)</p>
+
+<div class="bpage"><span class="mc-dark_red mc-bold">おかえり。<br><br>ここは交易島だ。<br>とりあえずページをめくる前に外を見てごらん</span></div>
+
+<div class="bpage"><span class="mc-dark_red mc-bold">驚いてくれたかな？<br><br>君がデイドラたちと遊んでる間に君の世界を僕好みに塗り替えさせてもらったよ。<br>僕はここから君を</span><span class="mc-dark_red mc-bold mc-underlined">逃がす気はない</span><span class="mc-dark_red mc-bold">し、前の世界に</span><span class="mc-dark_red mc-bold mc-underlined">戻す気もない</span><span class="mc-dark_red mc-bold">。</span><br> </div>
+
+<div class="bpage"><span class="mc-dark_red">んでもね。これは艦長命令だから教えるよ。<br><br>まずはスキル設定場に行くこと。この世界の</span><span class="mc-dark_red mc-bold mc-underlined">フレーム数は13個</span><br><span class="mc-yellow mc-obfuscated">|||</span><span class="mc-dark_red">神々の聖歌</span><span class="mc-yellow mc-obfuscated">|||</span><span class="mc-dark_red">を探すこと。</span><br> </div>
+
+<div class="bpage"><span class="mc-dark_red mc-bold">僕はこの世界に満足してないから、</span><span class="mc-dark_red mc-bold mc-underlined">艦長とは真逆の方向</span><span class="mc-dark_red mc-bold">から君を苦しめるよ。<br>NEO特有の視線誘導やスポナー配置、トラップやギミックなんていう手段は使わない。<br></span><span class="mc-dark_red mc-bold mc-underlined">純粋な力で君を殺す</span><span class="mc-dark_red mc-bold">と予告しよう。<br><br>それでは </span><span class="mc-dark_red mc-bold mc-italic mc-underlined">REST IN HELL!!</span></div>
+
+<h2 id="b43">4k|||r4l-神々のe聖歌4-4k|||r</h2>
+
+<p class="note">著：　場所：(-2731, 70, -376)</p>
+
+<div class="bpage"><span class="mc-gray mc-bold mc-italic">空高く天仰ぐ今宵星揃う時<br>祈り得て時を経て<br>眠りより醒める神<br>やがて皆例外な存在を<br>識るだろう<br>そして尚真の名を<br>取り戻す容赦なく</span><br><span class="mc-dark_red mc-bold mc-italic">痴れ者</span><span class="mc-gray mc-bold mc-italic">が統べる地は<br>今一度</span><span class="mc-dark_red mc-bold mc-italic">彼</span><span class="mc-gray mc-bold mc-italic">の</span><span class="mc-red mc-bold mc-italic">領土</span><br><span class="mc-gray mc-bold mc-italic">夜空から星降れば</span><br><span class="mc-red mc-bold mc-italic">終焉</span><span class="mc-gray mc-bold mc-italic">にはあと僅か<br>戦々兢々たる凶<br>喧々囂々たる轟</span></div>
+
+<div class="bpage"><span class="mc-dark_blue mc-bold mc-italic">巨海</span><span class="mc-gray mc-bold mc-italic">より</span><br><span class="mc-black mc-bold mc-italic">虚空</span><span class="mc-gray mc-bold mc-italic">より<br>場所問わず忍び寄る<br>やがて皆例外な存在を識るだろう<br>空高く天仰ぐ今宵星揃う時<br>祈り得て時を経て<br>眠りより醒める</span><span class="mc-dark_red mc-bold mc-italic">神</span><br><span class="mc-gray mc-bold mc-italic">狂乱と<br>恐慌と<br>狂変の</span><br><span class="mc-dark_red mc-bold mc-italic">共演を</span></div>
+
+<div class="bpage"><span class="mc-dark_red mc-bold mc-italic">痴れ者</span><span class="mc-gray mc-bold mc-italic">が統べる地<br>は今一度</span><span class="mc-dark_red mc-bold mc-italic">彼</span><span class="mc-gray mc-bold mc-italic">の</span><span class="mc-red mc-bold mc-italic">領土</span><br><span class="mc-gray mc-bold mc-italic">夜空から星降れば</span><br><span class="mc-red mc-bold mc-italic">終焉</span><span class="mc-gray mc-bold mc-italic">にはあと僅か<br>戦々兢々たる凶<br>喧々囂々たる轟</span><br><span class="mc-dark_blue mc-bold mc-italic">巨海</span><span class="mc-gray mc-bold mc-italic">より</span><br><span class="mc-black mc-bold mc-italic">虚空</span><span class="mc-gray mc-bold mc-italic">より<br>場所問わず</span><br><span class="mc-dark_red mc-bold mc-italic">這い寄る</span></div>
+
+<h2 id="b58">zutaboの</h2>
+
+<p class="note">著：Zutabo　場所：(-2849, 51, -2475)</p>
+
+<div class="bpage">１０月１１<br>今日も一日平和だったなぁ</div>
+
+<div class="bpage">１０月１２<br>空から生き物が落ちてきた今まで見たことがない</div>
+
+<div class="bpage">１１月１３<br>やっと屋根が完成したよ！<br>疲れたなぁ<br><br>１１月１４</div>
+
+<div class="bpage">１１月１４<br>なんだか最近食べてばっかりでタイジュウケイヲ見るのが恐い<br></div>
+
+<div class="bpage">１１１５<br>おなか<br>すいたな<br></div>
+
+<div class="bpage">１１<br>１６<br><br>くうふ<br>そら<br>やはりあr</div>
+
+<div class="bpage">かゆ・・・うま・・</div>
+
+<h2 id="b59">やばいクレーマーのTUSB</h2>
+
+<p class="note">著：kookun　場所：(-2847, 45, -2479)</p>
+
+<div class="bpage">こちらが超絶鬼畜配布ワールド The Unusual SkyBlock 、NEOトッピングです！<br>うっひょ～～！さすがβ版！入店時にルナティックアイのワープログを見て大きな声を上げたら、<br>待ち合わせの木からの誠意で「普通のガンギマリパンプキンπ」をサービスしてもらいました！</div>
+
+<div class="bpage">俺の操作次第でアポカリプスプログラムで潰すことだってできるんだぞっってことで、<br>いってきま～す！まずはガストから～<br>コラ～～！！これでもかというぐらい魔改造されたガスト島には、UFOアイが大量に詰まっており、怒りのあまり100島分のエンドポータルフレームをはめてしまいました～！</div>
+
+<div class="bpage">さすがの製作者も本気を見せ始めてきたところで<br>お次に、圧倒的存在感の亜空間へ進む！殺されるぞ～！<br>ワシワシとした触感のバグブロックの中には、超強化ガーディアンが入っており、<br>怒りのあまりワールドデータを消してしまいました～！</div>
+
+<div class="bpage">ちなみに、Swatをクラウディアの全滅の印判で殺している様子は、<br>ぜひサブチャンネルをご覧ください<br><span class="mc-red mc-bold mc-italic mc-underlined">→click</span><br> </div>
+
 <h2 id="b79">死の宣告</h2>
 
 <p class="note">著：艦長と夜猫　場所：(0, 112, -47)</p>
@@ -1159,3 +1071,11 @@ description: "本・読み物"
 <div class="bpage">...グッバイタナトス☆</div>
 
 <p class="note foot">データはワールドとデータパックの自動解析による。推定を含む値には（推定）と書いた。</p>
+
+<h2 id="b1">(untitled)</h2>
+
+<p class="note">著：None　場所：(-43, 61, -56)</p>
+
+<div class="bpage">???「TUSBerがお腹がすいたらどこに行くか？そのくらい簡単に読めることです。ここの食料はすべて私が頂きます。え？あなたたちですか？腐肉でも食べればいいんじゃないですか？？？」</div>
+
+<div class="bpage">damn it</div>

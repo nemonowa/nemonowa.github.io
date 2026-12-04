@@ -43,7 +43,7 @@
     var q = f ? f.value.toLowerCase().trim() : '', shown = 0, all = 0;
     document.querySelectorAll('.wk article table:not(.kv) tbody tr').forEach(function (r) {
       all++;
-      var ok = (!q || r.textContent.toLowerCase().indexOf(q) >= 0) && (!kind || (r.cells[1] && r.cells[1].textContent === kind));
+      var ok = (!q || r.textContent.toLowerCase().indexOf(q) >= 0) && (!kind || (r.dataset.k !== undefined ? r.dataset.k : r.cells[1] && r.cells[1].textContent) === kind);
       r.style.display = ok ? '' : 'none'; if (ok) shown++;
     });
     if (cnt) cnt.textContent = shown + ' / ' + all + ' 件';
@@ -83,7 +83,7 @@
       hits.slice(0, 300).map(function (h) { return '<div class="hit"><a href="' + esc(h.u) + '">' + esc(h.t) + '</a><small>' + esc(h.d) + '</small></div>'; }).join('');
   }
 })();
-// /tp の座標の横に「地図」のリンクを付ける（ワールドの地図 map.html のその場所へ）。世界は直前の見出しで決める（ネザー・エンド、それ以外は地上）
+// /tp の座標の横に「地図」のリンクを付ける（ワールドマップ map.html のその場所へ）。世界は直前の見出しで決める（ネザー・エンド、それ以外は地上）
 (function () {
   if (document.getElementById('wmap')) return;
   var dim = 'overworld';
@@ -94,4 +94,20 @@
     a.href = 'map.html#d=' + dim + '&x=' + Math.floor(+m[1]) + (isNaN(+m[2]) ? '' : '&y=' + Math.floor(+m[2])) + '&z=' + Math.floor(+m[3]) + '&s=1';
     el.after(a);
   });
+})();
+
+// §k（読めない文字）：ゲームと同じく、同じ幅の別の文字に絶えず入れ替える。画面に見えている物だけ動かす。動きを減らす設定の時はゆっくり入れ替える
+(function () {
+  var els = document.querySelectorAll('.mc-obfuscated'); if (!els.length) return;
+  var slow = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var HALF = '!"#$%&()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_abcdefghijklmnopqrstuvwxyz{|}~';
+  var FULL = 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+  var live = new Set();
+  els.forEach(function (e) { e.dataset.obf = e.textContent; e.setAttribute('aria-label', '（読めない文字）'); });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) live.add(x.target); else live.delete(x.target); }); });
+  els.forEach(function (e) { io.observe(e); });
+  function pick(c) { var s = c.charCodeAt(0) < 0x2000 ? HALF : FULL; return c === ' ' ? ' ' : s[Math.floor(Math.random() * s.length)]; }
+  setInterval(function () {
+    live.forEach(function (e) { var t = e.dataset.obf, o = ''; for (var i = 0; i < t.length; i++) o += pick(t[i]); e.textContent = o; });
+  }, slow ? 500 : 50);
 })();
