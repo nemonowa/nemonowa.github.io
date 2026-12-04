@@ -51,8 +51,9 @@ main.wk{word-break:normal;overflow-wrap:break-word;width:min(2400px,calc(100vw -
 .wk #side details>summary{list-style:none;display:flex;align-items:center;cursor:pointer;border-radius:6px}
 .wk #side details>summary::-webkit-details-marker{display:none}
 .wk #side details>summary>a{flex:1}
-.wk #side details>summary::after{content:"▸";display:flex;align-items:center;justify-content:center;width:22px;height:22px;margin:0 4px 0 4px;flex:none;border-radius:5px;border:1px solid var(--border);font-size:13px;line-height:1;opacity:.85;transition:transform .15s,background .15s}
-.wk #side details[open]>summary::after{transform:rotate(90deg);background:var(--accent-strong);border-color:var(--accent-strong);color:#fff;opacity:1}
+.wk #side details>summary>a{padding-left:6px}
+.wk #side details>summary::before{content:"▸";display:flex;align-items:center;justify-content:center;width:22px;height:22px;margin:0 0 0 6px;flex:none;border-radius:5px;border:1px solid var(--border);font-size:13px;line-height:1;opacity:.85;transition:transform .15s,background .15s}
+.wk #side details[open]>summary::before{transform:rotate(90deg);background:var(--accent-strong);border-color:var(--accent-strong);color:#fff;opacity:1}
 .wk #side details[open]>summary{background:var(--panel2)}
 .wk #side details[open]{background:color-mix(in srgb,var(--panel2) 45%,transparent);border-radius:6px;padding-bottom:2px}
 .wk #side details>summary:hover{background:var(--panel2)}

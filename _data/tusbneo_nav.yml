@@ -31,10 +31,42 @@
           t: '大図書館<small>Library</small>'
     - u: "mobs.html"
       t: 'エンティティ図鑑'
-    - u: "bosses.html"
-      t: '強敵・ボス'
+      sub:
+        - u: "bosses.html"
+          t: '強敵・ボス'
+        - u: "mobs.html#k=村人"
+          t: '村人'
+        - u: "mobs.html#k=アンデッド"
+          t: 'アンデッド'
+        - u: "mobs.html#k=クモ・虫"
+          t: 'クモ・虫'
+        - u: "mobs.html#k=スライム"
+          t: 'スライム'
+        - u: "mobs.html#k=エンダー"
+          t: 'エンダー'
+        - u: "mobs.html#k=水中"
+          t: '水中'
+        - u: "mobs.html#k=空・ネザー"
+          t: '空・ネザー'
+        - u: "mobs.html#k=動物"
+          t: '動物'
+        - u: "mobs.html#k=その他"
+          t: 'その他'
     - u: "items.html"
       t: 'アイテム図鑑'
+      sub:
+        - u: "items.html#k=武器"
+          t: '武器'
+        - u: "items.html#k=防具"
+          t: '防具'
+        - u: "items.html#k=道具"
+          t: '道具'
+        - u: "items.html#k=薬"
+          t: '薬'
+        - u: "items.html#k=本"
+          t: '本'
+        - u: "items.html#k=特殊"
+          t: '特殊'
 - title: "攻略"
   items:
     - u: "rules.html"

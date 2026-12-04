@@ -73,20 +73,23 @@ def build():
     tags.sort(key=lambda t: (t == 'その他', -sum(t in it['tags'] for it in items)))
 
     feat = ''.join(
-        '<a class="pt-feat" href="%s" style="--img:url(/source/asset/site/%s-s.webp)"><span class="ic">%s</span><span class="tx"><b>%s</b><small>%s</small></span></a>'
+        '<a class="card pt-feat" href="%s" style="--img:url(/source/asset/site/%s-s.webp)"><b><span class="ic">%s</span>%s</b><span>%s</span></a>'
         % (esc(href), img, ic, esc(title), esc(desc)) for href, ic, title, desc, img in FEATURES)
+    side_feat = ''.join('<li><a href="%s">%s %s</a></li>' % (esc(href), ic, esc(title)) for href, ic, title, desc, img in FEATURES)
+    side_tags = '<li><a href="#articles" data-t="">すべて <small>%d 件</small></a></li>' % len(items) + ''.join(
+        '<li><a href="#articles" data-t="%s">%s <small>%d 件</small></a></li>' % (esc(t), esc(t), sum(t in it['tags'] for it in items)) for t in tags)
     cards = []
     for it in items:
         thumb = ('<img src="%s" alt="" loading="lazy">' % esc(url(it['thumb']))) if it['thumb'] else '<span class="noimg">📄</span>'
         cards.append(
-            '<a class="pt-card" href="%s" data-tags="%s" data-q="%s"><div class="thumb">%s</div><div class="cb"><h3>%s</h3>%s<p class="meta">%s%s</p></div></a>'
-            % (esc(url(it['file'])), esc('|'.join(it['tags'])), esc((it['name'] + ' ' + it['sub'] + ' ' + ' '.join(it['tags'])).lower()), thumb,
+            '<a class="pt-card" href="%s" data-tags="%s"><div class="thumb">%s</div><div class="cb"><h3>%s</h3>%s<p class="meta">%s%s</p></div></a>'
+            % (esc(url(it['file'])), esc('|'.join(it['tags'])), thumb,
                esc(it['name']), ('<p class="sub">%s</p>' % esc(it['sub'] or it['desc'])) if (it['sub'] or it['desc']) else '',
                ''.join('<span class="tag">%s</span>' % esc(t) for t in it['tags']), ('<time>%s</time>' % it['date']) if it['date'] else ''))
-    chips = '<button class="on" data-t="">すべて %d</button>' % len(items) + ''.join(
-        '<button data-t="%s">%s %d</button>' % (esc(t), esc(t), sum(t in it['tags'] for it in items)) for t in tags)
+    chips = '<button class="on" data-t="" aria-pressed="true">すべて %d</button>' % len(items) + ''.join(
+        '<button data-t="%s" aria-pressed="false">%s %d</button>' % (esc(t), esc(t), sum(t in it['tags'] for it in items)) for t in tags)
 
-    page = '''<!-- 名称：The NEXUS Anchor (Internet：ウェブページ) -->
+    page = """<!-- 名称：The NEXUS Anchor (Internet：ウェブページ) -->
 <!-- 説明：Project-NEXUSの一般公開可能な情報を発信する艦外通信網であり最外殻機構。 -->
 <!-- このページは source/tool/build_portal.py が生成する。手で直さず、スクリプトを直して再生成する -->
 <!DOCTYPE html>
@@ -103,54 +106,55 @@ def build():
     <meta property="og:description" content="The Official Web-Site for Project✯NEXUS. Copyright © SoraFlete. All Rights Reserved." />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/source/page/tusbneo/wiki.css" />
     <link rel="stylesheet" href="/source/asset/site/portal.css" />
     <script src="/scripts.js"></script>
+    <script>try{var t=localStorage.getItem('wk-theme');if(t)document.documentElement.dataset.wkTheme=t}catch(e){}</script>
   </head>
   <body>
     <header id="header"></header>
-    <main class="portal" data-hero="hero-sea">
-      <h1>NEXUS異空旅団｜逓信観測局</h1>
-      <p class="pt-lead">Project✯NEXUS の一般公開可能な情報を発信する艦外通信網。作品・ワールド・記録への入口です。</p>
+    <main class="wk portal" id="wk">
+<a class="skip" href="#content">本文へ移動</a>
+<div class="wrap"><nav id="side" aria-label="サイトのメニュー"><h3>主な区画</h3><ul>%(side_feat)s</ul><h3>記事・ツール</h3><ul class="pt-side-tags">%(side_tags)s</ul><h3>最近のコメント</h3><ul><li><a href="/source/page/board/">掲示板を見る</a></li></ul></nav>
+<article id="content">
+<h1>NEXUS異空旅団｜逓信観測局</h1>
+<div class="box">Project✯NEXUS の一般公開可能な情報を発信する艦外通信網。作品・ワールド・記録への入口です。</div>
 
-      <h2>主な区画</h2>
-      <nav class="pt-feats" aria-label="主な区画">%(feat)s</nav>
+<h2>主な区画</h2>
+<div class="cards pt-feats">%(feat)s</div>
 
-      <h2 id="articles">記事・ツール</h2>
-      <div class="pt-tools">
-        <input id="pt-q" type="search" placeholder="題・タグで探す" aria-label="記事を探す" />
-        <span class="pt-count"><span id="pt-n">%(n)d</span> 件</span>
-      </div>
-      <div class="pt-chips" role="group" aria-label="タグで絞り込む">%(chips)s</div>
-      <div class="pt-grid">%(cards)s</div>
-      <p class="pt-empty" hidden>当てはまる記事がありません。</p>
-      <script>
-        (function () {
-          var tag = "", q = document.getElementById("pt-q");
-          function apply() {
-            var s = q.value.trim().toLowerCase(), n = 0;
-            document.querySelectorAll(".pt-card").forEach(function (c) {
-              var ok = (!tag || c.dataset.tags.split("|").indexOf(tag) >= 0) && (!s || c.dataset.q.indexOf(s) >= 0);
-              c.hidden = !ok; if (ok) n++;
-            });
-            document.getElementById("pt-n").textContent = n;
-            document.querySelector(".pt-empty").hidden = n > 0;
-          }
-          document.querySelectorAll(".pt-chips button").forEach(function (b) {
-            b.addEventListener("click", function () {
-              tag = b.dataset.t;
-              document.querySelectorAll(".pt-chips button").forEach(function (x) { x.classList.toggle("on", x === b); });
-              apply();
-            });
-          });
-          q.addEventListener("input", apply);
-        })();
-      </script>
+<h2 id="articles">記事・ツール <small class="pt-count"><span id="pt-n">%(n)d</span> 件</small></h2>
+<div class="tabs pt-chips" role="group" aria-label="タグで絞り込む">%(chips)s</div>
+<div class="pt-grid">%(cards)s</div>
+<p class="pt-empty" hidden>当てはまる記事がありません。</p>
+</article></div>
+<script>
+(function () {
+  var tag = "";
+  function apply() {
+    var n = 0;
+    document.querySelectorAll(".pt-card").forEach(function (c) {
+      var ok = !tag || c.dataset.tags.split("|").indexOf(tag) >= 0;
+      c.hidden = !ok; if (ok) n++;
+    });
+    document.getElementById("pt-n").textContent = n;
+    document.querySelector(".pt-empty").hidden = n > 0;
+    document.querySelectorAll(".pt-chips button").forEach(function (x) { var on = x.dataset.t === tag; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+    document.querySelectorAll(".pt-side-tags li").forEach(function (li) { li.classList.toggle("cur", li.firstChild.dataset.t === tag); });
+  }
+  function pick(t) { tag = t; apply(); }
+  document.querySelectorAll(".pt-chips button").forEach(function (b) { b.addEventListener("click", function () { pick(b.dataset.t); }); });
+  document.querySelectorAll(".pt-side-tags a").forEach(function (a) { a.addEventListener("click", function () { pick(a.dataset.t); }); });
+  apply();
+})();
+</script>
     </main>
     <footer id="footer"></footer>
     <div id="ui"></div>
+    <script src="/source/page/tusbneo/wiki.js" defer></script>
   </body>
 </html>
-''' % {'feat': feat, 'cards': ''.join(cards), 'chips': chips, 'n': len(items)}
+""" % {'feat': feat, 'cards': ''.join(cards), 'chips': chips, 'n': len(items), 'side_feat': side_feat, 'side_tags': side_tags}
     open(OUT, 'w', encoding='utf-8', newline='\n').write(page)
     print(len(items), 'articles ->', OUT)
 

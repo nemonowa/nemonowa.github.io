@@ -1,50 +1,22 @@
-/* サイトの入口（nexus.html。source/tool/build_portal.py が作る） */
-.portal .pt-lead { color: #c9dfee; }
-.pt-feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
-.pt-feat {
-  position: relative; display: flex; gap: 12px; align-items: flex-start; min-height: 96px; padding: 14px;
-  border-radius: 10px; overflow: hidden; text-decoration: none; isolation: isolate;
-  border: 1px solid rgba(143, 211, 255, 0.25);
-  background: linear-gradient(90deg, rgba(0, 16, 28, 0.92) 30%, rgba(0, 16, 28, 0.55)), var(--img) center / cover;
-  transition: border-color 0.15s ease, transform 0.15s ease;
-}
-main.portal a.pt-feat, main.portal a.pt-feat:visited { color: #e6f3ff; }
-.pt-feat:hover { border-color: rgba(143, 211, 255, 0.6); transform: translateY(-2px); }
-.pt-feat .ic { font-size: 1.6rem; line-height: 1; }
-.pt-feat .tx { display: flex; flex-direction: column; gap: 4px; }
-.pt-feat small { color: #b9d3e4; font-size: 0.82em; line-height: 1.5; }
-
-.pt-tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.pt-tools input { flex: 1 1 240px; }
-.pt-count { color: #9fc4dc; font-size: 0.9em; }
-.pt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
-.pt-chips button {
-  padding: 3px 12px; border-radius: 999px; font: inherit; font-size: 0.85em; cursor: pointer; text-shadow: none;
-  background: none; color: #cfe6f7; border: 1px solid rgba(143, 211, 255, 0.35);
-}
-.pt-chips button:hover { background: rgba(143, 211, 255, 0.12); }
-.pt-chips button.on { background: rgba(30, 111, 168, 0.6); color: #fff; border-color: rgba(143, 211, 255, 0.6); }
-.pt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
-.pt-card {
-  display: flex; flex-direction: column; overflow: hidden; border-radius: 10px; text-decoration: none;
-  background: rgba(4, 34, 52, 0.75); border: 1px solid rgba(143, 211, 255, 0.2);
-  transition: transform 0.15s ease, border-color 0.15s ease;
-}
-main.portal a.pt-card, main.portal a.pt-card:visited { color: #e6f3ff; }
-.pt-card:hover { transform: translateY(-2px); border-color: rgba(143, 211, 255, 0.55); }
-.pt-card[hidden] { display: none; }
-.pt-card .thumb { aspect-ratio: 16 / 9; background: #021a29; display: grid; place-items: center; overflow: hidden; }
-.pt-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
-.pt-card .noimg { font-size: 2rem; opacity: 0.6; }
-.pt-card .cb { padding: 10px 12px 12px; }
-.pt-card h3 { margin: 0 0 0.3em; font-size: 0.98em; line-height: 1.45; }
-.pt-card .sub { margin: 0 0 0.4em; font-size: 0.8em; color: #a9c6d8; }
-.pt-card .meta { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 0.78em; }
-.pt-card .tag { padding: 0 0.55em; border-radius: 999px; border: 1px solid rgba(143, 211, 255, 0.4); color: #bfe4ff; }
-.pt-card time { margin-left: auto; color: #8aa9bd; }
-.pt-empty { color: #9fb6c6; }
-@media (max-width: 600px) {
-  .pt-feats { grid-template-columns: 1fr; gap: 8px; }
-  .pt-feat { min-height: 0; padding: 10px 12px; }
-  .pt-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-}
+/* サイトの入口（nexus.html。source/tool/build_portal.py が作る）。攻略wiki の wiki.css の上に重ねる */
+.wk.portal .pt-feat{position:relative;overflow:hidden;isolation:isolate;min-height:84px}
+.wk.portal .pt-feat::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--img) center/cover;opacity:.18;transition:opacity .15s}
+.wk.portal .pt-feat:hover::before{opacity:.3}
+.wk.portal .pt-feat .ic{margin-right:.4em}
+.wk.portal .pt-count{font-size:13px;font-weight:normal;color:var(--dim);margin-left:.4em}
+.wk.portal .pt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:10px}
+.wk.portal .pt-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--border);border-radius:6px;background:var(--panel2);color:var(--text)}
+.wk.portal .pt-card:hover{border-color:var(--accent-strong);background:var(--hl);text-decoration:none}
+.wk.portal .pt-card[hidden]{display:none}
+.wk.portal .pt-card .thumb{aspect-ratio:16/9;background:var(--panel);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--border)}
+.wk.portal .pt-card .thumb img{width:100%;height:100%;object-fit:cover}
+.wk.portal .pt-card .noimg{font-size:2rem;opacity:.5}
+.wk.portal .pt-card .cb{padding:8px 10px 10px}
+.wk.portal .pt-card h3{margin:0 0 .25em;font-size:14px;line-height:1.45;color:var(--accent);background:none;border:0;padding:0}
+.wk.portal .pt-card .sub{margin:0 0 .4em;font-size:12px;color:var(--dim);line-height:1.5}
+.wk.portal .pt-card .meta{margin:0;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:11px}
+.wk.portal .pt-card .tag{padding:0 .55em;border-radius:999px;border:1px solid var(--border);color:var(--dim)}
+.wk.portal .pt-card time{margin-left:auto;color:var(--dim)}
+.wk.portal .pt-empty{color:var(--dim)}
+.wk.portal #side li a small{display:inline;font-size:11px;margin-left:.3em}
+@media (max-width:600px){.wk.portal .pt-grid{grid-template-columns:repeat(2,1fr);gap:8px}}

@@ -55,8 +55,16 @@
       kind = b.dataset.k;
       document.querySelectorAll('.wk .tabs button').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       apply();
+      // 選んだ分類をアドレスに残す（左のメニューの分類から来た時・共有した時に同じ分類で開く）
+      if (history.replaceState) history.replaceState(null, '', kind ? '#k=' + encodeURIComponent(kind) : location.pathname + location.search);
     };
   });
+  function tabFromHash() {
+    var m = /^#k=(.*)$/.exec(location.hash); if (!m) return;
+    var k = decodeURIComponent(m[1]);
+    document.querySelectorAll('.wk .tabs button').forEach(function (b) { if (b.dataset.k === k) b.click(); });
+  }
+  window.addEventListener('hashchange', tabFromHash); tabFromHash();
 
   function jump() {
     if (!location.hash) return;
@@ -96,14 +104,26 @@
   });
 })();
 
-// §k（読めない文字）：ゲームと同じく、同じ幅の別の文字に絶えず入れ替える。画面に見えている物だけ動かす。動きを減らす設定の時はゆっくり入れ替える
+// §k（読めない文字）：ゲームと同じく、別の文字に絶えず入れ替える（幅は元の幅で固定）。画面に見えている物だけ動かす。動きを減らす設定の時はゆっくり入れ替える
 (function () {
   var els = document.querySelectorAll('.mc-obfuscated'); if (!els.length) return;
   var slow = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var HALF = '!"#$%&()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_abcdefghijklmnopqrstuvwxyz{|}~';
   var FULL = 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
   var live = new Set();
-  els.forEach(function (e) { e.dataset.obf = e.textContent; e.setAttribute('aria-label', '（読めない文字）'); });
+  els.forEach(function (e) { e.dataset.obf = e.textContent; if (!e.hasAttribute('aria-label')) e.setAttribute('aria-label', '（読めない文字）'); });
+  // 入れ替えた文字の幅が元と違っても周りの文字が動かないよう、1 行に収まっている物は元の幅で固定する（overflow:clip は下端を揃える位置を変えない）
+  function lock() {
+    els.forEach(function (e) {
+      e.style.width = ''; e.style.display = ''; e.textContent = e.dataset.obf;
+      if (e.getClientRects().length !== 1) return;
+      var w = e.getBoundingClientRect().width;
+      e.style.display = 'inline-block'; e.style.width = w + 'px'; e.style.whiteSpace = 'nowrap'; e.style.overflow = 'clip'; e.style.verticalAlign = 'baseline';
+    });
+  }
+  lock();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lock);
+  var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(lock, 200); });
   var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) live.add(x.target); else live.delete(x.target); }); });
   els.forEach(function (e) { io.observe(e); });
   function pick(c) { var s = c.charCodeAt(0) < 0x2000 ? HALF : FULL; return c === ' ' ? ' ' : s[Math.floor(Math.random() * s.length)]; }

@@ -1,32 +1,50 @@
 <!-- 保守性のために独立させている共有要素 -->
 <!-- ui.html -->
 <style>
+  /* 角の三角の大きさ：ヘッダーの 1 段目の高さ（header.html の min-height）と同じ */
+  :root { --ui-size: 64px; }
+  /* 角のボタンがあるページでは、ヘッダーの中身を三角に重ならない所まで内側へ寄せる（中身は縦の中ほどにあり、三角はそこで幅が半分になるので一辺の 0.85 倍あれば重ならない） */
+  body:has(#ui .button) #site-header { padding-left: calc(var(--ui-size) * 0.85); padding-right: calc(var(--ui-size) * 0.85); }
+  /* 寄せた分、メニューの間隔と検索欄を少し詰めて 1 段に収める */
+  body:has(#ui .button) #site-header { gap: 10px; }
+  body:has(#ui .button) #site-header .sh-nav a { padding: 6px 7px; }
+  @media (min-width: 861px) { body:has(#ui .button) #site-header .sh-search-input { width: 9em; } }
   /* UI専用CSS */
   .button {
     position: fixed;
-    width: clamp(52px, 9vh, 96px);
-    height: clamp(52px, 9vh, 96px);
-    background-color: #001a2b;
-    opacity: 0.45;
+    width: var(--ui-size);
+    height: var(--ui-size);
+    background-color: #0b3d5c;
+    opacity: 0.88;
     user-select: none;
     transition: opacity 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
     color: white;
-    font-size: clamp(1rem, 2.6vh, 1.6rem);
+    /* 絵文字は三角の中に収まる大きさ（角から 0.06・幅 0.3 の正方形なら斜辺の内側に入る） */
+    font-size: calc(var(--ui-size) * 0.3);
+    line-height: 1;
     cursor: pointer;
-    z-index: 10;
+    z-index: 25;
   }
 
   .button:hover {
-    opacity: 0.85;
+    opacity: 1;
+    background-color: #1e6fa8;
   }
+  .ui-toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 40;
+    background: rgba(0, 16, 28, 0.94); color: #e6f3ff; border: 1px solid rgba(143, 211, 255, 0.5);
+    padding: 8px 16px; border-radius: 8px; font-size: 0.95rem; pointer-events: none;
+    opacity: 0; transition: opacity 0.2s ease;
+  }
+  .ui-toast.show { opacity: 1; }
   /* 三角の中で、絵文字を角に寄せる */
-  .top_left { align-items: flex-start; justify-content: flex-start; padding: 8px; box-sizing: border-box; }
-  .top_right { align-items: flex-start; justify-content: flex-end; padding: 8px; box-sizing: border-box; }
-  .bottom_left { align-items: flex-end; justify-content: flex-start; padding: 8px; box-sizing: border-box; }
-  .bottom_right { align-items: flex-end; justify-content: flex-end; padding: 8px; box-sizing: border-box; }
+  .top_left { align-items: flex-start; justify-content: flex-start; padding: calc(var(--ui-size) * 0.06); box-sizing: border-box; }
+  .top_right { align-items: flex-start; justify-content: flex-end; padding: calc(var(--ui-size) * 0.06); box-sizing: border-box; }
+  .bottom_left { align-items: flex-end; justify-content: flex-start; padding: calc(var(--ui-size) * 0.06); box-sizing: border-box; }
+  .bottom_right { align-items: flex-end; justify-content: flex-end; padding: calc(var(--ui-size) * 0.06); box-sizing: border-box; }
 
   .top_right {
     top: 0;
@@ -81,48 +99,28 @@
   .menu a:hover { color: #8fd3ff; text-decoration: underline; }
 </style>
 
-<div class="button top_left" onclick="toggleMenu('menu1')">⚓</div>
-<div class="button bottom_left" onclick="toggleMenu('menu2')">🔗</div>
-<div class="button top_right" onclick="toggleMenu('menu3')">🔍</div>
-<div class="button bottom_right" onclick="toggleMenu('menu4')">🎖️</div>
+<div class="button top_left" role="button" tabindex="0" title="メニュー" aria-label="メニューを開く" onclick="toggleMenu('menu1')">⚓</div>
+<div class="button bottom_left" role="button" tabindex="0" title="このページのリンクをコピー" aria-label="このページのリンクをコピー" onclick="uiCopyLink()">🔗</div>
+<div class="button top_right" role="button" tabindex="0" title="ページの一番上へ" aria-label="ページの一番上へ" onclick="uiScroll(0)">⬆️</div>
+<div class="button bottom_right" role="button" tabindex="0" title="ページの一番下へ" aria-label="ページの一番下へ" onclick="uiScroll(1)">⬇️</div>
+<div class="ui-toast" id="ui-toast" role="status" aria-live="polite"></div>
 
 <div class="menu" id="menu1">
-  <p>1st-Tab FastTravel</p>
+  <p>FastTravel</p>
   <a href="/nexus.html">⌖ ホーム</a><br />
   <a href="/source/page/arsenal/">⌖ 格納庫</a><br />
   <a href="/source/page/worlds/">⌖ 配布ワールド</a><br />
-  <a href="/source/page/tusbneo/">⌖ TUSB NEO 攻略wiki</a><br />
-  <a href="/">⌖ DIVE（最初の画面）</a><br />
-</div>
-<div class="menu" id="menu2">
-  <p>2nd-Tab Links＆Tools</p>
-  <a href="/nexus.html#articles">⌖ 記事・ツール</a><br />
   <a href="/source/page/updates/">⌖ 更新情報</a><br />
-  <a href="https://discord.gg/nqx8esTwzS" target="_blank" rel="noopener">⌖ Discord</a><br />
-  <a href="https://github.com/nexusource/Project-NEXUS" target="_blank" rel="noopener">⌖ GitHub</a><br />
-</div>
-<div class="menu" id="menu3">
-  <p>3rd-Tab Search＆Account</p>
-  <a href="/source/teleport.html">⌖ teleport</a><br />
-  <a href="/login.html">⌖ Login</a><br />
-</div>
-<div class="menu" id="menu4">
-  <p>4th-Tab Crew＆Report</p>
-  <a href="/source/page/players/">⌖ 艦員名簿</a><br />
+  <a href="/source/page/tusbneo/">⌖ TUSB NEO 攻略wiki</a><br />
+  <a href="/source/page/players/">⌖ プレイヤー</a><br />
   <a href="/source/page/feedback/">⌖ 要望・報告</a><br />
   <a href="/source/page/bug/">⌖ バグトラッカー</a><br />
+  <a href="/source/page/board/">⌖ 掲示板</a><br />
+  <a href="/nexus.html#articles">⌖ 記事・ツール</a><br />
+  <p>Links</p>
+  <a href="https://discord.gg/nqx8esTwzS" target="_blank" rel="noopener">⌖ Discord</a><br />
+  <a href="https://github.com/nexusource/Project-NEXUS" target="_blank" rel="noopener">⌖ GitHub</a><br />
+  <a href="/source/teleport.html">⌖ teleport</a><br />
+  <a href="/login.html">⌖ Login</a><br />
+  <a href="/">⌖ DIVE（最初の画面）</a><br />
 </div>
-
-<script>
-  // UI 内で toggleMenu を定義
-  function toggleMenu(menuId) {
-    const menus = document.querySelectorAll(".menu");
-    menus.forEach((menu) => {
-      if (menu.id === menuId) {
-        menu.style.display = menu.style.display === "block" ? "none" : "block";
-      } else {
-        menu.style.display = "none";
-      }
-    });
-  }
-</script>

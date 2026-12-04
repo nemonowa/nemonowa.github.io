@@ -13,6 +13,27 @@ function toggleMenu(menuId) {
   });
 }
 
+// 右の角：ページの一番上（0）・一番下（1）へ
+function uiScroll(end) {
+  var smooth = !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  window.scrollTo({ top: end ? document.documentElement.scrollHeight : 0, behavior: smooth ? "smooth" : "auto" });
+}
+
+// 左下の角：このページのリンクをコピーする
+function uiCopyLink() {
+  var url = location.href, t = document.getElementById("ui-toast");
+  function done(msg) { if (!t) return; t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 1800); }
+  function legacy() { var a = document.createElement("textarea"); a.value = url; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} a.remove(); done(ok ? "リンクをコピーしました" : "コピーできませんでした"); }
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(function () { done("リンクをコピーしました"); }, legacy);
+  else legacy();
+}
+
+// 角のボタンは Enter・スペースでも押せる
+document.addEventListener("keydown", function (e) {
+  var b = e.target;
+  if ((e.key === "Enter" || e.key === " ") && b.classList && b.classList.contains("button") && b.getAttribute("role") === "button") { e.preventDefault(); b.click(); }
+});
+
 // 表示の明るさ：保存した選択を最初に当てる（未選択なら属性なし＝既定の暗い表示）
 function neoGetTheme() { try { return localStorage.getItem("nx-theme"); } catch (e) { return null; } }
 function neoApplyTheme(t) {
@@ -75,7 +96,7 @@ fetch(new URL("footer.html", SITE_ROOT))
 fetch(new URL("ui.html", SITE_ROOT))
   .then((response) => response.text())
   .then((data) => {
-    { const el = document.getElementById("ui"); if (el) el.innerHTML = data; }
+    { const el = document.getElementById("ui"); if (el) { el.innerHTML = data; } }
   })
   .catch((error) => console.error("Error loading UI:", error));
 

@@ -29,6 +29,7 @@
 <section class="wk-comments"><h2>コメント</h2><p class="note">書き込む前に<a href="../rules/">投稿のルール</a>を読んでください。</p><script src="https://giscus.app/client.js" data-repo="nemonowa/nemonowa.github.io" data-repo-id="R_kgDOMXIIAw" data-category="Announcements" data-category-id="DIC_kwDOMXIIA84DMkpH" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="preferred_color_scheme" data-lang="ja" data-loading="lazy" crossorigin="anonymous" async></script></section></article></div>
     </main>
     <footer id="footer"></footer>
+    <div id="ui"></div>
     <script src="search_index.js" defer></script><script src="wiki.js" defer></script><script>fetch("../../data/comments.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({})).then(d=>{const ul=document.getElementById("wk-recent");const xs=(d.comments||[]).filter(c=>c.group==="wiki").slice(0,5);if(!ul||!xs.length)return;const more=ul.lastElementChild;for(const c of xs){const li=document.createElement("li"),a=document.createElement("a");a.href=c.where;a.textContent=c.title;const sm=document.createElement("small");sm.textContent=c.author;a.append(sm);li.append(a);ul.insertBefore(li,more);}});</script>
   </body>
 </html>
