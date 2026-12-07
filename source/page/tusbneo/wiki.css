@@ -126,16 +126,7 @@ main.wk{background:none;border:0;box-shadow:none;border-radius:0;margin:0 auto;p
 .wk .cols>section>h2:first-child{margin-top:1.2em}
 
 /* Minecraft の文字色。明るい背景では読めない色（黄・白・水色など）を暗く寄せる */
-.wk{--mc-black:#5a5a5a;--mc-dark_blue:#6b6bff;--mc-dark_green:#3fbf3f;--mc-dark_aqua:#2fc4c4;--mc-dark_red:#e04848;--mc-dark_purple:#c05cc0;--mc-gold:#ffaa00;--mc-gray:#aaaaaa;
- --mc-dark_gray:#8a8a8a;--mc-blue:#7b7bff;--mc-green:#55ff55;--mc-aqua:#55ffff;--mc-red:#ff5555;--mc-light_purple:#ff77ff;--mc-yellow:#ffff55;--mc-white:#ffffff}
-@media (prefers-color-scheme: light){html:not([data-wk-theme=dark]) .wk{--mc-black:#000;--mc-dark_blue:#0000aa;--mc-dark_green:#007a00;--mc-dark_aqua:#007a7a;--mc-dark_red:#aa0000;--mc-dark_purple:#8a008a;--mc-gold:#b36b00;--mc-gray:#666;
- --mc-dark_gray:#555;--mc-blue:#3333cc;--mc-green:#178a17;--mc-aqua:#007f8f;--mc-red:#cc2222;--mc-light_purple:#b0309f;--mc-yellow:#8a7a00;--mc-white:#333}}
-html[data-wk-theme=light] .wk{--mc-black:#000;--mc-dark_blue:#0000aa;--mc-dark_green:#007a00;--mc-dark_aqua:#007a7a;--mc-dark_red:#aa0000;--mc-dark_purple:#8a008a;--mc-gold:#b36b00;--mc-gray:#666;
- --mc-dark_gray:#555;--mc-blue:#3333cc;--mc-green:#178a17;--mc-aqua:#007f8f;--mc-red:#cc2222;--mc-light_purple:#b0309f;--mc-yellow:#8a7a00;--mc-white:#333}
-.mc-black{color:var(--mc-black)}.mc-dark_blue{color:var(--mc-dark_blue)}.mc-dark_green{color:var(--mc-dark_green)}.mc-dark_aqua{color:var(--mc-dark_aqua)}.mc-dark_red{color:var(--mc-dark_red)}.mc-dark_purple{color:var(--mc-dark_purple)}.mc-gold{color:var(--mc-gold)}.mc-gray{color:var(--mc-gray)}.mc-dark_gray{color:var(--mc-dark_gray)}.mc-blue{color:var(--mc-blue)}.mc-green{color:var(--mc-green)}.mc-aqua{color:var(--mc-aqua)}.mc-red{color:var(--mc-red)}.mc-light_purple{color:var(--mc-light_purple)}.mc-yellow{color:var(--mc-yellow)}.mc-white{color:var(--mc-white)}
-.mc-bold{font-weight:bold}.mc-italic{font-style:italic}.mc-underlined{text-decoration:underline}.mc-strikethrough{text-decoration:line-through}
-.mc-underlined.mc-strikethrough{text-decoration:underline line-through}
-.mc-obfuscated{user-select:none;font-family:ui-monospace,Consolas,monospace}
+/* マイクラの文字の装飾（mc-*）はサイト共通の /mctext.css に移した */
 
 .wk .mob td small.slot{display:inline-block;min-width:2.2em;opacity:.65}
 .wk .mob td small.ench{color:var(--accent)}

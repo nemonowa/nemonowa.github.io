@@ -1,3 +1,9 @@
+// マイクラの文字の装飾（mc-* の class・§ の書式）をどのページでも使えるよう、共通の CSS と JS を読み込む
+(function () {
+  if (document.querySelector('link[href="/mctext.css"]')) return;
+  var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/mctext.css"; document.head.appendChild(l);
+  var s = document.createElement("script"); s.src = "/mctext.js"; s.defer = true; document.head.appendChild(s);
+})();
 // 名称：NeoFrame（独自の見た目を持つ単体ページへ、サイト共通の細い上の帯と下の帯だけを付ける）
 // 使い方：<script src="/frame.js" defer></script> を head に置く。帯は Shadow DOM の中に作るので、
 // ページの CSS と互いに影響しない。ページ側で帯を出したくない時は <body data-frame="off">。

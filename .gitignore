@@ -1,0 +1,16 @@
+# Jekyll
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Python
+__pycache__/
+*.pyc
+
+# 手元の物
+.env
+.claude/settings.local.json
+Thumbs.db
+desktop.ini
+.DS_Store

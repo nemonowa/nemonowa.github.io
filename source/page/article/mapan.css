@@ -1,0 +1,26 @@
+/* マップ分析の記事：数値の枠・地図・詳細欄・流れの図・表。元のページの変数を記事の色に読み替える */
+.wrap{--ac:var(--mc-gold);--mut:var(--dim);--bd:var(--line);--card:var(--panel);--bar:rgba(143,211,255,.14);--fg:var(--ink);--bg:transparent;max-width:1040px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.kp div,.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+.card{margin:10px 0}
+.kp b{display:block;font-size:22px}.kp span{color:var(--mut);font-size:12px}
+.mapw{position:relative;background:#0e1018;border-radius:10px;overflow:hidden;margin:14px auto}
+.mapw img,.mapw svg{display:block;width:100%}.mapw img{image-rendering:pixelated}.mapw svg{position:absolute;inset:0;height:100%}
+.mapw text{font-size:13px;paint-order:stroke;stroke:#000;stroke-width:3px;fill:#fff}
+.mk{cursor:pointer}.mk circle{stroke:#fff;stroke-width:1.5;fill:var(--mc-gold);fill-opacity:.9}
+.mk text{fill:#fff;font-size:16px;paint-order:stroke;stroke:#000;stroke-width:2.5px}
+#det{margin-top:10px;min-height:100px}#det h3{margin:.1em 0}
+.chip{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;margin:2px 4px 2px 0;border:1px solid var(--bd)}
+.bar{display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--bar);margin:6px 0}.bar i{display:block}
+.vb{display:inline-block;height:8px;background:var(--ac);border-radius:3px;vertical-align:middle;margin-right:6px}
+.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}.col{flex:1 1 200px}.col h4{margin:0 0 6px;font-size:14px}
+.st{display:flex;align-items:center;gap:6px;padding:4px 8px;margin:4px 0;background:var(--card);border:1px solid var(--bd);border-radius:8px;cursor:pointer;font-size:13px}
+.sw{width:12px;height:12px;border-radius:3px;border:1px solid #0004;flex:none}
+.arrow{text-align:center;color:var(--mut);margin:6px 0}
+.note{color:var(--mut);font-size:13px}
+.sc{overflow-x:auto}
+/* 列の多い表は横に流す（縦に潰さない） */
+table{display:block;overflow-x:auto;font-size:13px}
+th,td{min-width:3.5em;padding:5px 8px}td:last-child{min-width:20em}
+.sc table{display:table;min-width:680px}
+tr.r{cursor:pointer}tr.r:hover{background:var(--bar)}

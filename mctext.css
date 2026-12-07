@@ -1,0 +1,20 @@
+/* マイクラの文字の装飾（どのページでも使える）。frame.js・scripts.js が読み込む。
+   使い方：<span class="mc-gold mc-bold">金色の太字</span>、または <span class="mc">§6金色 §l太字§r ふつう</span>（§ の書式を mctext.js が色に直す）
+   色は暗い背景向けが既定。明るい背景では、html の data-theme / data-wk-theme が light の時、
+   または .wk・.mc-auto の中で OS が明るい設定の時に、明るい背景向けの色に替える */
+:root{--mc-black:#5a5a5a;--mc-dark_blue:#6b6bff;--mc-dark_green:#3fbf3f;--mc-dark_aqua:#2fc4c4;--mc-dark_red:#e04848;--mc-dark_purple:#c05cc0;--mc-gold:#ffaa00;--mc-gray:#aaaaaa;
+  --mc-dark_gray:#8a8a8a;--mc-blue:#7b7bff;--mc-green:#55ff55;--mc-aqua:#55ffff;--mc-red:#ff5555;--mc-light_purple:#ff77ff;--mc-yellow:#ffff55;--mc-white:#ffffff}
+@media (prefers-color-scheme: light){html:not([data-wk-theme=dark]):not([data-theme=dark]) :is(.wk,.mc-auto){--mc-black:#000;--mc-dark_blue:#0000aa;--mc-dark_green:#007a00;--mc-dark_aqua:#007a7a;--mc-dark_red:#aa0000;--mc-dark_purple:#8a008a;--mc-gold:#b36b00;--mc-gray:#666;
+  --mc-dark_gray:#555;--mc-blue:#3333cc;--mc-green:#178a17;--mc-aqua:#007f8f;--mc-red:#cc2222;--mc-light_purple:#b0309f;--mc-yellow:#8a7a00;--mc-white:#333}}
+html:is([data-wk-theme=light],[data-theme=light]){--mc-black:#000;--mc-dark_blue:#0000aa;--mc-dark_green:#007a00;--mc-dark_aqua:#007a7a;--mc-dark_red:#aa0000;--mc-dark_purple:#8a008a;--mc-gold:#b36b00;--mc-gray:#666;
+  --mc-dark_gray:#555;--mc-blue:#3333cc;--mc-green:#178a17;--mc-aqua:#007f8f;--mc-red:#cc2222;--mc-light_purple:#b0309f;--mc-yellow:#8a7a00;--mc-white:#333}
+.mc-black{color:var(--mc-black)}.mc-dark_blue{color:var(--mc-dark_blue)}.mc-dark_green{color:var(--mc-dark_green)}.mc-dark_aqua{color:var(--mc-dark_aqua)}.mc-dark_red{color:var(--mc-dark_red)}.mc-dark_purple{color:var(--mc-dark_purple)}.mc-gold{color:var(--mc-gold)}.mc-gray{color:var(--mc-gray)}.mc-dark_gray{color:var(--mc-dark_gray)}.mc-blue{color:var(--mc-blue)}.mc-green{color:var(--mc-green)}.mc-aqua{color:var(--mc-aqua)}.mc-red{color:var(--mc-red)}.mc-light_purple{color:var(--mc-light_purple)}.mc-yellow{color:var(--mc-yellow)}.mc-white{color:var(--mc-white)}
+.mc-bold{font-weight:bold}.mc-italic{font-style:italic}.mc-underlined{text-decoration:underline}.mc-strikethrough{text-decoration:line-through}
+.mc-underlined.mc-strikethrough{text-decoration:underline line-through}
+.mc-obfuscated{user-select:none;font-family:ui-monospace,Consolas,monospace}
+/* 題と見出し（次元に入った時のタイトルに倣う）：題は作品の色で太字＋下線、副題は「= … =」を暗い灰色にして要の語だけ色。
+   .mc-heads の中の h2・h3 は作品の色にし、かな・記号の部分を mctext.js が暗い灰色にする */
+.mc-title{color:var(--theme,inherit);font-weight:700;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.16em}
+.mc-subtitle{margin:-.2em 0 .6em;font-weight:700;color:var(--mc-dark_gray)}
+.mc-heads :is(h2,h3){color:var(--theme,var(--acc,inherit))}
+.mc-heads .mc-join{color:var(--mc-dark_gray);font-weight:inherit}

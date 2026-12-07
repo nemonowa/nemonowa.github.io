@@ -40,20 +40,29 @@ def articles():
     items = []
     for f in sorted(os.listdir(PAGES)):
         p = os.path.join(PAGES, f)
-        if not f.endswith('.html') or not os.path.isfile(p) or EXCLUDE.match(f):
+        if not f.endswith(('.html', '.md')) or not os.path.isfile(p) or EXCLUDE.match(f):
             continue
-        base = f[:-5].strip()
+        stem = f.rsplit('.', 1)[0]
+        base = stem.strip()
         tags = re.findall(r'【([^】]+)】', base)
         name = re.sub(r'【[^】]+】', ' ', base).strip(' ：:') or base
         src = open(p, encoding='utf-8', errors='replace').read()
-        m = re.search(r'<title>([^<]*)</title>', src)
-        sub = m.group(1).strip() if m else ''
+        if f.endswith('.md'):
+            # Markdown の記事（Jekyll が .html にする）。題と説明は冒頭の front matter から
+            fm = re.match(r'---\n(.*?)\n---', src.replace('\r\n', '\n'), re.S)
+            if not fm or not re.search(r'^layout:\s*article\s*$', fm.group(1), re.M):
+                continue
+            val = lambda k: (re.search(r'^%s:\s*"?(.*?)"?\s*$' % k, fm.group(1), re.M) or [None, ''])[1]
+            sub, desc = val('title'), val('description')
+        else:
+            m = re.search(r'<title>([^<]*)</title>', src)
+            sub = m.group(1).strip() if m else ''
+            m = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', src)
+            desc = m.group(1).strip() if m else ''
         if PLACEHOLDER_TITLES.match(sub) or sub == name:
             sub = ''
-        m = re.search(r'<meta\s+name="description"\s+content="([^"]*)"', src)
-        desc = m.group(1).strip() if m else ''
-        thumb = next((f[:-5] + e for e in ('.png', '.jpg', '.gif', '.webp') if os.path.isfile(os.path.join(PAGES, f[:-5] + e))), None)
-        items.append({'file': f, 'name': name, 'sub': sub, 'desc': desc, 'tags': [t.strip() for t in tags] or ['その他'],
+        thumb = next((stem + e for e in ('.png', '.jpg', '.gif', '.webp') if os.path.isfile(os.path.join(PAGES, stem + e))), None)
+        items.append({'file': stem + '.html', 'name': name, 'sub': sub, 'desc': desc, 'tags': [t.strip() for t in tags] or ['その他'],
                       'thumb': thumb, 'date': updated(os.path.join('source', 'page', f))})
     items.sort(key=lambda it: it['date'], reverse=True)
     return items

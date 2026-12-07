@@ -3,3 +3,7 @@ plugins:
 kramdown:
   smart_quotes: ["apos", "apos", "quot", "quot"]
   typographic_symbols: { hellip: "...", mdash: "---", ndash: "--", laquo: "<<", raquo: ">>", laquo_space: "<< ", raquo_space: " >>" }
+exclude:
+  - CLAUDE.md
+  - AGENTS.md
+  - CHANGELOG.md

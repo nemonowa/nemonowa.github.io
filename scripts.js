@@ -1,3 +1,9 @@
+// マイクラの文字の装飾（mc-* の class・§ の書式）をどのページでも使えるよう、共通の CSS と JS を読み込む
+(function () {
+  if (document.querySelector('link[href="/mctext.css"]')) return;
+  var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "/mctext.css"; document.head.appendChild(l);
+  var s = document.createElement("script"); s.src = "/mctext.js"; s.defer = true; document.head.appendChild(s);
+})();
 // 名称：NeoScripts ("C:\nexusource\admin\project-neo\nexusource.github.io\scripts.js")
 // 説明：メニューの表示・非表示を切り替える関数。
 // 著作：Creat by nemo. Copyright © SoraFlete. All Rights Resarved.

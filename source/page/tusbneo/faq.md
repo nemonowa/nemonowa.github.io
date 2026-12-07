@@ -1,8 +1,10 @@
 ---
 layout: tusbneo
 title: "よくある質問"
-description: "名前のある商人とその取引。ワールドに入っている商人のデータから取り出した。"
+description: "難しすぎる・商人がいないなど、TUSB NEO でよく聞かれる疑問と答え。"
 ---
+
+<div class="crumb"><a href="index.html">トップ</a> &gt; よくある質問</div>
 
 # よくある質問
 
