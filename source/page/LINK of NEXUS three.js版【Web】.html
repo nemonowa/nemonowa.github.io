@@ -1,0 +1,661 @@
+<!-- 名称：LINK of NEXUS three.js 版（入口の泡のゲームを立体にした試作） -->
+<!-- 説明：コールドスリープの液の中を three.js で描く。上から差す光の網目（コースティクス）・光の筋・漂う粒・泡・液の揺らぎ。泡を割ると酸素が戻る。深さはカーソルの高さと、錨・浮き輪をクリックすることで変わる。ENTER（ボタンか Enter キー）で沈んで nexus.html へ。毎回 20 m から始まり、浮かび上がって海の上に出ると空が見え、WAKE UP で同じく nexus.html へ。酸素は時間で減り（深いほど速い）、泡を割ると戻る。尽きると、そのまま沈んで nexus.html へ。WAKE UP では空へ昇りながら白くなって移る。 -->
+<!-- 説明：操作：カーソルをかざして泡を割る、右ドラッグ（またはホイールを押してドラッグ）で見回す、ホイールで前後に進む。 -->
+<!-- 説明：three.js は unpkg から読む。音は source/asset の mp3。 -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINK of NEXUS（three.js 版）</title>
+<meta name="theme-color" content="#0b3b44">
+<link rel="icon" href="/icon.png">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#02141a;font-family:system-ui,sans-serif;color:#fff}
+  canvas{display:block}
+  #ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transition:opacity 1.2s}
+  h1{font-weight:300;font-size:clamp(2rem,6vw,3.4rem);margin:0 0 .2em;letter-spacing:.18em;user-select:none;color:#e9fffd;
+    text-shadow:0 0 10px rgba(150,255,240,.8),0 0 30px rgba(60,200,220,.5)}
+  #sub{font:400 .8rem "DM Mono",monospace;letter-spacing:.4em;color:rgba(190,255,245,.65);margin-bottom:2.2em;user-select:none}
+  #dive{pointer-events:auto;font:500 clamp(1.1rem,3vw,1.6rem) "DM Mono",monospace;letter-spacing:.2em;padding:.6em 1.8em;border:1px solid rgba(170,255,240,.55);border-radius:999px;
+    background:rgba(120,240,230,.08);color:#eafffc;cursor:pointer;backdrop-filter:blur(6px);text-shadow:0 0 8px rgba(160,255,240,.9);
+    box-shadow:0 0 24px rgba(90,230,220,.25),inset 0 0 18px rgba(150,255,240,.12);transition:background .4s,box-shadow .4s,transform .4s}
+  #dive:hover{background:rgba(120,240,230,.2);box-shadow:0 0 40px rgba(90,230,220,.5),inset 0 0 24px rgba(150,255,240,.25);transform:scale(1.04)}
+  #hud{position:fixed;top:20px;left:24px;pointer-events:none;font:400 .75rem "DM Mono",monospace;letter-spacing:.3em;color:rgba(190,255,245,.7);user-select:none;text-shadow:0 0 6px rgba(120,255,240,.6)}
+  #hud b{font-weight:400;font-size:1.7rem;letter-spacing:.05em;display:block;color:#eafffc}
+  #hud small{display:block;margin-top:.6em;font-size:.65rem;opacity:.7}
+  .pop{position:fixed;font-size:2rem;pointer-events:none;transform:translate(-50%,-50%);animation:pop 1s ease-out forwards}
+  .pts{position:fixed;font:500 .95rem "DM Mono",monospace;color:#dffffb;pointer-events:none;white-space:nowrap;transform:translate(-50%,-50%);animation:rise 1.2s ease-out forwards;text-shadow:0 0 8px #5fe}
+  @keyframes pop{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-110%) scale(1)}}
+  @keyframes rise{0%{opacity:1}100%{opacity:0;transform:translate(-50%,-260%)}}
+  .pts.gold{color:#ffe7a0;text-shadow:0 0 10px #fb0;font-size:1.3rem}
+  .pts.dark{color:#d9b8ff;text-shadow:0 0 10px #70f}
+  .pts.mem{font:400 1rem system-ui;color:#eaf7ff;text-shadow:0 0 10px #8cf;white-space:nowrap;animation-duration:3s}
+  #wake{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:200 clamp(2.6rem,10vw,6rem) system-ui;letter-spacing:.5em;padding-left:.5em;color:#fff;
+    text-shadow:0 0 18px rgba(255,255,255,.9),0 0 60px rgba(160,220,255,.7);opacity:0;transform:scale(.96);transition:opacity 1.6s,transform 3s;pointer-events:none;user-select:none}
+  #wake.on{opacity:1;transform:scale(1)}
+  @keyframes blink{50%{opacity:.35}}
+  .pts.o2{color:#bfffe8;font-size:.8rem}
+  #fade{position:fixed;inset:0;background:#000;opacity:1;pointer-events:none;transition:opacity 2.4s}
+</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<audio id="diveAudio" src="../asset/dive.mp3" loop></audio>
+<audio id="bubbleAudio" src="../asset/bubble.mp3"></audio>
+<div id="hud" style="opacity:0;transition:opacity 1.5s">DEPTH<b id="depth">0 m</b></div>
+<div id="ui" style="opacity:0"><h1>Welcome to the NEXUS</h1><div id="sub"></div><button id="dive">&gt; ENTER &lt;</button></div>
+<div id="wake">WAKE UP</div>
+<div id="fade"></div>
+<script type="module">
+import * as THREE from 'three';
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+document.body.prepend(renderer.domElement);
+const canvas = renderer.domElement;
+
+const scene = new THREE.Scene();
+const LIGHT = new THREE.Color('#5fd8cf'), DARK = new THREE.Color('#010a0e');
+const fogCol = new THREE.Color('#2a8f93');
+scene.fog = new THREE.FogExp2(fogCol.clone(), 0.05);
+const camera = new THREE.PerspectiveCamera(60, innerWidth/innerHeight, 0.1, 300);
+camera.position.set(0,0,12);
+
+// ── 背景：上が明るく下が深い液の色、上の方に揺れる光の網目 ──
+const skyU = {t:{value:0},k:{value:0},cTop:{value:new THREE.Color()},cMid:{value:new THREE.Color()},cBot:{value:new THREE.Color()},cs:{value:1},cc:{value:new THREE.Color()}};
+const sky = new THREE.Mesh(new THREE.SphereGeometry(120,48,32), new THREE.ShaderMaterial({
+  side:THREE.BackSide, depthWrite:false, fog:false, uniforms:skyU,
+  vertexShader:`varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec3 d;uniform float t,k,cs;uniform vec3 cTop,cMid,cBot,cc;
+    float c(vec2 p){float v=0.;for(int i=0;i<3;i++){p+=vec2(sin(p.y*1.7+t*.6),cos(p.x*1.5-t*.5))*.45;v+=abs(sin(p.x)*sin(p.y));p*=1.7;}return v/3.;}
+    void main(){float y=d.y;
+      vec3 col=y>0.?mix(cMid,cTop,pow(y,1.4)):mix(cMid,cBot,pow(-y,.7));
+      if(y>.15){vec2 uv=d.xz/(y+.2)*3.;float n=c(uv);col+=pow(1.-n,6.)*cc*smoothstep(.15,.8,y)*cs;}
+      gl_FragColor=vec4(col,1.);}`
+}));
+scene.add(sky);
+
+// ── 底：光の網目が揺れる床（カプセルの底） ──
+const floorU = {t:{value:0},k:{value:0},cc:skyU.cc,cs:skyU.cs};
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(200,200), new THREE.ShaderMaterial({
+  transparent:true, depthWrite:false, uniforms:floorU,
+  vertexShader:`varying vec2 u;varying float z;void main(){u=position.xy;vec4 p=modelViewMatrix*vec4(position,1.);z=-p.z;gl_Position=projectionMatrix*p;}`,
+  fragmentShader:`varying vec2 u;varying float z;uniform float t,k,cs;uniform vec3 cc;
+    float c(vec2 p){float v=0.;for(int i=0;i<3;i++){p+=vec2(sin(p.y*1.7+t*.7),cos(p.x*1.5-t*.6))*.5;v+=abs(sin(p.x)*sin(p.y));p*=1.6;}return v/3.;}
+    void main(){float n=pow(1.-c(u*.35),5.);float f=exp(-z*.045);
+      vec3 col=vec3(.03,.16,.18)*(.4+.6*cs)+n*cc*.8*cs;
+      // 床の六角の継ぎ目
+      vec2 h=u*.25;h.x*=1.1547;h.y+=mod(floor(h.x),2.)*.5;vec2 g=abs(fract(h)-.5);float e=smoothstep(.02,.0,min(g.x,g.y))*.25;
+      col+=e*vec3(.4,1.,.95);
+      gl_FragColor=vec4(col*(1.-k*.85),f*.85);}`
+}));
+floor.rotation.x=-Math.PI/2; floor.position.y=-14; scene.add(floor);
+
+// ── 光の筋 ──
+const rayMat = new THREE.ShaderMaterial({
+  transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, side:THREE.DoubleSide,
+  uniforms:{t:{value:0},k:{value:1},rc:skyU.cc},
+  vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec2 v;uniform float t,k;uniform vec3 rc;void main(){float e=smoothstep(0.,.5,v.x)*smoothstep(1.,.5,v.x);
+    float s=.5+.5*sin(t*.5+v.x*7.+v.y*2.);float a=e*pow(v.y,2.)*s*.13*k;gl_FragColor=vec4(mix(rc,vec3(1.),.3),a);}`
+});
+const rays = new THREE.Group();
+for(let i=0;i<16;i++){
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1+Math.random()*3.5,50), rayMat);
+  m.position.set((Math.random()-.5)*40, 8, (Math.random()-.5)*40-6);
+  m.rotation.z=(Math.random()-.5)*.35+.15; m.rotation.y=Math.random()*Math.PI;
+  m.userData.s=Math.random()*6; rays.add(m);
+}
+scene.add(rays);
+
+// ── 漂う粒：丸くぼけた光 ──
+const N=2600, pos=new Float32Array(N*3), sz=new Float32Array(N);
+for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*50;pos[i*3+1]=(Math.random()-.5)*30;pos[i*3+2]=(Math.random()-.5)*50;sz[i]=Math.random();}
+const snowGeo=new THREE.BufferGeometry(); snowGeo.setAttribute('position',new THREE.BufferAttribute(pos,3)); snowGeo.setAttribute('s',new THREE.BufferAttribute(sz,1));
+const snowU={t:{value:0},k:{value:0},px:{value:renderer.getPixelRatio()}};
+const snow=new THREE.Points(snowGeo,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:snowU,
+  vertexShader:`attribute float s;uniform float t,px;varying float a;void main(){vec3 p=position;p.x+=sin(t*.3+s*20.)*.3;p.z+=cos(t*.25+s*17.)*.3;
+    vec4 m=modelViewMatrix*vec4(p,1.);float d=-m.z;gl_PointSize=(1.2+s*3.)*px*(12./max(d,1.));a=smoothstep(45.,4.,d)*(.25+.75*s);gl_Position=projectionMatrix*m;}`,
+  fragmentShader:`varying float a;uniform float k;void main(){float r=length(gl_PointCoord-.5);float g=smoothstep(.5,.0,r);gl_FragColor=vec4(vec3(.75,1.,.95)*g*a*(1.-k*.5),1.);}`}));
+scene.add(snow);
+
+// ── 泡：縁が光り、虹色に揺らぐ膜 ──
+const bubT={value:0};
+function makeBubbleMat(tint,amt,core){ // tint：色を寄せる先、amt：寄せる強さ、core：中心のほのかな光
+  return new THREE.ShaderMaterial({
+  transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, uniforms:{t:bubT,tint:{value:new THREE.Color(tint)},amt:{value:amt},core:{value:core}},
+  vertexShader:`varying vec3 n,vv;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);vv=normalize(-p.xyz);gl_Position=projectionMatrix*p;}`,
+  fragmentShader:`varying vec3 n,vv;uniform float t,amt,core;uniform vec3 tint;void main(){float d=max(dot(n,vv),0.);float f=pow(1.-d,2.2);
+    vec3 c=.5+.5*cos(6.28*(vec3(0.,.33,.67)+f*1.2+t*.1+n.y*.6));c=mix(vec3(.6,1.,.95),c,.45);c=mix(c,tint,amt);
+    float s=pow(max(dot(reflect(-vv,n),normalize(vec3(.3,.9,.4))),0.),60.)*1.5;
+    float s2=pow(max(dot(reflect(-vv,n),normalize(vec3(-.5,-.4,.6))),0.),20.)*.25;
+    float g=pow(d,3.)*core*(.7+.3*sin(t*3.));
+    gl_FragColor=vec4(c*f+vec3(s+s2)+tint*g,f*.85+s+g);}`});
+}
+const bubbleMat=makeBubbleMat('#9ff',0,0);
+// 泡の種類：[名前, 出やすさ, 見た目, 形]
+const KINDS={
+  normal:{w:70, mat:bubbleMat},
+  gold:  {w:5,  mat:makeBubbleMat('#ffd060',.85,.6)},            // 金の泡：酸素がたくさん戻る
+  dark:  {w:8,  mat:makeBubbleMat('#5a20a0',.9,.15)},            // 闇の泡：酸素が減り、視界が暗む
+  chain: {w:10, mat:makeBubbleMat('#ff8ad8',.7,.3)},             // 連なる泡：近くの泡もつられて割れる
+  shard: {w:6,  mat:makeBubbleMat('#bfe8ff',.6,.9), shard:true}, // 記憶の欠片：言葉が浮かぶ
+  // ここから下はかざしても壊れず、クリックで働く物
+  ice:   {w:4,  click:true}, // 氷塊：3回クリックで砕け、閉じ込められた空気（酸素）が多く戻る
+  anchor:{w:3,  click:true}, // 錨：クリックでつかまり、深く沈む
+  buoy:  {w:3,  click:true}, // 浮き輪：クリックでつかまり、浮かび上がる
+};
+const metal=new THREE.MeshStandardMaterial({color:0x3a4a50,metalness:.85,roughness:.35,emissive:0x0a2024,emissiveIntensity:.6});
+const ring=new THREE.MeshStandardMaterial({color:0xff7a3a,roughness:.5,emissive:0x802a08,emissiveIntensity:.7});
+const ringW=new THREE.MeshStandardMaterial({color:0xf4f8f8,roughness:.5,emissive:0x406060,emissiveIntensity:.5});
+const iceMat=makeBubbleMat('#c8f4ff',.75,.5), iceGeo=new THREE.IcosahedronGeometry(1,0);
+function makeObj(kind){
+  const g=new THREE.Group();
+  if(kind==='ice'){const m=new THREE.Mesh(iceGeo,iceMat);m.scale.set(1,1.3,.9);g.add(m);
+    const core=new THREE.Mesh(new THREE.SphereGeometry(.35,16,12),makeBubbleMat('#ffffff',.3,.8));g.add(core);}
+  if(kind==='anchor'){
+    const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,1.6,12),metal);g.add(shaft);
+    const top=new THREE.Mesh(new THREE.TorusGeometry(.2,.05,8,20),metal);top.position.y=.95;g.add(top);
+    const bar=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.9,8),metal);bar.rotation.z=Math.PI/2;bar.position.y=.55;g.add(bar);
+    const arm=new THREE.Mesh(new THREE.TorusGeometry(.6,.07,8,24,Math.PI),metal);arm.rotation.z=Math.PI;arm.position.y=-.2;g.add(arm);
+    for(const sx of [-1,1]){const tip=new THREE.Mesh(new THREE.ConeGeometry(.12,.3,8),metal);tip.position.set(sx*.6,-.15,0);tip.rotation.z=sx*.6;g.add(tip);}}
+  if(kind==='buoy'){
+    for(let i=0;i<8;i++){const seg=new THREE.Mesh(new THREE.TorusGeometry(.7,.2,12,12,Math.PI/4),i%2?ringW:ring);seg.rotation.z=i*Math.PI/4;g.add(seg);}
+    g.rotation.x=.4;}
+  return g;
+}
+const KW=Object.entries(KINDS).reduce((s,[,k])=>s+k.w,0);
+function pickKind(){let r=Math.random()*KW;for(const [n,k] of Object.entries(KINDS)){if((r-=k.w)<0)return n;}return 'normal';}
+const MEM=['……まだ、眠っていていい','あの日の海の色','名前を呼ぶ声がした','凍った時計の針','約束は、ここに置いてきた','NEXUS へ還る道','誰かの手のぬくもり','目覚めたら、何をしよう'];
+const sphere = new THREE.SphereGeometry(1,40,28), crystal=new THREE.OctahedronGeometry(1,0);
+const bubbles = [];
+function spawn(x,z,kind){
+  kind=kind||pickKind(); const K=KINDS[kind];
+  if(K.click){const g=makeObj(kind);const r=kind==='ice'?.55:.75;g.scale.setScalar(r);
+    g.position.set(x ?? (Math.random()-.5)*22, -12-Math.random()*3, z ?? (Math.random()-.5)*14);
+    g.userData={r,v:kind==='anchor'?.25:kind==='buoy'?.7:.35,w:Math.random()*6,pop:0,kind,hp:kind==='ice'?3:1,obj:1,spin:(Math.random()-.5)*.8};
+    scene.add(g);bubbles.push(g);return;}
+  const r = (K.shard?.35:.18)+Math.random()*(K.shard?.25:.55)+(kind==='gold'?.15:0);
+  const m = new THREE.Mesh(K.shard?crystal:sphere,K.mat); m.scale.setScalar(r);
+  m.position.set(x ?? (Math.random()-.5)*22, -12-Math.random()*3, z ?? (Math.random()-.5)*14);
+  m.userData = {r, v:(.45+Math.random()*.8)*(kind==='dark'?.6:kind==='shard'?.5:1), w:Math.random()*6, pop:0, kind};
+  scene.add(m); bubbles.push(m);
+}
+for(let i=0;i<20;i++){spawn();bubbles[i].position.y=(Math.random()-.5)*16;}
+
+// ── 画面全体の仕上げ：液の揺らぎ・色のにじみ・周りの暗がり・ガラスの縁 ──
+const rt = new THREE.WebGLRenderTarget(innerWidth*renderer.getPixelRatio(), innerHeight*renderer.getPixelRatio());
+const postU = {tex:{value:rt.texture},t:{value:0},k:{value:0},asp:{value:innerWidth/innerHeight},warn:{value:0},rift:{value:0},eye:{value:0},blur:{value:1},dim:{value:0},aero:{value:0}};
+const post = new THREE.Mesh(new THREE.PlaneGeometry(2,2), new THREE.ShaderMaterial({uniforms:postU,depthTest:false,
+  vertexShader:`varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}`,
+  fragmentShader:`varying vec2 u;uniform sampler2D tex;uniform float t,k,asp,warn,rift,eye,blur,dim,aero;
+    void main(){vec2 p=u;
+      vec2 w=vec2(sin(p.y*14.+t*1.1)+sin(p.y*31.-t*1.7)*.4, cos(p.x*12.-t*.9)+cos(p.x*27.+t*1.3)*.4)*(.0016+rift*.004);
+      vec2 q=p+w; vec2 c=q-.5; float r=length(c*vec2(asp,1.));
+      vec3 col; float ab=.0025*r;
+      col.r=texture2D(tex,q+c*ab).r; col.g=texture2D(tex,q).g; col.b=texture2D(tex,q-c*ab).b;
+      // 目覚め：ピントが合うまでぼかす（二重にずれて見える）
+      if(blur>.001){vec3 s=col;float R=blur*.03;for(int i=0;i<12;i++){float a=float(i)*.5236;s+=texture2D(tex,q+vec2(cos(a),sin(a))*R*vec2(1.,asp)*(.5+.5*mod(float(i),2.))).rgb;}
+        s/=13.;vec3 dbl=texture2D(tex,q+vec2(blur*.012,0.)).rgb;col=mix(col,mix(s,dbl,.35),min(1.,blur*1.5));}
+      // 明るい所をにじませる
+      vec3 gl=vec3(0.);for(int i=0;i<8;i++){float a=float(i)*.785;vec2 o=vec2(cos(a),sin(a))*.006;gl+=max(texture2D(tex,q+o).rgb-.55,0.)+max(texture2D(tex,q+o*2.5).rgb-.55,0.);}
+      col+=gl*.09;
+      // 周りを暗く・青緑に
+      float v=smoothstep(1.15,.35,r); col*=mix(.35,1.,v); col=mix(col,col*vec3(.85,1.05,1.),.4);
+      // 深い所：縁が赤く脈打つ（警告灯）。最深部：紫の歪み
+      col=mix(col,col*vec3(1.1,.75,1.35)+vec3(.05,0.,.08)*(1.-v),rift*.6);
+      // カプセルのガラスの縁（四隅の弧）と細かな傷の光
+      float rim=smoothstep(.02,.0,abs(r-1.02))*.35+smoothstep(.006,.0,abs(r-.97))*.12;
+      col+=rim*vec3(.5,1.,.95)*(.6+.4*sin(t*.8+atan(c.y,c.x)*3.));
+      float gr=fract(sin(dot(p*vec2(1234.,987.)+t,vec2(12.9,78.2)))*43758.5);col+=(gr-.5)*.025;
+      // まぶた：上下から弧を描いて閉じる。縁は血の色を帯びて柔らかく
+      float ey=(p.y-.5)*2., ex=(p.x-.5)*2.;
+      float lid=eye*(1.55-ex*ex*.45)+.0001;
+      float m=smoothstep(lid,lid-.12-eye*.1,abs(ey));
+      col=col*m+vec3(.02,.03,.04)*(1.-m)*smoothstep(lid+.25,lid,abs(ey))*eye;
+      // エアロ：鮮やかに、明るい所を白くにじませ、周りの暗がりを弱める
+      if(aero>0.){float l=dot(col,vec3(.299,.587,.114));vec3 sat=mix(vec3(l),col,1.35);col=mix(col,sat*1.06+gl*.12+vec3(.02,.05,.06)*(1.-v),aero);
+        col+=aero*vec3(.9,1.,1.)*pow(max(0.,1.-length((p-vec2(.78,.92))*vec2(asp,1.))*1.6),3.)*.35;}
+      col=mix(col,col*vec3(.35,.2,.5),dim*.8);
+      gl_FragColor=vec4(col,1.);}`}));
+const postScene=new THREE.Scene(), postCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1); postScene.add(post);
+
+// ── 時間帯：現実の時刻で液の色と光が変わる（夜明け・昼・夕方・夜） ──
+// [時, 上, 中, 下, 光の色, 光の強さ, 霧]
+const TOD=[
+  [0, '#0d2a4a','#06182c','#01060d','#7fa8ff',.35,'#0a2236'],
+  [5, '#3c4f7a','#1a3150','#030b14','#ffb8d0',.6,'#28405e'],
+  [7, '#9de8e0','#2d8a92','#02141a','#ffe6b0',.9,'#3a979a'],
+  [12,'#a6fff2','#1f8790','#01141a','#b8fff2',1, '#2a8f93'],
+  [17,'#ffd2a0','#3c7a86','#04121a','#ffc080',.85,'#4a8088'],
+  [19,'#6a4a8c','#20305a','#030814','#ff90c0',.55,'#2c3a60'],
+  [24,'#0d2a4a','#06182c','#01060d','#7fa8ff',.35,'#0a2236']];
+const C=s=>new THREE.Color(s);
+function timeOfDay(h){
+  let i=0;while(i<TOD.length-2&&h>=TOD[i+1][0])i++;
+  const a=TOD[i],b=TOD[i+1],f=(h-a[0])/(b[0]-a[0]);
+  return {top:C(a[1]).lerp(C(b[1]),f),mid:C(a[2]).lerp(C(b[2]),f),bot:C(a[3]).lerp(C(b[3]),f),ray:C(a[4]).lerp(C(b[4]),f),
+    light:a[5]+(b[5]-a[5])*f,fog:C(a[6]).lerp(C(b[6]),f),night:h<5||h>=19?1:h<7?(7-h)/2:h>17?(h-17)/2*.6:0};
+}
+const hourNow=()=>{const d=new Date();return d.getHours()+d.getMinutes()/60;};
+const urlH=new URLSearchParams(location.search).get('h'); // 確かめ用：?h=21 で時刻を決める
+let tod=timeOfDay(urlH!=null?+urlH:hourNow());
+
+// ── 深さの帯 ──
+const ZONES=[[0,'表層 ／ SURFACE LAYER'],[400,'薄明層 ／ TWILIGHT'],[1200,'深層 ／ DEEP SLEEP'],[2400,'超深層 ／ COLD CORE'],[3600,'裂け目 ／ NEXUS RIFT']];
+const sm=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+
+// 光る生き物（薄明層から）：ゆっくり脈打つ光の粒
+const GN=160, gPos=new Float32Array(GN*3), gS=new Float32Array(GN), gC=new Float32Array(GN*3);
+for(let i=0;i<GN;i++){gPos.set([(Math.random()-.5)*40,(Math.random()-.5)*20,(Math.random()-.5)*40-5],i*3);gS[i]=Math.random();
+  const c=new THREE.Color().setHSL([.48,.52,.8,.25][i%4]+Math.random()*.03,1,[.6,.6,.6,.62][i%4]);gC.set([c.r,c.g,c.b],i*3);}
+const glowGeo=new THREE.BufferGeometry();glowGeo.setAttribute('position',new THREE.BufferAttribute(gPos,3));glowGeo.setAttribute('s',new THREE.BufferAttribute(gS,1));glowGeo.setAttribute('c',new THREE.BufferAttribute(gC,3));
+const glowU={t:{value:0},a:{value:0},px:snowU.px};
+const glow=new THREE.Points(glowGeo,new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:glowU,
+  vertexShader:`attribute float s;attribute vec3 c;uniform float t,px;varying float b;varying vec3 col;void main(){vec3 p=position;p.y+=sin(t*.4+s*30.)*1.2;p.x+=sin(t*.2+s*11.)*1.5;
+    vec4 m=modelViewMatrix*vec4(p,1.);b=.4+.6*pow(.5+.5*sin(t*(.8+s)+s*40.),3.);col=c;gl_PointSize=(10.+s*22.)*px*(10./max(-m.z,1.));gl_Position=projectionMatrix*m;}`,
+  fragmentShader:`uniform float a;varying float b;varying vec3 col;void main(){float r=length(gl_PointCoord-.5);float g=exp(-r*r*28.)+exp(-r*r*120.)*.8;gl_FragColor=vec4(col*g*b*a*2.2,1.);}`}));
+scene.add(glow);
+
+// 裂け目（最深部）：奥にゆっくり回る光の輪
+const gateU={t:{value:0},a:{value:0}};
+const gateMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,uniforms:gateU,
+  vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying vec2 v;uniform float t,a;void main(){float s=.5+.5*sin(v.x*60.-t*3.);float r=pow(1.-abs(v.y-.5)*2.,3.);
+    gl_FragColor=vec4(mix(vec3(.5,.3,1.),vec3(.3,1.,.95),s)*r*a*(.6+.4*s),1.);}`});
+const gate=new THREE.Group();
+[[7,.35],[9.5,.12],[5,.08]].forEach(([R,w],i)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(R,w,16,160),gateMat);m.userData.sp=(i%2?-1:1)*(.1+i*.07);m.rotation.x=i*.3;gate.add(m);});
+gate.position.set(0,-2,-45);scene.add(gate);
+
+// ── 自分の腕（一人称）：体は前を向いたまま漂い、右下・左下を見ると腕が見える。左手首に腕時計 ──
+scene.add(new THREE.HemisphereLight(0xbffff4,0x0a2a30,1.1));
+const sun=new THREE.DirectionalLight(0xdffff8,1.2); sun.position.set(.3,1,.4); scene.add(sun);
+const skin=new THREE.MeshStandardMaterial({color:0xf0d2c4,roughness:1,metalness:0,emissive:0x2a1a1c,emissiveIntensity:.3,fog:false,flatShading:true}); // 冷えて青白い肌
+const suit=new THREE.MeshStandardMaterial({color:0x18363d,roughness:.45,metalness:.3});                 // 袖（睡眠用の服）
+const cuffM=new THREE.MeshStandardMaterial({color:0x2d6c74,roughness:.3,metalness:.6,emissive:0x0e4a50,emissiveIntensity:.5});
+const body=new THREE.Group(); scene.add(body);
+// 腕はマイクラの腕のような箱：袖の箱と、肌の箱（手の先まで1本）
+const box=(w,h,d,m)=>new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+function makeArm(side){ // side：1＝右、-1＝左
+  const g=new THREE.Group();
+  const sleeve=box(.15,.15,.5,suit); sleeve.position.z=.05; g.add(sleeve);
+  const cuff=box(.158,.158,.03,cuffM); cuff.position.z=-.2; g.add(cuff);
+  const arm=box(.13,.13,.5,skin); arm.position.z=-.43; g.add(arm);
+  const tip=new THREE.Group(); tip.position.z=-.62; g.add(tip); // 手の先のあたり（指輪を付ける所）
+  // 点滴のような管（肘から下へ）
+  const tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(side*.05,.02,-.2),new THREE.Vector3(side*.15,-.2,.1),new THREE.Vector3(side*.1,-.8,.4),new THREE.Vector3(0,-2,.6)]),24,.008,6),
+    new THREE.MeshStandardMaterial({color:0x9ff6ea,transparent:true,opacity:.45,roughness:.1,emissive:0x2a8f88,emissiveIntensity:.6}));
+  g.add(tube);
+  g.position.set(side*.27,-.3,-.05); g.rotation.set(.12,side*-.18,side*.12); // 前を向いた時も画面の下の隅に見える（マイクラの手くらい）
+  g.userData={side,ringBase:{g:tip}};
+  return g;
+}
+const armR=makeArm(1), armL=makeArm(-1); body.add(armR,armL);
+// 指輪：右手の薬指。クリックすると光り、海面へ引き上げられる
+const ringM=new THREE.MeshStandardMaterial({color:0xd8f4ff,metalness:1,roughness:.18,emissive:0x2ad8ff,emissiveIntensity:.25});
+const gemM=new THREE.MeshStandardMaterial({color:0x8ff,metalness:.2,roughness:.05,emissive:0x3ff0ff,emissiveIntensity:.9,transparent:true,opacity:.9});
+const ringObj=new THREE.Group(); ringObj.position.z=.02; armR.userData.ringBase.g.add(ringObj);
+for(const [x,y,w,h] of [[0,.07,.15,.012],[0,-.07,.15,.012],[.07,0,.012,.15],[-.07,0,.012,.15]]){const e=box(w,h,.03,ringM);e.position.set(x,y,0);ringObj.add(e);} // 四角い輪
+const gem=box(.035,.035,.035,gemM); gem.position.y=.09; ringObj.add(gem);
+const ringHit=new THREE.Mesh(new THREE.BoxGeometry(.2,.22,.08),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false})); ringObj.add(ringHit);
+let ringUsed=-1, armPh=0;
+// 腕時計：文字盤は canvas に描く（今の時刻・深さ・脈）
+const wc=document.createElement('canvas'); wc.width=wc.height=256; const wx=wc.getContext('2d'); const wtex=new THREE.CanvasTexture(wc);
+const watch=new THREE.Group(); watch.position.set(0,.065,-.5); armL.add(watch);
+const band=box(.15,.15,.06,new THREE.MeshStandardMaterial({color:0x223,roughness:.5,metalness:.6})); band.position.y=-.065; watch.add(band);
+const caseM=new THREE.Mesh(new THREE.BoxGeometry(.13,.022,.13),new THREE.MeshStandardMaterial({color:0x9ab,metalness:.9,roughness:.25})); caseM.position.y=.021; watch.add(caseM); // 帯より上に出す
+const face=new THREE.Mesh(new THREE.PlaneGeometry(.115,.115),new THREE.MeshBasicMaterial({map:wtex,fog:false})); face.rotation.x=-Math.PI/2; face.position.y=.0325; face.rotation.z=Math.PI/2; watch.add(face);
+let wLast=-1;
+function drawWatch(D,warn,rift){
+  const s=Math.floor(performance.now()/250); if(s===wLast)return; wLast=s;
+  const now=new Date(), x=wx;
+  x.fillStyle='#021012';x.fillRect(0,0,256,256);
+  x.strokeStyle=warn>.5?'#ff4050':'#5fe8d8';x.lineWidth=8;x.strokeRect(8,8,240,240);
+  x.textAlign='center';x.fillStyle='#9fe';x.font='500 40px "DM Mono",monospace';x.fillText(now.toTimeString().slice(0,5),128,64);
+  x.fillStyle=rift>.5?'#c9f':'#e8fffc';x.font='700 52px "DM Mono",monospace';x.fillText(Math.round(D)+'m',128,135);
+  x.fillStyle=o2<25?'#ffd36a':'#6fd';x.font='700 46px "DM Mono",monospace';x.fillText('O₂ '+Math.ceil(o2)+'%',128,205);
+  wtex.needsUpdate=true;
+}
+
+// ── 深さ・操作 ──
+let depth=+(new URLSearchParams(location.search).get('d')||20), shown=depth, diving=false; // 毎回 20 m から（保存しない）。確かめ用：?d=2000 で深さを決める
+const depthEl=document.getElementById('depth');
+const ray=new THREE.Raycaster(), ptr=new THREE.Vector2();
+const audio=document.getElementById('diveAudio'), pop=document.getElementById('bubbleAudio');
+const EMO=['🌟','🎉','💥','✨','🌈','⭕','❌','👀','⚓','🐻‍❄️','🔍','🕶️','💣','🗡️','⚔️','🗝️','☯️','💯','♨️','🎖️','📥','🌵','⚠️','🎃','👑','🔰','❤️','📣','📁','💾','🛰️','📡','🧬','📜','🎫'];
+
+// 視線：yaw（左右）・pitch（上下）。右ドラッグかホイールを押してドラッグで回す。ホイールで前後に進む
+let fx=0, fy=0, yaw=0, pitch=0, tYaw=0, tPitch=0, look=false, lx=0, ly=0;
+const base=new THREE.Vector3(0,0,12), tBase=base.clone();
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('pointerdown',ev=>{
+  audio.play().catch(()=>{});
+  if(ev.button===2||ev.button===1){look=true;lx=ev.clientX;ly=ev.clientY;canvas.setPointerCapture?.(ev.pointerId);ev.preventDefault();return;}
+  if(ev.button!==0||diving||ev.target!==canvas)return;
+  ptr.set(ev.clientX/innerWidth*2-1,-(ev.clientY/innerHeight)*2+1);
+  ray.setFromCamera(ptr,camera);
+  if(woke&&ringUsed<0&&ray.intersectObject(ringObj,true).length){ringUsed=clock.elapsedTime;depth=0;note(Math.min(ev.clientX,innerWidth-110),ev.clientY-30,'NEXUSへDIVEした。','gold');return;}
+  const hit=ray.intersectObjects(bubbles.filter(b=>!b.userData.pop&&!b.userData.tiny),true)[0];
+  if(hit){let o=hit.object;while(o&&!bubbles.includes(o))o=o.parent;if(o)(o.userData.obj?useObj(o):burst(o));} else {const p=ray.ray.at(10,new THREE.Vector3());spawn(p.x,p.z);}
+});
+addEventListener('pointerup',ev=>{if(ev.button===2||ev.button===1)look=false;});
+addEventListener('pointermove',ev=>{
+  ptr.set(ev.clientX/innerWidth*2-1,-(ev.clientY/innerHeight)*2+1); lastMove=performance.now();
+  if(look){tYaw-=(ev.clientX-lx)*.004;tPitch=Math.max(-1.25,Math.min(1.25,tPitch-(ev.clientY-ly)*.004));lx=ev.clientX;ly=ev.clientY;}
+});
+addEventListener('wheel',ev=>{
+  ev.preventDefault();
+  const f=new THREE.Vector3(); camera.getWorldDirection(f);
+  tBase.addScaledVector(f,-ev.deltaY*.01);
+  tBase.x=Math.max(-18,Math.min(18,tBase.x)); tBase.y=Math.max(-10,Math.min(8,tBase.y)); tBase.z=Math.max(-18,Math.min(20,tBase.z));
+},{passive:false});
+addEventListener('keydown',ev=>{audio.play().catch(()=>{});if(ev.key==='Enter'){ev.preventDefault();enter();}else if(!ev.repeat)spawn();});
+
+function screen(v){const p=v.clone().project(camera);return[(p.x+1)/2*innerWidth,(1-p.y)/2*innerHeight];}
+let darkFlash=0, o2=+(new URLSearchParams(location.search).get('o2')||100), overT=-1; // 確かめ用：?o2=5 で酸素を決める
+const O2GAIN={normal:1,gold:2.5,dark:-.8,chain:.8,shard:1.5,ice:2};   // 泡の大きさ×この倍率×40 だけ酸素が戻る
+function note(x,y,text,cls){const p=document.createElement('div');p.className='pts '+(cls||'');p.textContent=text;p.style.left=x+'px';p.style.top=y+'px';document.body.append(p);setTimeout(()=>p.remove(),1600);}
+function useObj(o){ // クリックで働く物
+  if(diving||overT>=0)return; const u=o.userData,[x,y]=screen(o.position);
+  if(u.kind==='ice'){u.hp--;u.hit=1;pop.currentTime=0;pop.play().catch(()=>{});
+    if(u.hp>0){note(x,y-20,'ピシッ');return;}
+    const g=u.r*40*O2GAIN.ice+20;o2=Math.min(100,o2+g);note(x,y-20,'O₂ +'+g.toFixed(0),'o2');u.pop=1;
+    for(let i=0;i<14;i++){const s=new THREE.Mesh(iceGeo,iceMat);s.scale.setScalar(.05+Math.random()*.1);s.position.copy(o.position);
+      s.userData={r:0,v:-.5+Math.random()*2,w:0,pop:0,tiny:1,dx:(Math.random()-.5)*4,dz:(Math.random()-.5)*4,life:1.2+Math.random()};scene.add(s);bubbles.push(s);}
+    return;}
+  if(u.kind==='anchor'){depth+=250;darkFlash=.7;note(x,y-20,'⚓ 錨につかまった　+250 m','dark');}
+  if(u.kind==='buoy'){depth=Math.max(0,depth-150);note(x,y-20,'🛟 浮き輪につかまった　−150 m','gold');}
+  u.pop=1;
+}
+function burst(m){
+  if(m.userData.pop)return;
+  const [x,y]=screen(m.position), kind=m.userData.kind||'normal';
+  let label, emo=EMO[Math.random()*EMO.length|0], cls='';
+  if(kind==='gold'){emo=['👑','✨','🌟','💯'][Math.random()*4|0];cls='gold';}
+  if(kind==='dark'){emo='🌑';darkFlash=1;cls='dark';}
+  if(kind==='shard'){emo='';label=MEM[Math.random()*MEM.length|0];cls='mem';}
+  if(kind==='chain'){emo='💞';}
+  const e=document.createElement('div');e.className='pop';e.textContent=emo;e.style.left=x+'px';e.style.top=y+'px';document.body.append(e);setTimeout(()=>e.remove(),1200);
+  if(label){const p=document.createElement('div');p.className='pts '+cls;p.textContent=label;p.style.left=x+'px';p.style.top=(y-30)+'px';document.body.append(p);setTimeout(()=>p.remove(),3000);}
+  m.userData.pop=1;
+  if(overT<0){const g=m.userData.r*40*(O2GAIN[kind]??1);o2=Math.max(0,Math.min(100,o2+g));
+    const q=document.createElement('div');q.className='pts o2';q.textContent=(g>=0?'O₂ +':'O₂ −')+Math.abs(g).toFixed(0);q.style.left=x+'px';q.style.top=(y+10)+'px';document.body.append(q);setTimeout(()=>q.remove(),1200);}
+  if(kind==='chain'){ // 近くの泡もつられて割れる
+    bubbles.filter(b=>!b.userData.pop&&!b.userData.tiny&&b!==m&&b.position.distanceTo(m.position)<3.2)
+      .forEach((b,i)=>setTimeout(()=>burst(b),120+i*110));
+  }
+  for(let i=0;i<10;i++){const s=new THREE.Mesh(sphere,m.material);s.scale.setScalar(.03+Math.random()*.07);s.position.copy(m.position);
+    s.userData={r:0,v:1.2+Math.random()*2,w:Math.random()*6,pop:0,tiny:1,dx:(Math.random()-.5)*2.5,dz:(Math.random()-.5)*2.5,life:1+Math.random()};scene.add(s);bubbles.push(s);}
+  pop.currentTime=0;pop.play().catch(()=>{});
+}
+
+// ── 海の上：浮かび上がりきると、現実の時刻の空と海が見える ──
+const SKYFN=`uniform vec3 zen,hor,sunDir,sunCol;uniform float night,tt,glowA;
+  float h2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
+  float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}
+  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n2(p);p*=2.03;a*=.5;}return v;}
+  vec3 skyCol(vec3 d){float y=max(d.y,0.);
+    vec3 col=mix(hor,zen,pow(y,.45));
+    float sd=max(dot(d,sunDir),0.);
+    col+=sunCol*(pow(sd,900.)*6.+pow(sd,14.)*.45*glowA+pow(sd,3.)*.12*glowA);
+    if(d.y>0.){vec2 uv=d.xz/(d.y+.12)*1.6+vec2(tt*.012,tt*.004);float c=smoothstep(.48,.78,fbm(uv));
+      vec3 cc=mix(vec3(1.),mix(hor,sunCol,.5),.35+.4*(1.-glowA))*(1.-night*.85);
+      col=mix(col,cc+sunCol*pow(sd,6.)*.6,c*smoothstep(0.,.25,d.y)*.85);
+      float st=step(.9975,h2(floor(d.xz/(d.y+.3)*260.)))*night*smoothstep(.05,.4,d.y)*(1.-c);col+=st*vec3(.9,.95,1.);}
+    return col;}`;
+const skyUni={zen:{value:new THREE.Color()},hor:{value:new THREE.Color()},sunDir:{value:new THREE.Vector3()},sunCol:{value:new THREE.Color()},night:{value:0},tt:{value:0},glowA:{value:1}};
+const above=new THREE.Scene();
+above.add(new THREE.Mesh(new THREE.SphereGeometry(260,48,32),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:skyUni,
+  vertexShader:`varying vec3 d;void main(){d=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:SKYFN+`varying vec3 d;void main(){gl_FragColor=vec4(skyCol(normalize(d)),1.);}`})));
+const sea=new THREE.Mesh(new THREE.PlaneGeometry(560,560,1,1),new THREE.ShaderMaterial({uniforms:skyUni,
+  vertexShader:`varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,
+  fragmentShader:SKYFN+`varying vec3 w;
+    vec2 wav(vec2 p){vec2 g=vec2(0.);float a=1.;vec2 dir=vec2(1.,.3);for(int i=0;i<6;i++){float k=.18*pow(1.7,float(i));float ph=dot(dir,p)*k+tt*(1.2+float(i)*.35);g+=dir*cos(ph)*a*k*.35;dir=vec2(dir.x*.8-dir.y*.6,dir.x*.6+dir.y*.8);a*=.62;}return g;}
+    void main(){vec3 v=normalize(w-cameraPosition);vec2 g=wav(w.xz);float dist=length(w.xz-cameraPosition.xz);
+      g*=1./(1.+dist*.02);vec3 n=normalize(vec3(-g.x,1.,-g.y));
+      vec3 r=reflect(v,n);r.y=abs(r.y);
+      float fr=.02+.98*pow(1.-max(dot(-v,n),0.),5.);
+      vec3 deep=mix(vec3(.0,.08,.12),vec3(.01,.02,.05),night)+zen*.08;
+      vec3 col=mix(deep,skyCol(r),fr);
+      col+=sunCol*pow(max(dot(r,sunDir),0.),300.)*3.*(1.-night*.7);
+      col=mix(col,hor,smoothstep(60.,280.,dist));
+      gl_FragColor=vec4(col,1.);}`}));
+sea.rotation.x=-Math.PI/2; above.add(sea);
+function setAboveSky(h){
+  const e=Math.sin((h-6)/12*Math.PI);                        // 太陽の高さ（6時と18時で地平線）
+  const day=sm(-.05,.35,e), dusk=Math.max(0,1-Math.abs(e)/.28)*(e>-.25?1:0), night=1-sm(-.25,.02,e);
+  const zen=C('#2c6fe0').lerp(C('#33407a'),dusk*.7).lerp(C('#020718'),night);
+  const hor=C('#c9ecff').lerp(C('#ffa66a'),dusk).lerp(C('#0e1d3c'),night);
+  const sc=C('#fff4dc').lerp(C('#ff8a40'),dusk).lerp(C('#c8d8ff'),night); // 夜は月
+  skyUni.zen.value.copy(zen); skyUni.hor.value.copy(hor); skyUni.sunCol.value.copy(sc).multiplyScalar(night>.5?.5:1);
+  const el=night>.5?.55:Math.max(.03,e*1.15);
+  skyUni.sunDir.value.set(.35,el,-1).normalize(); skyUni.night.value=night; skyUni.glowA.value=1-night*.6;
+}
+setAboveSky(urlH!=null?+urlH:hourNow());
+
+let surfT=-1, wakeShown=false, wakeGo=false;
+function surface(){ // 水面へ出る → 空を見て → WAKE UP → Enter と同じく入る
+  if(surfT>=0||diving)return; surfT=clock.elapsedTime; diving=true;
+  for(const id of ['ui','hud'])document.getElementById(id).style.opacity=0;
+  setAboveSky(urlH!=null?+urlH:hourNow());
+}
+
+document.getElementById('dive').addEventListener('click',ev=>{ev.stopPropagation();enter();});
+function gameOver(){ // 酸素が尽きた：視界が暗く霞み、そのまま Enter と同じく沈んで入る
+  for(const id of ['ui'])document.getElementById(id).style.opacity=0;
+  enter(true);
+}
+function enter(){
+  if(diving)return; diving=true; audio.play().catch(()=>{});
+  for(const id of ['ui'])document.getElementById(id).style.opacity=0;
+  setTimeout(()=>{document.getElementById('fade').style.opacity=1;},1600);
+  setTimeout(()=>{location.href='/nexus.html';},3800);
+}
+document.getElementById('dive').addEventListener('pointerdown',ev=>ev.stopPropagation());
+
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);
+  rt.setSize(innerWidth*renderer.getPixelRatio(),innerHeight*renderer.getPixelRatio());postU.asp.value=innerWidth/innerHeight;});
+
+// ── カーソルの軌跡：液の中を指でなぞった跡 ──
+const TN=48, TZ=6;
+const trail=Array.from({length:TN},()=>new THREE.Vector3());
+const tGeo=new THREE.BufferGeometry();
+const tPos=new Float32Array(TN*2*3), tA=new Float32Array(TN*2);
+for(let i=0;i<TN;i++){tA[i*2]=tA[i*2+1]=i/(TN-1);}
+const idx=[];for(let i=0;i<TN-1;i++){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}
+tGeo.setIndex(idx);tGeo.setAttribute('position',new THREE.BufferAttribute(tPos,3));tGeo.setAttribute('age',new THREE.BufferAttribute(tA,1));
+const tMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+  uniforms:{o:{value:0}},
+  vertexShader:`attribute float age;varying float g;void main(){g=age;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`varying float g;uniform float o;void main(){float a=pow(1.-g,1.8)*o*.8;gl_FragColor=vec4(mix(vec3(.85,1.,.97),vec3(.3,.9,.85),g)*a,a);}`});
+const tMesh=new THREE.Mesh(tGeo,tMat);tMesh.frustumCulled=false;tMesh.renderOrder=10;scene.add(tMesh);
+const tHead=new THREE.Vector3(), tmp=new THREE.Vector3(), side=new THREE.Vector3(), fwd=new THREE.Vector3();
+let tStarted=false, lastMove=0, hasPtr=false;
+addEventListener('pointermove',()=>{hasPtr=true;});
+document.documentElement.addEventListener('pointerleave',()=>{hasPtr=false;});
+function updateTrail(dt){
+  tmp.set(ptr.x,ptr.y,.5).unproject(camera).sub(camera.position).normalize();
+  tHead.copy(camera.position).addScaledVector(tmp,TZ);
+  if(!tStarted){trail.forEach(p=>p.copy(tHead));tStarted=true;}
+  if(look)trail.forEach(p=>p.lerp(tHead,Math.min(1,dt*12)));
+  trail[0].lerp(tHead,Math.min(1,dt*30));
+  for(let i=1;i<TN;i++)trail[i].lerp(trail[i-1],Math.min(1,dt*22));
+  camera.getWorldDirection(fwd);
+  for(let i=0;i<TN;i++){
+    const a=trail[Math.max(0,i-1)],b=trail[Math.min(TN-1,i+1)];
+    side.subVectors(b,a).cross(fwd);if(side.lengthSq()<1e-8)side.set(0,1,0);side.normalize();
+    const w=.05*(1-i/TN)+.004;
+    tPos.set([trail[i].x+side.x*w,trail[i].y+side.y*w,trail[i].z+side.z*w, trail[i].x-side.x*w,trail[i].y-side.y*w,trail[i].z-side.z*w],i*6);
+  }
+  tGeo.attributes.position.needsUpdate=true;
+  const idle=(performance.now()-lastMove)/1000, on=idle<.15&&!diving&&!look;
+  tMat.uniforms.o.value+=((on?1:0)-tMat.uniforms.o.value)*Math.min(1,dt*(on?10:3));
+}
+
+// ── 目覚め：まぶたの開き方（秒, 開き 0〜1）。半分開いて閉じかけ、もう一度ゆっくり開く ──
+const WAKE=[[0,0],[.5,0],[1,.28],[1.2,.08],[1.35,.05],[2,.62],[2.2,.45],[3,1]];
+function wakeAt(s){for(let i=0;i<WAKE.length-1;i++){const[a,x]=WAKE[i],[b,y]=WAKE[i+1];if(s<b){const f=(s-a)/(b-a),e=f*f*(3-2*f);return x+(y-x)*e;}}return 1;}
+let woke=false;
+
+// ── 音：深さで変わる液の中の音（Web Audio）。最初に押した時に始める ──
+let AU=null;
+function startAudio(){
+  if(AU)return; const ac=new (window.AudioContext||window.webkitAudioContext)(); AU={ac};
+  const out=ac.createGain(); out.gain.value=.0; out.connect(ac.destination); AU.out=out;
+  out.gain.linearRampToValueAtTime(.9,ac.currentTime+3);
+  // mp3 も液越しにこもらせる
+  const muff=ac.createBiquadFilter(); muff.type='lowpass'; muff.frequency.value=6000; muff.connect(out); AU.muff=muff;
+  for(const el of [audio,pop]){try{ac.createMediaElementSource(el).connect(muff);}catch(e){}}
+  // こもった低い音：茶色の雑音を絞ったもの＋ごく低い音
+  const len=ac.sampleRate*4, buf=ac.createBuffer(1,len,ac.sampleRate), d=buf.getChannelData(0); let last=0;
+  for(let i=0;i<len;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*3.5;}
+  const noise=ac.createBufferSource(); noise.buffer=buf; noise.loop=true;
+  const nf=ac.createBiquadFilter(); nf.type='lowpass'; nf.frequency.value=400; nf.Q.value=.7;
+  const ng=ac.createGain(); ng.gain.value=.25; noise.connect(nf).connect(ng).connect(out); noise.start();
+  const sub=ac.createOscillator(); sub.type='sine'; sub.frequency.value=48; const sg=ac.createGain(); sg.gain.value=0; sub.connect(sg).connect(out); sub.start();
+  // 遠くの機械：冷却装置のうなり（50Hz の倍音）と、ときどき響く金属の音
+  const hum=ac.createGain(); hum.gain.value=0; const hf=ac.createBiquadFilter(); hf.type='lowpass'; hf.frequency.value=300; hum.connect(hf).connect(out);
+  [50,100,150,200].forEach((f,i)=>{const o=ac.createOscillator();o.type=i%2?'triangle':'sine';o.frequency.value=f+(Math.random()-.5)*.6;const g=ac.createGain();g.gain.value=[.5,.3,.15,.08][i];o.connect(g).connect(hum);o.start();});
+  // 警告の音（深層）・裂け目の和音
+  const alarm=ac.createOscillator(); alarm.type='sine'; alarm.frequency.value=880; const ag=ac.createGain(); ag.gain.value=0; alarm.connect(ag).connect(out); alarm.start();
+  const pad=ac.createGain(); pad.gain.value=0; const pf=ac.createBiquadFilter(); pf.type='lowpass'; pf.frequency.value=1200; pad.connect(pf).connect(out);
+  [110,164.8,196,261.6,329.6].forEach(f=>[-4,4].forEach(dt=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=dt*3;const g=ac.createGain();g.gain.value=.03;o.connect(g).connect(pad);o.start();}));
+  Object.assign(AU,{nf,ng,sg,hum,hf,ag,pad,clankAt:ac.currentTime+4});
+  AU.clank=()=>{ // 遠くで金属がきしむ音
+    const n=ac.createBufferSource(); n.buffer=buf; const bp=ac.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=180+Math.random()*400; bp.Q.value=18;
+    const g=ac.createGain(), t0=ac.currentTime; g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(.5,t0+.05); g.gain.exponentialRampToValueAtTime(.001,t0+2.5);
+    const dl=ac.createDelay(); dl.delayTime.value=.33; const fb=ac.createGain(); fb.gain.value=.45; dl.connect(fb).connect(dl);
+    n.connect(bp).connect(g); g.connect(AU.hf); g.connect(dl); dl.connect(AU.hf); n.start(t0,Math.random()*3,3);
+  };
+}
+function updateAudio(D,warn,rift,t){
+  if(!AU)return; const ac=AU.ac, now=ac.currentTime, s=(p,v)=>p.setTargetAtTime(v,now,.4);
+  const deep=sm(0,3000,D), mach=sm(600,2200,D)*(1-rift*.6);
+  s(AU.muff.frequency,6000*Math.pow(1-deep,2)+250);          // 深いほどこもる
+  s(AU.nf.frequency,400-deep*280); s(AU.ng.gain,.25+deep*.35);
+  s(AU.sg.gain,deep*.35); s(AU.hum.gain,mach*.22); s(AU.hf.frequency,300-deep*150);
+  s(AU.ag.gain,warn*.05*(Math.sin(t*2.2)>.92?1:0)); // 赤い脈に合わせて短く鳴る
+  s(AU.pad.gain,rift*.6);
+  if(mach>.05&&now>AU.clankAt){AU.clank();AU.clankAt=now+5+Math.random()*9*(1.2-mach);}
+}
+addEventListener('pointerdown',startAudio); addEventListener('keydown',startAudio);
+
+// ── 毎フレーム ──
+const clock=new THREE.Clock(); let acc=0, sink=0;
+document.getElementById('fade').style.opacity=0; // 開く演出はまぶたで行う（fade は出る時だけ）
+function loop(){
+  const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
+  for(const u of [skyU,floorU,snowU,postU,glowU,gateU])u.t.value=t; rayMat.uniforms.t.value=t; bubbleMat.uniforms.t.value=t;
+  postU.eye.value=wakeAt(t); postU.blur.value=1-sm(1,4,t);
+  if(!woke&&t>2.8){woke=true;if(!diving)for(const id of ['ui','hud'])document.getElementById(id).style.opacity='';}
+  if(diving&&surfT<0)sink+=dt*(4+sink*2);
+  shown+=(depth-shown)*dt*2;
+  { const rg=ringUsed<0?0:Math.max(0,1-(t-ringUsed)*.3); ringM.emissiveIntensity=.25+rg*3; gemM.emissiveIntensity=.9+.4*Math.sin(t*2.3)+rg*6; gem.rotation.y=t*.6; }
+  if(urlH==null&&(t|0)%30===0&&(t%1)<dt)tod=timeOfDay(hourNow()); // 30秒ごとに時刻を見直す
+  const D=shown+sink*400;                       // 見た目の深さ
+  const k=sm(0,3000,D)*.92, warn=sm(1400,2200,D)*(1-sm(3200,3800,D)), rift=sm(3200,4200,D);
+  const L=tod.light*(1-k);
+  skyU.cTop.value.copy(tod.top).lerp(DARK,k); skyU.cMid.value.copy(tod.mid).lerp(DARK,k); skyU.cBot.value.copy(tod.bot).lerp(DARK,Math.min(1,k*1.3));
+  skyU.cMid.value.lerp(C('#3a1060'),rift*.6); skyU.cBot.value.lerp(C('#12052a'),rift*.6);
+  skyU.cc.value.copy(tod.ray); skyU.cs.value=L;
+  skyU.k.value=floorU.k.value=snowU.k.value=postU.k.value=k;
+  scene.fog.color.copy(tod.fog).lerp(DARK,k).lerp(C('#1a0830'),rift*.5); scene.fog.density=.035+k*.04-rift*.02;
+  rayMat.uniforms.k.value=L;
+  glowU.a.value=Math.max(sm(300,1000,D),tod.night*.45)*(1-rift*.4);
+  postU.warn.value=warn; postU.rift.value=rift; gateU.a.value=rift; updateAudio(D,warn,rift,t);
+  gate.children.forEach(m=>m.rotation.z+=dt*m.userData.sp); gate.position.y=-2-sink*.2;
+  const zi=ZONES.reduce((z,[m],i)=>D>=m?i:z,0);
+  depthEl.textContent=Math.round(shown+sink*100)+' m';
+  // 視線：目標へなめらかに寄せる。カーソルでほんの少し揺らす
+  yaw+=(tYaw-yaw)*Math.min(1,dt*6); pitch+=(tPitch-pitch)*Math.min(1,dt*6);
+  base.lerp(tBase,Math.min(1,dt*4));
+  camera.position.set(base.x+Math.sin(t*.4)*.15, base.y-sink+Math.sin(t*.53)*.12, base.z);
+  // カーソルの方へ視線が向く（画面の端で左右 約40°・上下 約32°）。右ドラッグで向けた向きに足す
+  const fol=look||!woke?0:1;
+  fx+=(ptr.x*fol-fx)*Math.min(1,dt*2.5); fy+=(ptr.y*fol-fy)*Math.min(1,dt*2.5);
+  camera.rotation.set(0,0,0,'YXZ');
+  const P=Math.max(-1.5,Math.min(1.5,pitch+fy*.55));
+  camera.rotation.y=yaw-fx*.7; camera.rotation.x=P; camera.rotation.z=Math.sin(t*.3)*.01-fx*.03;
+  // 上を向くほど速く浮かび（深さが減る）、下を向くほど速く沈む（深さが増える）
+  const cy=Math.max(-1,Math.min(1,(hasPtr?ptr.y:0)+pitch/1.5)), tilt=Math.max(0,Math.abs(cy)-.04)/.96, vz=diving||!woke||ringUsed>=0?0:Math.sign(cy)*tilt*tilt*2;
+  if(vz)depth=Math.max(0,depth-vz*dt);
+  if(woke&&surfT<0&&!diving&&depth<=0&&shown<1)surface();
+  darkFlash=Math.max(0,darkFlash-dt*.6);
+  if(woke&&!diving&&overT<0){o2-=dt*(1.1+D/350);if(o2<=0){o2=0;overT=t;gameOver();}}  // 100 m で毎秒 約1.4、1000 m で約4、3000 m で約10
+  postU.dim.value=Math.max(darkFlash,0,overT>=0?sm(0,2.5,t-overT):0);
+  if(overT>=0)postU.blur.value=Math.max(postU.blur.value,sm(0,2.5,t-overT)*.8);
+  // 酸素はまぶたで表す：60% を切ると重くなり、低いほど閉じかけては開く。尽きると閉じる
+  if(woke&&surfT<0){const sl=1-sm(0,60,o2), nod=Math.max(0,Math.sin(t*(1.2+sl*1.5)))**6*sl;
+    postU.eye.value=Math.min(postU.eye.value,overT>=0?Math.max(0,1-sm(0,1.5,t-overT))*.3:Math.max(.08,1-sl*.55-nod*.4));}
+  // 体：頭の位置について行き、向きは右ドラッグで決めた向き（カーソルでは回らない）。液の中でゆらぐ
+  body.position.copy(camera.position); body.quaternion.copy(camera.quaternion); // 視線について回り、いつも画面の下の隅に見える
+  { // 泳ぐ手：浮上は手を上へ伸ばして水をかき、潜行は下へ向けてかく。止まっている時は小さく揺れる
+    const sw=Math.min(1,Math.abs(vz)/1.5), dir=Math.sign(vz); armPh+=dt*(1.2+sw*2.6);
+    for(const a of [armR,armL]){const sd=a.userData.side, ph=armPh+(sd>0?0:Math.PI), st=Math.sin(ph);
+      a.position.set(sd*(.27+sw*.02),-.3+Math.sin(t*.7+sd)*.02+dir*sw*.015-st*sw*.02,-.05+Math.cos(ph)*sw*.05);
+      a.rotation.set(.12+dir*sw*.14+st*sw*.1,sd*-.18-sd*st*sw*.08,sd*.12+Math.sin(t*.5+sd)*.03+sd*st*sw*.1);}
+  }
+  drawWatch(D,warn,rift);
+  rays.position.y=-sink*.3; rays.children.forEach(r=>r.rotation.y+=dt*.02);
+  sky.position.copy(camera.position);
+  floor.position.y=-14-sink;
+  // 粒は少しずつ上へ（沈む時は速く）
+  const a=snowGeo.attributes.position.array;
+  for(let i=0;i<N;i++){a[i*3+1]+=dt*(.08+sink*.6);if(a[i*3+1]>15-sink)a[i*3+1]-=30;}
+  snowGeo.attributes.position.needsUpdate=true;
+  // 泡
+  acc+=dt; if(acc>.8&&!diving){acc=0;spawn();}
+  for(let i=bubbles.length-1;i>=0;i--){
+    const b=bubbles[i],u=b.userData;
+    b.position.y+=u.v*dt*(1+sink*.6); b.position.x+=Math.sin(t*1.1+u.w)*dt*.25+(u.dx||0)*dt; b.position.z+=(u.dz||0)*dt;
+    if(u.obj){b.rotation.y+=dt*u.spin;b.rotation.z=Math.sin(t*.7+u.w)*.25;if(u.hit){u.hit=Math.max(0,u.hit-dt*4);b.position.x+=Math.sin(t*60)*u.hit*.03;b.scale.setScalar(u.r*(1-(3-u.hp)*.12));}}
+    else if(u.kind==='shard'&&!u.pop){b.rotation.y+=dt*.8;b.rotation.x+=dt*.3;}
+    else if(!u.tiny)b.scale.set(u.r*(1+Math.sin(t*2.6+u.w)*.05),u.r*(1-Math.sin(t*2.6+u.w)*.05),u.r*(1+Math.cos(t*2.1+u.w)*.03));
+    let gone=b.position.y>14-sink;
+    if(u.pop){u.pop+=dt*8;b.scale.multiplyScalar(1+dt*10);if(u.pop>2)gone=true;}
+    if(u.tiny){u.life-=dt;u.dx*=.96;u.dz*=.96;if(u.life<0)gone=true;}
+    if(gone){scene.remove(b);bubbles.splice(i,1);}
+  }
+  // 浅い所（〜約400 m）はフルティガーエアロ風：澄んだ水色・白い光・つやのある緑の光の粒
+  const aero=1-sm(120,480,D);
+  if(aero>0){
+    skyU.cTop.value.lerp(C('#f2fdff'),aero*.75); skyU.cMid.value.lerp(C('#18a6e6'),aero*.8); skyU.cBot.value.lerp(C('#0b5f96'),aero*.7);
+    skyU.cc.value.lerp(C('#ffffff'),aero*.8); skyU.cs.value*=1+aero*.4;
+    scene.fog.color.lerp(C('#46bdf0'),aero*.8); scene.fog.density*=1-aero*.35;
+    glowU.a.value=Math.max(glowU.a.value,aero*.55);
+  }
+  postU.aero.value=aero;
+  // 水面に近いほど明るく、光の網目が強い
+  const nearS=1-sm(0,90,D);
+  if(nearS>0){skyU.cTop.value.lerp(C('#e8fffb'),nearS*.6);skyU.cMid.value.lerp(tod.top,nearS*.5);skyU.cs.value=L*(1+nearS*1.5);rayMat.uniforms.k.value=L*(1+nearS);}
+  // カーソルをかざすだけで泡が割れる（クリックは要らない）
+  if(hasPtr&&woke&&!diving&&!look&&overT<0){ray.setFromCamera(ptr,camera);const h=ray.intersectObjects(bubbles.filter(b=>!b.userData.pop&&!b.userData.tiny&&!b.userData.obj))[0];if(h)burst(h.object);}
+  updateTrail(dt);
+  if(surfT>=0){ // 浮上：0〜1.3 秒で水面を突き抜け、空と海へ。ぼやけが取れたら WAKE UP、そして入る
+    const s=t-surfT;
+    if(s<1.3){postU.blur.value=sm(0,1.3,s)*.9;postU.dim.value=0;postU.warn.value=0;postU.rift.value=0;postU.k.value=0;
+      skyU.cTop.value.lerp(C('#ffffff'),sm(.4,1.3,s));skyU.cMid.value.lerp(C('#dffcff'),sm(.4,1.3,s));skyU.cs.value=2;}
+    else{
+      postU.blur.value=(1-sm(1.3,4,s))*.9;postU.k.value=0;postU.warn.value=0;postU.rift.value=0;postU.dim.value=0;
+      skyUni.tt.value=t;
+      camera.position.set(0,1.4+Math.sin(t*1.1)*.18,0);           // 波にゆられる
+      camera.rotation.z+=Math.sin(t*.9)*.03;
+      if(s>3&&!wakeShown){wakeShown=true;document.getElementById('wake').classList.add('on');}
+      if(s>5.2&&!wakeGo){wakeGo=true;const fd=document.getElementById('fade');fd.style.background='#fff';fd.style.opacity=1;setTimeout(()=>{location.href='/nexus.html';},2600);}
+      if(wakeGo){const u=sm(5.2,7.6,s);camera.position.y+=u*u*40;camera.rotation.x+=(1.35-camera.rotation.x)*u;document.getElementById('wake').style.opacity=1-u;}
+      renderer.setRenderTarget(rt); renderer.render(above,camera);
+      renderer.setRenderTarget(null); renderer.render(postScene,postCam);
+      requestAnimationFrame(loop); return;
+    }
+  }
+  renderer.setRenderTarget(rt); renderer.render(scene,camera);
+  renderer.setRenderTarget(null); renderer.render(postScene,postCam);
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body>
+</html>

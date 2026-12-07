@@ -6,6 +6,9 @@
 - 記事を Markdown と型（`_layouts/article.html`）に移した（17本）。マップ分析の地図はそのまま動く。
 - マイクラの文字の色（`mctext.css`・`mctext.js`）をサイト共通にした。記事の題・副題・見出しを次元の題と同じ色の付け方に。
 - DVD の記事の重要な語に色を付けた。
+- 入口（index.html）を three.js 版の泡のゲームに差し替えた。`source/tool/build_index.py` が three.js・音を埋め込んで1枚で作る。
+- 四隅のボタンの絵文字を替えた（メニュー ☰・上へ 🛟・下へ ⚓）。
+- マイクラ風のツールチップをサイト共通にした（要素に `data-tip` を付けると出る）。四隅のボタンに一言の説明を付けた。
 - エージェント向けの案内（`CLAUDE.md`・`.claude/`）と `.gitignore`・`.gitattributes`・この変更履歴を足した。
 
 ## 2026-12

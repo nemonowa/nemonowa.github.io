@@ -7,7 +7,7 @@ GitHub Pages（Jekyll）で公開している静的なサイト。公開先は h
 ## 場所
 | 場所 | 中身 |
 |---|---|
-| `index.html`・`nexus.html` | 入口。`nexus.html` は `source/tool/build_portal.py` の生成物で、手で直さない |
+| `index.html`・`nexus.html` | 入口。どちらも生成物で手で直さない：`index.html` は `source/tool/build_index.py`（元は `LINK of NEXUS three.js版【Web】.html`）、`nexus.html` は `build_portal.py` |
 | `header.html`・`footer.html`・`scripts.js`・`styles.css` | メインのページの共通のヘッダー・フッター |
 | `frame.js` | 単独のページ（記事・ツール）の上下の細い帯 |
 | `mctext.css`・`mctext.js` | マイクラの文字の色（`mc-*`・`§` の書式・§k の動き・見出しの色）。サイト共通。`frame.js`・`scripts.js` が読み込む |
@@ -29,7 +29,7 @@ GitHub Pages（Jekyll）で公開している静的なサイト。公開先は h
 - 場所ごとの決まりは `.claude/rules/`（触るファイルに合わせて自動で読まれる）
 
 ## 守ること
-- **生成物を手で直さない。** `nexus.html`（build_portal.py）、`source/page/arsenal/`（build_arsenal.py）、`source/data/`（C.A.I.・nexus.neo・Actions）。直すのは生成元。理由：次の生成で消える。
+- **生成物を手で直さない。** `index.html`（build_index.py）、`nexus.html`（build_portal.py）、`source/page/arsenal/`（build_arsenal.py）、`source/data/`（C.A.I.・nexus.neo・Actions）。直すのは生成元。理由：次の生成で消える。
 - **記事は Markdown と型で書く。** 新しい記事は `source/page/<題>【タグ】.md`（`layout: article`）。HTML を一から書かない。理由：見た目と頭書き（og・構造化データ）を型でそろえるため（2026-12 に移した）。
 - **色はマイクラの色（`mc-*`・`§`）で付ける。** 記事やページの CSS に新しい色を足さない。理由：明るい表示の色の差し替えを `mctext.css` の1か所で済ませるため。
 - **サイト内の読み込みは、ルートからの絶対パス（`/mctext.js` など）か相対パス。** og:image だけは絶対 URL。

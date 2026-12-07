@@ -1,6 +1,7 @@
 // マイクラの文字の装飾（どのページでも使える）。frame.js・scripts.js が読み込む。見た目は mctext.css
 // 1. class="mc" の要素の中の § の書式（§6 金色・§l 太字・§k 読めない文字・§r 戻す など）を、mc-* の span に直す
 // 2. §k（.mc-obfuscated）：ゲームと同じく、別の文字に絶えず入れ替える（幅は元の幅で固定）。画面に見えている物だけ動かす。動きを減らす設定の時はゆっくり入れ替える
+// 3. data-tip="…" の要素にカーソルを置くと、ゲームのアイテムの説明のような枠を出す。§ の書式が使える。1行目が名前、改行（属性の中の改行か「\n」）の後は灰色の説明
 (function () {
   if (window.__mctext) return; window.__mctext = true;
   var COLOR = { '0': 'black', '1': 'dark_blue', '2': 'dark_green', '3': 'dark_aqua', '4': 'dark_red', '5': 'dark_purple', '6': 'gold', '7': 'gray',
@@ -83,6 +84,32 @@
         t.parentNode.replaceChild(f, t);
       });
     });
-  }  function run() { document.querySelectorAll('.mc').forEach(codes); document.querySelectorAll('.mc-heads').forEach(heads); obfuscate(); }
+  }  // ツールチップ：data-tip の要素の上でカーソルについて出る
+  var tip = null, tipFor = null;
+  function showTip(el, x, y) {
+    if (!tip) { tip = document.createElement('div'); tip.className = 'mc-tip mc'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
+    if (tipFor !== el) {
+      tipFor = el; var lines = el.getAttribute('data-tip').split(/\n|\\n/);
+      tip.textContent = ''; var h = document.createElement('div'); h.textContent = lines[0]; tip.appendChild(h);
+      if (lines.length > 1) { var d = document.createElement('div'); d.className = 'mc-tip-desc'; d.textContent = lines.slice(1).join('\n'); tip.appendChild(d); }
+      codes(tip);
+    }
+    var r = tip.getBoundingClientRect(), px = x + 14, py = y - 18;
+    if (px + r.width > innerWidth - 4) px = x - 14 - r.width;
+    if (py + r.height > innerHeight - 4) py = innerHeight - 4 - r.height;
+    tip.style.left = Math.max(4, px) + 'px'; tip.style.top = Math.max(4, py) + 'px'; tip.classList.add('on');
+  }
+  function hideTip() { if (tip) tip.classList.remove('on'); tipFor = null; }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    var el = e.target && e.target.closest ? e.target.closest('[data-tip]') : null;
+    if (el) showTip(el, e.clientX, e.clientY); else if (tipFor) hideTip();
+  }, { passive: true });
+  document.addEventListener('pointerdown', hideTip, true); document.addEventListener('scroll', hideTip, true);
+  // キーボードで選んだ時も出す
+  document.addEventListener('focusin', function (e) { var el = e.target.closest && e.target.closest('[data-tip]'); if (el) { var r = el.getBoundingClientRect(); showTip(el, r.right, r.top + r.height / 2); } });
+  document.addEventListener('focusout', hideTip);
+
+  function run() { document.querySelectorAll('.mc').forEach(codes); document.querySelectorAll('.mc-heads').forEach(heads); obfuscate(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();

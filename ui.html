@@ -99,10 +99,10 @@
   .menu a:hover { color: #8fd3ff; text-decoration: underline; }
 </style>
 
-<div class="button top_left" role="button" tabindex="0" title="メニュー" aria-label="メニューを開く" onclick="toggleMenu('menu1')">⚓</div>
-<div class="button bottom_left" role="button" tabindex="0" title="このページのリンクをコピー" aria-label="このページのリンクをコピー" onclick="uiCopyLink()">🔗</div>
-<div class="button top_right" role="button" tabindex="0" title="ページの一番上へ" aria-label="ページの一番上へ" onclick="uiScroll(0)">⬆️</div>
-<div class="button bottom_right" role="button" tabindex="0" title="ページの一番下へ" aria-label="ページの一番下へ" onclick="uiScroll(1)">⬇️</div>
+<div class="button top_left" role="button" tabindex="0" data-tip="メニュー&#10;§7ページの一覧を開く" aria-label="メニューを開く" onclick="toggleMenu('menu1')">☰</div>
+<div class="button bottom_left" role="button" tabindex="0" data-tip="リンクをコピー&#10;§7このページの URL をコピーする" aria-label="このページのリンクをコピー" onclick="uiCopyLink()">🔗</div>
+<div class="button top_right" role="button" tabindex="0" data-tip="浮上&#10;§7ページの一番上へ" aria-label="ページの一番上へ" onclick="uiScroll(0)">🛟</div>
+<div class="button bottom_right" role="button" tabindex="0" data-tip="潜行&#10;§7ページの一番下へ" aria-label="ページの一番下へ" onclick="uiScroll(1)">⚓</div>
 <div class="ui-toast" id="ui-toast" role="status" aria-live="polite"></div>
 
 <div class="menu" id="menu1">
