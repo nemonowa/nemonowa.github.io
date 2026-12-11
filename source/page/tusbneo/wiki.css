@@ -200,15 +200,27 @@ main.wk{background:none;border:0;box-shadow:none;border-radius:0;margin:0 auto;p
 .wk .islc p{margin:0 12px 6px;font-size:13px;line-height:1.6}
 .wk .islc small{margin:auto 12px 0}
 .wk .islt{margin:2px 12px 0}.wk .islt code.tp{margin-left:0}
+/* 島の解説（敵・報酬・仕掛け）。開いたカードは横いっぱいに広げる */
+.wk .isld{margin:8px 12px 0;border:0;background:none;padding:0}
+.wk .isld>summary{cursor:pointer;font-size:13px;color:var(--accent-strong);padding:4px 0}
+.wk .islc:has(.isld[open]){grid-column:1/-1}.wk .islc:has(.isld[open])>a{max-width:420px}
+.wk .isli h4{margin:12px 0 4px;font-size:14px}.wk .isli h4 small{margin-left:8px;font-weight:400}
+.wk .isli p{margin:0 0 6px;font-size:13px;line-height:1.7}.wk .isli ul{margin:0;padding-left:1.3em;font-size:13px;line-height:1.7}
+.wk .isli ul.islm{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 18px}
+.wk .islm li{display:flex;gap:8px;margin:0;padding:4px 0;border-top:1px solid var(--border)}.wk .islm b{flex:none;width:4.2em;color:var(--dim);font-weight:400}
+.wk .islm span{min-width:0;overflow-wrap:anywhere}.wk .islm small{margin:0 0 0 4px;color:var(--dim)}.wk .islm i{font-style:normal;color:var(--dim);padding:0 3px}.wk .islm em{display:block;font-style:normal;color:var(--dim);font-size:12px}
+.wk .islr{display:flex;flex-wrap:wrap;gap:4px}.wk .islr span{border:1px solid var(--border);border-radius:6px;padding:0 7px}.wk .islr b{margin-left:4px}
 /* 島を 3D で見る窓（island3d.js） */
 .wk .islc a.v3{position:relative;display:block}
-.wk .islc a.v3::after{content:"3Dで見る";position:absolute;right:8px;bottom:8px;padding:2px 9px;border-radius:6px;background:rgba(0,10,20,.72);color:#fff;font-size:12px;line-height:1.6}
+.wk .islc a.v3::after{content:"3Dで見る";position:absolute;right:8px;bottom:8px;padding:2px 9px;border-radius:6px;background:var(--btn);color:var(--btn-text);font-size:12px;line-height:1.6}
 .wk .islc a.v3:hover::after,.wk .islc a.v3:focus-visible::after{background:var(--accent-strong)}
-.wk dialog.v3d{width:min(1200px,96vw);height:min(860px,92dvh);max-width:none;max-height:none;margin:auto;padding:0;border:1px solid var(--border);border-radius:10px;background:#0b1a28;color:#e6eef6;overflow:hidden;color-scheme:dark}
+.wk dialog.v3d{width:min(1200px,96vw);height:min(860px,92dvh);max-width:none;max-height:none;margin:auto;padding:0;border:1px solid var(--border);border-radius:10px;background:var(--input);color:var(--text);overflow:hidden}
 .wk dialog.v3d[open]{display:flex;flex-direction:column}.wk dialog.v3d::backdrop{background:rgba(0,5,12,.72)}
 .wk .v3h{display:flex;align-items:center;gap:8px;padding:8px 10px}.wk .v3h b{font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .wk .v3h [data-k=close]{margin-left:auto}
-.wk .v3d button{font:inherit;font-size:13px;min-width:34px;min-height:34px;padding:3px 10px;border:1px solid rgba(143,211,255,.3);border-radius:6px;background:#12324a;color:#e6eef6;cursor:pointer}.wk .v3d button:hover{background:#1e6fa8}
+.wk .v3d button{font:inherit;font-size:13px;min-width:34px;min-height:34px;padding:3px 10px;border:1px solid var(--border);border-radius:6px;background:var(--panel2);color:var(--text);cursor:pointer}.wk .v3d button:hover{background:var(--btn);color:var(--btn-text)}
 .wk .v3s{position:relative;flex:1;min-height:0;background:#9cc7e8}.wk .v3s canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:0}.wk .v3s canvas:active{cursor:grabbing}
-.wk .v3m{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:8px 16px;border-radius:8px;background:rgba(0,10,20,.78);color:#fff}.wk .v3m[hidden]{display:none}
-.wk .v3f input[type=range]{padding:0;border:0}.wk .v3f{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:8px 12px;font-size:13px}.wk .v3f label{display:flex;align-items:center;gap:6px}.wk .v3f small{color:#9fb8c8}.wk .v3y{min-width:7.5em}
+.wk .v3b{display:flex;flex:1;min-height:0}.wk .v3i{flex:none;width:330px;overflow:auto;padding:0 14px 14px;border-left:1px solid var(--border)}.wk .v3i[hidden]{display:none}
+@media (max-width:700px){.wk .v3b{flex-direction:column}.wk .v3i{width:auto;height:46%;border-left:0;border-top:1px solid var(--border)}}
+.wk .v3m{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:8px 16px;border-radius:8px;background:var(--input);color:var(--text)}.wk .v3m[hidden]{display:none}
+.wk .v3f input[type=range]{padding:0;border:0}.wk .v3f{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:8px 12px;font-size:13px}.wk .v3f label{display:flex;align-items:center;gap:6px}.wk .v3f small{color:var(--dim)}.wk .v3y{min-width:7.5em}

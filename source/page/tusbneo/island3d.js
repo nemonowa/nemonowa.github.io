@@ -1,4 +1,5 @@
 // 攻略対象の島のカード（.islc）の画像を押すと、島を 3D で見る窓を開く。データは island/v/<id>.bin（作り方は .claude/rules/tusbneo.md）。
+// 「解説」はカードの「敵・報酬・仕掛け」の写し。
 // 住所の #v254 で、その島の窓を開いた状態にできる。外部の部品は使わない（WebGL2）。
 (function () {
   var cards = [].slice.call(document.querySelectorAll('.wk .islc')); if (!cards.length) return;
@@ -12,13 +13,13 @@
 
   function make() {
     dlg = document.createElement('dialog'); dlg.className = 'v3d';
-    dlg.innerHTML = '<div class="v3h"><button type="button" data-k="prev" aria-label="前の島">◀</button><b></b><button type="button" data-k="next" aria-label="次の島">▶</button><button type="button" data-k="close" aria-label="閉じる">✕</button></div>' +
-      '<div class="v3s"><canvas tabindex="0" aria-label="島の3D。ドラッグで回す"></canvas><p class="v3m" role="status"></p></div>' +
+    dlg.innerHTML = '<div class="v3h"><button type="button" data-k="prev" aria-label="前の島">◀</button><b></b><button type="button" data-k="next" aria-label="次の島">▶</button><button type="button" data-k="info" aria-expanded="false">解説</button><button type="button" data-k="close" aria-label="閉じる">✕</button></div>' +
+      '<div class="v3b"><div class="v3s"><canvas tabindex="0" aria-label="島の3D。ドラッグで回す"></canvas><p class="v3m" role="status"></p></div><aside class="v3i" aria-label="島の解説"></aside></div>' +
       '<div class="v3f"><label>高さで切る <input type="range" min="0"><span class="v3y"></span></label><label><input type="checkbox">自動で回す</label><button type="button" data-k="reset">最初の向き</button><small>ドラッグで回す・ホイールや2本指で拡大・右ドラッグで動かす</small></div>';
     document.getElementById('wk').appendChild(dlg); cv = $('canvas');
     dlg.addEventListener('click', function (e) {
       if (e.target === dlg) return dlg.close();
-      var k = e.target.dataset.k; if (k === 'close') dlg.close(); else if (k === 'prev') open(at - 1); else if (k === 'next') open(at + 1); else if (k === 'reset') home();
+      var k = e.target.dataset.k; if (k === 'close') dlg.close(); else if (k === 'prev') open(at - 1); else if (k === 'next') open(at + 1); else if (k === 'reset') home(); else if (k === 'info') info($('.v3i').hidden);
     });
     dlg.addEventListener('keydown', function (e) {
       if (e.target.tagName === 'INPUT') return;
@@ -27,13 +28,16 @@
     dlg.addEventListener('close', function () { seq++; free(); D = M = null; cancelAnimationFrame(raf); raf = 0; history.replaceState(null, '', '#' + cards[at].id); });
     $('input[type=range]').oninput = function () { $('.v3y').textContent = (+this.value + 1) + 'メートルまで'; clearTimeout(cutT); cutT = setTimeout(build, D && D.n > 150000 ? 120 : 20); };
     $('input[type=checkbox]').onchange = function () { spin = this.checked; draw(); };
+    info(innerWidth > 900);
     drag(); new ResizeObserver(draw).observe(cv); init();
   }
+
+  function info(on) { $('.v3i').hidden = !on; $('[data-k=info]').setAttribute('aria-expanded', on); }
 
   function open(i) {
     if (!dlg) make();
     i = (i + cards.length) % cards.length; at = i; var c = cards[i], id = c.id.slice(1), my = ++seq;
-    $('b').textContent = c.querySelector('h3').textContent; msg('読み込んでいます…'); free(); D = M = null; draw();
+    $('b').textContent = c.querySelector('h3').textContent; var n = c.querySelector('.isli'), o = $('.v3i'); o.replaceChildren(); if (n) o.appendChild(n.cloneNode(true)); o.scrollTop = 0; msg('読み込んでいます…'); free(); D = M = null; draw();
     if (!dlg.open) dlg.showModal();
     history.replaceState(null, '', '#v' + id);
     if (!gl) return msg('このブラウザでは3Dを表示できません。');

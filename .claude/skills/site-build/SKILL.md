@@ -15,6 +15,7 @@ python -m http.server 8766 -d $env:TEMP\nexus-site
 - 出力はリポジトリの外へ。`_site/`・`.jekyll-cache/` はコミットしない（`.gitignore` 済み）。
 - 日本語のファイル名は URL で `%` に直して開く。
 - 見終えたらサーバーを止める。
+- Git Bash で作る時は `export PATH="/c/Ruby33-x64/bin:$PATH" LANG=C.UTF-8 RUBYOPT=-Eutf-8` を先に実行し、`jekyll build --disable-disk-cache -d <リポジトリの外>` にする（日本語のファイルの読み込みで止まらず、`.jekyll-cache/` も作らない）。
 
 ## 見る所
 - 記事・wiki・メインのページを1つずつ。暗い表示と明るい表示（OS の設定か `prefers-color-scheme` の切り替え）。
@@ -26,7 +27,8 @@ python -m http.server 8766 -d $env:TEMP\nexus-site
 |---|---|
 | `build_portal.py` | `nexus.html`（主な区画のカードと、記事・ツールの一覧）。記事を足したら毎回 |
 | `build_arsenal.py [場所]` | 格納庫（Project-NEXUS の作品）のページ。既定の場所は `C:/nexusource/admin/Project-NEXUS` |
-| `tusbneo_ehp.py` | wiki のモブの表を実効HP の形へ（何度実行してもよい） |
+| `tusbneo_ehp.py` | wiki のモブの表を実効HP の形へ（`.html` だけ。`.md` に移した今の wiki では何もしない） |
+| `tusbneo_island_search.rb` | wiki の検索で、島の説明を作り直す（島の説明・解説・敵を直した後） |
 | `head_viewer.html`・`region_viewer.html` | ブラウザで使う道具（頭・リージョン） |
 
 Python は Pillow が要る（build_arsenal.py）。

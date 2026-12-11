@@ -1,8 +1,21 @@
 {%- assign a = site.data.tusbneo_islands[include.area] -%}
 <h2 id="islands">{{ a.name }}の攻略対象（{{ a.islands | size }}）</h2>
+<p class="note">画像を押すと3Dで見られる。「敵・報酬・仕掛け」を開くと、島の解説が出る。スポナーの数は、置いたスポナーと、見えないトロッコスポナーを合わせた数。敵の名前の右の数字は体力（金のハートを含む）。</p>
 <div class="isls">
 {%- for i in a.islands -%}
-<section class="islc" id="i{{ i.id }}"><a href="island/{{ i.id }}.webp" target="_blank" rel="noopener"><img src="island/{{ i.id }}.webp" width="600" height="467" loading="lazy" alt="{{ i.name | escape }}"></a><h3>{{ i.name | escape }}</h3><p>{{ i.desc | escape }}</p>{% if i.note or i.sp %}<small class="near">{% if i.note %}{{ i.note | escape }}{% else %}スポナー {{ i.sp }}・宝箱 {{ i.ch }}{% endif %}</small>{% endif %}{% if i.tp %}<div class="islt"><code class="tp">/tp {{ i.tp }}</code></div>{% endif %}</section>
+{%- assign k = i.id | append: "" -%}{%- assign d = site.data.tusbneo_island_data[k] -%}{%- assign n = site.data.tusbneo_island_notes[k] -%}{%- assign sp = d.sp[0] | plus: d.sp[1] -%}
+<section class="islc" id="i{{ i.id }}"><a href="island/{{ i.id }}.webp" target="_blank" rel="noopener"><img src="island/{{ i.id }}.webp" width="600" height="467" loading="lazy" alt="{{ i.name | escape }}"></a><h3>{{ i.name | escape }}</h3><p>{{ i.desc | escape }}</p><small class="near">{% if i.note %}{{ i.note | escape }}・{% else %}スポナー {{ sp }}・{% endif %}宝箱 {{ d.ch }}</small>{% if i.tp %}<div class="islt"><code class="tp">/tp {{ i.tp }}</code></div>{% endif %}
+<details class="isld"><summary>敵・報酬・仕掛け</summary><div class="isli">
+<h4>コンセプト</h4><p>{{ n.c | escape }}</p>
+<h4>仕掛けと手がかり</h4><ul>{% for g in n.g %}<li>{{ g | escape }}</li>{% endfor %}</ul>
+{%- if d.m or d.e or d.t -%}<h4>湧く敵{% if sp > 0 %}<small>スポナー {{ sp }}（置いた物 {{ d.sp[0] }}・トロッコ {{ d.sp[1] }}）</small>{% endif %}</h4><ul class="islm">
+{%- for g in d.e limit: 1 -%}<li><b>仕掛け</b><span>{% include tusbneo_mob.html a=d.e sep="・" %}</span></li>{%- endfor -%}
+{%- for g in d.m -%}<li><b>{{ g.c }}か所</b><span>{% if g.one %}{% include tusbneo_mob.html a=g.a sep="・" %} のどれか{% else %}{% include tusbneo_mob.html a=g.a %}{% endif %}{% if g.w %}<i>＋</i>{% include tusbneo_mob.html a=g.w %}{% endif %}{% if g.s %}<em>出してくる敵：{% include tusbneo_mob.html a=g.s sep="・" %}</em>{% endif %}</span></li>{%- endfor -%}
+{%- for g in d.t -%}<li><b>{{ g[1] }}か所</b><span>{{ g[0] }}（敵ではない）</span></li>{%- endfor -%}
+</ul>{%- endif -%}
+{%- if d.ch > 0 or d.i -%}<h4>報酬<small>宝箱 {{ d.ch }}</small></h4>{% if d.r %}<p class="islr">{% for r in d.r %}<span>{{ r[0] }}<b>×{{ r[1] }}</b></span>{% endfor %}</p>{% endif %}{% if d.i %}<p>中身の例：{% for x in d.i %}{% unless forloop.first %}・{% endunless %}<a href="items.html#{{ x[1] }}">{{ x[0] }}</a>{% endfor %}</p>{% endif %}{%- endif -%}
+{%- if d.v -%}<h4>いる村人</h4><p>{% for x in d.v %}{% unless forloop.first %}・{% endunless %}{{ x }}{% endfor %}</p>{%- endif -%}
+</div></details></section>
 {%- endfor -%}
 </div>
 <script src="island3d.js" defer></script>

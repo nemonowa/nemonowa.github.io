@@ -14,6 +14,7 @@ GitHub Pages（Jekyll）で公開している静的なサイト。公開先は h
 | `comments.js` | コメント欄（giscus。GitHub Discussions） |
 | `_layouts/article.html` | 記事（`source/page/*.md`）の型 |
 | `_layouts/tusbneo.html`・`_data/tusbneo_nav.yml` | TUSB NEO 攻略wiki の型と左のメニュー |
+| `_data/tusbneo_island*.yml`・`_includes/tusbneo_*.html` | 攻略wiki の島のカードと解説 |
 | `source/page/` | 記事（`<題>【タグ】.md`）と、区画ごとのフォルダ |
 | `source/page/article/` | 記事の CSS・JS（`article.css`・`mapan.css`・`disc-art.*`） |
 | `source/page/tusbneo/` | TUSB NEO 攻略wiki（`.md`＋`wiki.css`・`wiki.js`・`map.js`） |
@@ -43,4 +44,4 @@ GitHub Pages（Jekyll）で公開している静的なサイト。公開先は h
 - nexus.neo（`neo/admin/changelog/export_to_site.py`）→ `source/data/updates.json`・`updates/`
 - project-cai（C.A.I.。Discord のボット）→ `bugs.json`・`players.json`・`worlds.json`・`skins/`
 - Project-NEXUS（作品）→ `build_arsenal.py` で `source/page/arsenal/`
-- 攻略wiki の生成元：`Anatomische Tabellen/TUSB NEO 攻略wiki/_生成スクリプト/build_wiki.py`（`search_index.js` もここから）
+- 攻略wiki の生成元：`Anatomische Tabellen/TUSB NEO 攻略wiki/_生成スクリプト/build_wiki.py`（`search_index.js` もここから）。島の敵・宝箱と、図鑑に足した敵は nexus.neo の `neo/admin/asset_gen/structure/skyblock/`（スキル `tusbneo-wiki`）

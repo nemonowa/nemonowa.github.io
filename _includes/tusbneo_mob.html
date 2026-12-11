@@ -1,0 +1,1 @@
+{%- for x in include.a -%}{%- unless forloop.first -%}<i>{{ include.sep | default: "＋" }}</i>{%- endunless -%}{%- if x[1] != "" -%}<a href="mobs.html#{{ x[1] }}">{{ x[0] }}</a>{%- else -%}{{ x[0] }}{%- endif -%}{%- if x[2] != "" -%}<small>{{ x[2] }}</small>{%- endif -%}{%- endfor -%}

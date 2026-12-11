@@ -13,7 +13,7 @@ description: "はじめに"
 <div class="cards">
 <a class="card" href="map.html"><b>ワールドマップ</b><span>地図と 13 のエリア</span></a>
 <a class="card" href="area_sky.html"><b>攻略対象の島</b><span>12 の次元・102 か所の画像と座標</span></a>
-<a class="card" href="mobs.html"><b>エンティティ図鑑</b><span>415 種</span></a>
+<a class="card" href="mobs.html"><b>エンティティ図鑑</b><span>551 種</span></a>
 <a class="card" href="bosses.html"><b>強敵・ボス</b><span>HP500以上・チーム boss・タグ king 52 種</span></a>
 <a class="card" href="items.html"><b>アイテム図鑑</b><span>1236 種</span></a>
 <a class="card" href="frames.html"><b>フレーム一覧</b><span>世界と島 120 か所</span></a>
