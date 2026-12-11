@@ -11,7 +11,8 @@ description: "はじめに"
 <div class="box">TUSB NEO は、The Unusual SkyBlock v12 をもう一度「初見の感覚」で楽しめるように作り直した配布ワールド。ソロでじっくり攻略することを想定している。頑丈な拠点と覚悟の準備をして挑んでほしい。</div>
 
 <div class="cards">
-<a class="card" href="map.html"><b>ワールドマップ</b><span>地図と 11 のエリア</span></a>
+<a class="card" href="map.html"><b>ワールドマップ</b><span>地図と 13 のエリア</span></a>
+<a class="card" href="area_sky.html"><b>攻略対象の島</b><span>12 の次元・102 か所の画像と座標</span></a>
 <a class="card" href="mobs.html"><b>エンティティ図鑑</b><span>415 種</span></a>
 <a class="card" href="bosses.html"><b>強敵・ボス</b><span>HP500以上・チーム boss・タグ king 52 種</span></a>
 <a class="card" href="items.html"><b>アイテム図鑑</b><span>1236 種</span></a>
@@ -68,7 +69,7 @@ nemo・るーみあ・ブラッキー・エヴリ。共同制作 TUSBWE の皆�
 
 ### 攻略
 
-<ul><li><a href="rules.html">ルールと攻略率</a></li><li><a href="omen.html">イベント【嫌な予感】</a></li><li><a href="jobs.html">スキル【職業異能】</a></li><li><a href="craft.html">レシピ【超作業台】</a></li><li><a href="npc.html">交易【商人】</a></li><li><a href="faq.html">よくある質問</a></li><li><a href="combat.html">知識【戦闘と敵】</a></li><li><a href="area_spawn.html">交易島・システム区画 (スポーン)</a></li><li><a href="area_sky.html">異常世界 (Skylands)</a></li><li><a href="area_under.html">地下世界 (Underworld)</a></li><li><a href="area_cloudia.html">クラウディア (Cloudia)</a></li><li><a href="area_table.html">テーブルマウンテン</a></li><li><a href="area_gulliver.html">ガリバーランド</a></li><li><a href="area_ice.html">トカルトコルデ (IceSheetFloat)</a></li><li><a href="area_devil.html">悪夢世界 (DevilWorld)</a></li><li><a href="area_apoc.html">亜空間・VIP (Apocalypsis)</a></li><li><a href="area_wool.html">羊毛世界 (Wool)</a></li><li><a href="area_library.html">大図書館 (Library)</a></li></ul>
+<ul><li><a href="rules.html">ルールと攻略率</a></li><li><a href="omen.html">イベント【嫌な予感】</a></li><li><a href="jobs.html">スキル【職業異能】</a></li><li><a href="craft.html">レシピ【超作業台】</a></li><li><a href="npc.html">交易【商人】</a></li><li><a href="faq.html">よくある質問</a></li><li><a href="combat.html">知識【戦闘と敵】</a></li><li><a href="area_spawn.html">交易島・システム区画 (スポーン)</a></li><li><a href="area_sky.html">異常世界 (Skylands)</a></li><li><a href="area_under.html">地下世界 (Underworld)</a></li><li><a href="area_cloudia.html">クラウディア (Cloudia)</a></li><li><a href="area_table.html">テーブルマウンテン</a></li><li><a href="area_gulliver.html">ガリバーランド</a></li><li><a href="area_ice.html">トカルトコルデ (IceSheetFloat)</a></li><li><a href="area_devil.html">悪夢世界 (DevilWorld)</a></li><li><a href="area_apoc.html">亜空間・VIP (Apocalypsis)</a></li><li><a href="area_wool.html">羊毛世界 (Wool)</a></li><li><a href="area_library.html">大図書館 (Library)</a></li><li><a href="area_nether.html">ネザー (Nether)</a></li><li><a href="area_end.html">エンド (The End)</a></li></ul>
 
 ### データ
 

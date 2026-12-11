@@ -16,7 +16,7 @@ description: "羊毛世界（ID 8）。NEO で追加。範囲はコマンドに�
 
 ## エリアの基本
 
-<table class="kv"><tbody><tr><td>ゲームモード</td><td>サバイバル</td></tr><tr><td>攻略の段階</td><td>中盤</td></tr><tr><td>フレーム</td><td>5</td></tr><tr><td>特別なルール</td><td>持ち込み・持ち帰りはできない。普段の道具や防具は使えない。星の羊毛があれば死んでも続けられる</td></tr><tr><td>入り方</td><td>通常世界のワープゲート。羊を一定数倒すか、上級羊毛と交換</td></tr><tr><td>主な敵</td><td>羊がモチーフの敵</td></tr><tr><td>主な報酬</td><td>もふもふなど</td></tr><tr><td>商人</td><td>30人ほど</td></tr><tr><td>ボス</td><td>—</td></tr></tbody></table>
+<table class="kv"><tbody><tr><td>ゲームモード</td><td>サバイバル</td></tr><tr><td>攻略の段階</td><td>中盤</td></tr><tr><td>フレーム</td><td>4</td></tr><tr><td>特別なルール</td><td>持ち込み・持ち帰りはできない。普段の道具や防具は使えない。星の羊毛があれば死んでも続けられる</td></tr><tr><td>入り方</td><td>通常世界のワープゲート。羊を一定数倒すか、上級羊毛と交換</td></tr><tr><td>主な敵</td><td>羊がモチーフの敵</td></tr><tr><td>主な報酬</td><td>もふもふなど</td></tr><tr><td>商人</td><td>30人ほど</td></tr><tr><td>ボス</td><td>—</td></tr></tbody></table>
 
 ## 攻略のヒント
 
@@ -35,6 +35,8 @@ description: "羊毛世界（ID 8）。NEO で追加。範囲はコマンドに�
 <tr><td>島の報酬</td><td>ランクチェストから経験値は出ない。代わりに羊スポナーとエンダーパールが出る</td></tr>
 <tr><td>スーパーシープ</td><td>祭壇から定期的に湧き、乗って運んでもらえる。脆く、着地の衝撃でも傷つくが、倒れても復活する。祭壇は各地の島にある</td></tr>
 <tr><td>星の羊毛</td><td>島の各地に隠されている。持っていると、奈落に落ちても死んでもこの世界に留まれる</td></tr></tbody></table>
+
+{% include tusbneo_islands.html area="wool" %}
 
 ## 出るモブ（HPの高い順・45種）
 

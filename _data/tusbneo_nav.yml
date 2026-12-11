@@ -6,29 +6,6 @@
   items:
     - u: "map.html"
       t: "ワールドマップ"
-      sub:
-        - u: "area_spawn.html"
-          t: '交易島・システム区画<small>スポーン</small>'
-        - u: "area_sky.html"
-          t: '異常世界<small>Skylands</small>'
-        - u: "area_under.html"
-          t: '地下世界<small>Underworld</small>'
-        - u: "area_cloudia.html"
-          t: 'クラウディア<small>Cloudia</small>'
-        - u: "area_table.html"
-          t: 'テーブルマウンテン'
-        - u: "area_gulliver.html"
-          t: 'ガリバーランド'
-        - u: "area_ice.html"
-          t: 'トカルトコルデ<small>IceSheetFloat</small>'
-        - u: "area_devil.html"
-          t: '悪夢世界<small>DevilWorld</small>'
-        - u: "area_apoc.html"
-          t: '亜空間・VIP<small>Apocalypsis</small>'
-        - u: "area_wool.html"
-          t: '羊毛世界<small>Wool</small>'
-        - u: "area_library.html"
-          t: '大図書館<small>Library</small>'
     - u: "mobs.html"
       t: 'エンティティ図鑑'
       sub:
@@ -67,6 +44,46 @@
           t: '本'
         - u: "items.html#k=特殊"
           t: '特殊'
+- title: "エリア（次元）"
+  items:
+    - u: "area_spawn.html"
+      t: '交易島・システム区画<small>スポーン</small>'
+    - u: "area_sky.html"
+      t: '異常世界<small>Skylands</small>'
+      area: "sky"
+    - u: "area_gulliver.html"
+      t: 'ガリバーランド'
+      area: "gulliver"
+    - u: "area_wool.html"
+      t: '羊毛世界<small>Wool</small>'
+      area: "wool"
+    - u: "area_under.html"
+      t: '地下世界<small>Underworld</small>'
+      area: "under"
+    - u: "area_table.html"
+      t: 'テーブルマウンテン'
+      area: "table"
+    - u: "area_cloudia.html"
+      t: 'クラウディア<small>Cloudia</small>'
+      area: "cloudia"
+    - u: "area_ice.html"
+      t: 'トカルトコルデ<small>IceSheetFloat</small>'
+      area: "ice"
+    - u: "area_nether.html"
+      t: 'ネザー<small>Nether</small>'
+      area: "nether"
+    - u: "area_devil.html"
+      t: '悪夢世界<small>DevilWorld</small>'
+      area: "devil"
+    - u: "area_library.html"
+      t: '大図書館<small>Library</small>'
+      area: "library"
+    - u: "area_end.html"
+      t: 'エンド<small>The End</small>'
+      area: "end"
+    - u: "area_apoc.html"
+      t: '亜空間・VIP<small>Apocalypsis</small>'
+      area: "apoc"
 - title: "攻略"
   items:
     - u: "rules.html"
