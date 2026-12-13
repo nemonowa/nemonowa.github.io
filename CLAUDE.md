@@ -45,3 +45,4 @@ GitHub Pages（Jekyll）で公開している静的なサイト。公開先は h
 - project-cai（C.A.I.。Discord のボット）→ `bugs.json`・`players.json`・`worlds.json`・`skins/`
 - Project-NEXUS（作品）→ `build_arsenal.py` で `source/page/arsenal/`
 - 攻略wiki の生成元：`Anatomische Tabellen/TUSB NEO 攻略wiki/_生成スクリプト/build_wiki.py`（`search_index.js` もここから）。島の敵・宝箱と、図鑑に足した敵は nexus.neo の `neo/admin/asset_gen/structure/skyblock/`（スキル `tusbneo-wiki`）
+- 検索の数字（Search Console）：画面の「エクスポート → CSV」の zip を `python _tools/search_console.py <zip> ...` に渡す（絞り込みなし＝8〜20 位のページ、ページで絞ったもの＝タイトル等に無い検索語）。結果は ~/.nemonowa_gsc/。Google Cloud は使わない（2段階認証が要るため）。

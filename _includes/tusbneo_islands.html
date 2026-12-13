@@ -4,7 +4,7 @@
 <div class="isls">
 {%- for i in a.islands -%}
 {%- assign k = i.id | append: "" -%}{%- assign d = site.data.tusbneo_island_data[k] -%}{%- assign n = site.data.tusbneo_island_notes[k] -%}{%- assign sp = d.sp[0] | plus: d.sp[1] -%}
-<section class="islc" id="i{{ i.id }}"><a href="island/{{ i.id }}.webp" target="_blank" rel="noopener"><img src="island/{{ i.id }}.webp" width="600" height="467" loading="lazy" alt="{{ i.name | escape }}"></a><h3>{{ i.name | escape }}</h3><p>{{ i.desc | escape }}</p><small class="near">{% if i.note %}{{ i.note | escape }}・{% else %}スポナー {{ sp }}・{% endif %}宝箱 {{ d.ch }}</small>{% if i.tp %}<div class="islt"><code class="tp">/tp {{ i.tp }}</code></div>{% endif %}
+<section class="islc" id="i{{ i.id }}"><a href="island/{{ i.id }}.webp" target="_blank" rel="noopener"><img src="island/{{ i.id }}.webp" width="600" height="467" loading="lazy" alt="{{ i.name | escape }}"></a><h3>{{ i.name | escape }}</h3><p>{{ i.desc | escape }}</p><small class="near">{% if i.note %}{{ i.note | escape }}・{% else %}スポナー {{ sp }}・{% endif %}宝箱 {{ d.ch }}</small>{% if i.rel %}<small class="near">関連：{% for r in i.rel %}{% assign rr = r | split: "|" %}{% unless forloop.first %}・{% endunless %}<a href="area_{{ rr[0] }}.html#i{{ rr[1] }}">{{ rr[2] }}</a>{% endfor %}</small>{% endif %}{% if i.tp %}<div class="islt"><code class="tp">/tp {{ i.tp }}</code></div>{% endif %}
 <details class="isld"><summary>敵・報酬・仕掛け</summary><div class="isli">
 <h4>コンセプト</h4><p>{{ n.c | escape }}</p>
 <h4>仕掛けと手がかり</h4><ul>{% for g in n.g %}<li>{{ g | escape }}</li>{% endfor %}</ul>
