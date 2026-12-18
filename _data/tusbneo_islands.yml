@@ -173,6 +173,102 @@ sky:
       name: "エンドゲート島"
       tp: "22 213 -40"
       desc: "エンドゲートウェイポータルの先は adv エリア。ゲートキーパーが守る。"
+    - id: "initial_island"
+      name: "初期島"
+      tp: "0 7 2"
+      desc: "スタート地点のクオーツの台。コマンドブロックの装置がある。"
+      nf: 1
+    - id: "dirt_clod_island"
+      name: "土塊島"
+      tp: "-36 13 3"
+      desc: "土と草花の小さな島。上にチェストがある。"
+      nf: 1
+    - id: "gravel_island"
+      name: "砂利島"
+      tp: "-13 9 2"
+      desc: "砂利とレンガの崩れかけた小島。"
+      nf: 1
+    - id: "mammoth_island"
+      name: "マンモス島"
+      tp: "11 9 27"
+      desc: "石レンガでできた小島。"
+      nf: 1
+    - id: "emerald_ore_islet"
+      name: "エメラルド鉱石の小島"
+      tp: "37 11 -9"
+      desc: "エメラルド鉱石の混じった石と土の小島。"
+      nf: 1
+    - id: "wool_island"
+      name: "羊毛島"
+      tp: "-11 17 24"
+      desc: "木の柵で囲った小屋の島。"
+      nf: 1
+    - id: "fake_moon_island"
+      name: "偽月島"
+      tp: "18 16 3"
+      desc: "苔むした石レンガの廃墟の島。シミ島から足場がある。"
+      nf: 1
+    - id: "sand_lump_islet"
+      name: "砂塊島"
+      tp: "-8 16 -27"
+      desc: "砂と赤い砂の小島。"
+      nf: 1
+    - id: "bakuran_island"
+      name: "爆卵島"
+      tp: "-31 19 -22"
+      desc: "クオーツの卵の中に TNT が詰まった島。"
+      nf: 1
+    - id: "table_mountain_gate_island"
+      name: "テーブルマウンテン・ゲート島"
+      tp: "-95 23 55"
+      desc: "テーブルマウンテンへの入口。「これより先は修羅の山」。進むには岩盤粉砕の印板が要る。"
+      nf: 1
+    - id: "underworld_gate_island"
+      name: "アンダーワールド・ゲート島"
+      tp: "-21 34 -68"
+      desc: "巨大な赤いキノコの島。地下世界への入口。"
+      nf: 1
+    - id: "nether_gate_island"
+      name: "ネザー・ゲート島"
+      tp: "62 58 0"
+      desc: "ネザーポータルのある、ネザーレンガと溶岩の島。"
+      nf: 1
+    - id: "slime_gate_island"
+      name: "スライム・ゲート島"
+      tp: "185 105 63"
+      desc: "緑のガラスとスライムブロックの塔。「内部への侵入は一番上のスライムの目」から。スライム島への入口。"
+      nf: 1
+    - id: "wool_gate_island"
+      name: "ウール・ゲート島"
+      tp: "21 98 -86"
+      desc: "白い羊毛の島。羊毛世界への入口。"
+      nf: 1
+    - id: "burning_love_island"
+      name: "燃える愛の島"
+      tp: "-3 95 -9"
+      desc: "原木でできたハート型の島。TNT が仕込まれている。"
+      nf: 1
+    - id: "watermelon_island"
+      name: "スイカ島"
+      tp: "11 133 36"
+      desc: "羊毛で作ったスイカの島。"
+      nf: 1
+    - id: "cloudia_gate_island"
+      name: "クラウディア・ゲート島"
+      tp: "-15 159 -93"
+      desc: "雪と金ブロックの小島。クラウディアへの入口。"
+      nf: 1
+    - id: "tokarutokorude_gate_island"
+      name: "トカルトコルデ・ゲート島"
+      tp: "203 189 -20"
+      desc: "氷とガラスの塔。トカルトコルデへの入口。"
+      nf: 1
+    - id: "gulliver_gate_island"
+      name: "ガリバー・ゲート島"
+      tp: "96 30 -56"
+      desc: "「Gulliver Land」の看板とエンドゲートウェイのある小島と、ガリバーランドの模型の島。ガリバーランドへの入口。"
+      nf: 1
+
 gulliver:
   name: "ガリバーランド"
   islands:
